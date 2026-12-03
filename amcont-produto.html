@@ -508,7 +508,8 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
         <div class="campo" id="c-iss-mun" hidden>
           <label for="iss-mun">Município onde o ISS é devido (Santa Catarina)</label>
           <select id="iss-mun"><option value="">Não informar: digitar a alíquota</option></select>
-          <div id="dica-iss" style="font-size:12px;color:#5C6E72;margin-top:4px;line-height:1.4"></div>
+          <p class="dica" id="dica-iss"></p>
+          <div id="iss-esc"></div>
         </div>
         <div class="campo">
           <label for="icms-venda" id="lb-icms-venda">Alíquota de ICMS na sua venda (%)</label>
@@ -670,7 +671,7 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.25",
+ "versaoDados": "2026.8.26",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS provisória: 11,3% calculados pelo TCU (11,2% em 2027 e 2028), aguardando resolução do Senado. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -2431,22 +2432,30 @@ function issRotulo(){
   const c = issConsulta();
   return c && typeof c.v === "number" && Math.abs(c.v - num("icms-venda")) < 1e-9 ? " (" + c.nome + ", tabela da NFS-e de " + ISS.meta.extrato + ")" : "";
 }
+const ISS_PADRAO = "4204608";   // Criciúma: município da maioria dos clientes da Amcont
 function atualizarIss(){
-  const campo = $("#c-iss-mun"), el = $("#dica-iss"), sel = $("#iss-mun");
-  if (sel.options.length === 1)
+  const campo = $("#c-iss-mun"), el = $("#dica-iss"), esc2 = $("#iss-esc"), sel = $("#iss-mun");
+  if (sel.options.length === 1){
     sel.insertAdjacentHTML("beforeend", Object.entries(ISS.mun).sort((a,b)=>a[1][0].localeCompare(b[1][0], "pt-BR")).map(([k,m])=>`<option value="${k}">${esc(m[0])}</option>`).join(""));
+    if (ISS.mun[ISS_PADRAO]) sel.value = ISS_PADRAO;
+  }
   campo.hidden = !(TIPO === "servico" && MODO !== "compra" && $("#regime").value !== "simples");
+  esc2.innerHTML = "";
   if (campo.hidden) return;
   const c = issConsulta(), k = issChave(), mudou = k !== ISS_APLIC; ISS_APLIC = k;
   const fonte = "tabela do Portal da NFS-e Nacional, extrato de " + ISS.meta.extrato;
   const fim = " A tabela é informada pelo município e pode estar desatualizada: confira a lei municipal. Ela não considera ISS fixo, benefício ou regime especial.";
+  const aviso = t => { esc2.style.cssText = "font-size:12px;color:#9A3B1E;margin:-6px 0 10px;line-height:1.4"; esc2.innerHTML = t; };
   if (!c){ el.textContent = "Opcional. Com o município e o item da LC 116 escolhidos, a alíquota de ISS vem da " + fonte + ". Nesta versão, só municípios de Santa Catarina."; return; }
-  if (!c.item){ el.textContent = "Escolha o serviço pelo item da LC 116 para trazer a alíquota de ISS de " + c.nome + (FICHA && FICHA.lcItens ? ". O NBS escolhido corresponde a mais de um item: restrinja ao item na ficha ao lado." : "."); return; }
+  if (!c.item){ el.textContent = "Escolha o serviço pelo item da LC 116 para trazer a alíquota de ISS de " + c.nome + (FICHA && FICHA.lcItens ? ". O NBS escolhido corresponde a mais de um item: restrinja ao item na ficha ao lado." : ".") + fim; return; }
   if (c.v === null || c.v === undefined){
-    el.textContent = c.nome + " não tem alíquota para o item " + c.item + " na " + fonte + ". O campo abaixo não foi alterado: informe a alíquota da lei municipal."; return; }
+    el.textContent = c.nome + " não tem alíquota para o item " + c.item + " na " + fonte + ". O campo abaixo não foi alterado: informe a alíquota da lei municipal.";
+    aviso(esc(c.nome) + " não tem alíquota de ISS para o item " + esc(c.item) + " na tabela. Informe a alíquota da lei municipal.");
+    return; }
   if (Array.isArray(c.v)){
-    el.innerHTML = esc(c.nome) + ": o item " + esc(c.item) + " tem alíquotas diferentes por desdobro na " + esc(fonte) + ". Escolha o código de tributação nacional: "
-      + c.v.map(([d,a])=> a === null ? esc(c.item + "." + d) + " sem alíquota" : `<button type="button" class="btn" style="padding:2px 7px;font-size:12px;margin:2px 0" data-issv="${a}">${esc(c.item + "." + d)}: ${issPct(a)}</button>`).join(" ") + "." + esc(fim);
+    el.textContent = c.nome + ": o item " + c.item + " tem alíquotas diferentes por desdobro na " + fonte + ". O campo abaixo não foi alterado: escolha o código de tributação nacional.";
+    aviso(esc(c.nome) + ", item " + esc(c.item) + ": a alíquota depende do código de tributação nacional. Escolha: "
+      + c.v.map(([d,a])=> a === null ? esc(c.item + "." + d) + " sem alíquota" : `<button type="button" class="btn" style="padding:2px 7px;font-size:12px;margin:2px 0" data-issv="${a}">${esc(c.item + "." + d)}: ${issPct(a)}</button>`).join(" "));
     return; }
   if (mudou) $("#icms-venda").value = c.v;
   const atual = num("icms-venda"), igual = Math.abs(atual - c.v) < 1e-9;
@@ -2873,9 +2882,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.25";
+window.AMCONT_VERSAO="2026.8.26";
 (function(){
-  var VT="Versão 2026.8.25, de 03/12/2026 12:18. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.26, de 03/12/2026 14:29. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
