@@ -506,8 +506,9 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
           <p class="dica" id="dica-destino"></p>
         </div>
         <div class="campo" id="c-iss-mun" hidden>
-          <label for="iss-mun">Município onde o ISS é devido (Santa Catarina)</label>
-          <select id="iss-mun"><option value="">Não informar: digitar a alíquota</option></select>
+          <label for="iss-mun">Estado e município onde o ISS é devido</label>
+          <div style="display:flex;gap:8px"><select id="iss-uf" aria-label="Estado" style="flex:0 0 76px"></select>
+          <select id="iss-mun" aria-label="Município" style="flex:1;min-width:0"><option value="">Não informar: digitar a alíquota</option></select></div>
           <p class="dica" id="dica-iss"></p>
           <div id="iss-esc"></div>
         </div>
@@ -671,7 +672,7 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.26",
+ "versaoDados": "2026.8.27",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS provisória: 11,3% calculados pelo TCU (11,2% em 2027 e 2028), aguardando resolução do Senado. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -2416,8 +2417,24 @@ function navPos(o){
   $("#prem-res").innerHTML = p.join(" · ");
 }
 /* R31-01: ISS por município de SC. ISS.mun[ibge] = [nome, alíquota mais comum, {índice do item: alíquota | null | [[desdobro, alíquota]]}] */
-const ISS = JSON.parse(document.getElementById("amcont-iss").textContent);
-const ISS_IX = new Map(ISS.itens.map((c,i)=>[c,i]));
+let ISS = JSON.parse(document.getElementById("amcont-iss").textContent);
+let ISS_IX = new Map(ISS.itens.map((c,i)=>[c,i]));
+const ISS_TAB = {SC: ISS};          // tabelas por UF já carregadas
+const ISS_UFS = ["AC","AL","AM","AP","BA","CE","ES","GO","MA","MG","MS","MT","PA","PB","PE","PI","PR","RJ","RN","RO","RR","RS","SC","SE","SP","TO"];
+let ISS_UF = "SC", ISS_PEND = null, ISS_FALHA = null, ISS_QUERIDA = "SC";
+function issBuscar(uf){
+  ISS_PEND = uf;
+  fetch("iss/" + uf + ".json?v=" + encodeURIComponent(window.AMCONT_VERSAO || ""))
+    .then(r=>{ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(t=>{ ISS_TAB[uf] = t; ISS_PEND = null; calcular(); })
+    .catch(()=>{ ISS_PEND = null; ISS_FALHA = uf; calcular(); });
+}
+function issPopular(){
+  const sel = $("#iss-mun"); if (sel.dataset.uf === ISS_UF) return; sel.dataset.uf = ISS_UF;
+  sel.innerHTML = '<option value="">Não informar: digitar a alíquota</option>'
+    + Object.entries(ISS.mun).sort((a,b)=>a[1][0].localeCompare(b[1][0], "pt-BR")).map(([k,m])=>`<option value="${k}">${esc(m[0])}</option>`).join("");
+  if (ISS_UF === "SC" && ISS.mun[ISS_PADRAO]) sel.value = ISS_PADRAO;
+}
 let ISS_APLIC = null;
 const issPct = v => v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}) + "%";
 function issItem(){ return TIPO !== "servico" ? null : (LCP || (FICHA && FICHA.lc) || null); }
@@ -2435,18 +2452,30 @@ function issRotulo(){
 const ISS_PADRAO = "4204608";   // Criciúma: município da maioria dos clientes da Amcont
 function atualizarIss(){
   const campo = $("#c-iss-mun"), el = $("#dica-iss"), esc2 = $("#iss-esc"), sel = $("#iss-mun");
-  if (sel.options.length === 1){
-    sel.insertAdjacentHTML("beforeend", Object.entries(ISS.mun).sort((a,b)=>a[1][0].localeCompare(b[1][0], "pt-BR")).map(([k,m])=>`<option value="${k}">${esc(m[0])}</option>`).join(""));
-    if (ISS.mun[ISS_PADRAO]) sel.value = ISS_PADRAO;
-  }
+  const ufSel = $("#iss-uf");
+  if (!ufSel.options.length) ufSel.innerHTML = ISS_UFS.map(u=>`<option${u === "SC" ? " selected" : ""}>${u}</option>`).join("");
   campo.hidden = !(TIPO === "servico" && MODO !== "compra" && $("#regime").value !== "simples");
   esc2.innerHTML = "";
-  if (campo.hidden) return;
+  if (campo.hidden){ issPopular(); return; }
+  const quer = ufSel.value;
+  if (quer !== ISS_QUERIDA){ ISS_QUERIDA = quer; ISS_FALHA = null; }
+  if (quer !== ISS_UF){
+    if (ISS_TAB[quer]){ ISS_UF = quer; ISS = ISS_TAB[quer]; ISS_IX = new Map(ISS.itens.map((c,i)=>[c,i])); }
+    else {
+      if (!ISS_PEND && ISS_FALHA !== quer) issBuscar(quer);
+      sel.innerHTML = '<option value="">' + (ISS_FALHA === quer ? "Tabela indisponível" : "Carregando…") + '</option>'; sel.dataset.uf = "";
+      if (ISS_FALHA === quer){
+        el.textContent = "A tabela de " + quer + " não pôde ser carregada: a consulta por município de outros estados precisa do site da Central Fiscal e de conexão. Informe a alíquota da lei municipal no campo abaixo.";
+        esc2.style.cssText = "font-size:12px;color:#9A3B1E;margin:-6px 0 10px;line-height:1.4"; esc2.textContent = "Tabela de ISS de " + quer + " indisponível. Informe a alíquota da lei municipal.";
+      } else el.textContent = "Carregando a tabela de " + quer + "…";
+      return; }
+  }
+  issPopular();
   const c = issConsulta(), k = issChave(), mudou = k !== ISS_APLIC; ISS_APLIC = k;
   const fonte = "tabela do Portal da NFS-e Nacional, extrato de " + ISS.meta.extrato;
   const fim = " A tabela é informada pelo município e pode estar desatualizada: confira a lei municipal. Ela não considera ISS fixo, benefício ou regime especial.";
   const aviso = t => { esc2.style.cssText = "font-size:12px;color:#9A3B1E;margin:-6px 0 10px;line-height:1.4"; esc2.innerHTML = t; };
-  if (!c){ el.textContent = "Opcional. Com o município e o item da LC 116 escolhidos, a alíquota de ISS vem da " + fonte + ". Nesta versão, só municípios de Santa Catarina."; return; }
+  if (!c){ el.textContent = "Opcional. Com o município e o item da LC 116 escolhidos, a alíquota de ISS vem da " + fonte + ". Escolha o estado e o município. O extrato do Portal não traz o Distrito Federal nem municípios com sistema próprio de nota fiscal, entre eles várias capitais (São Paulo, Rio de Janeiro e Belo Horizonte, por exemplo): nesses casos, informe a alíquota da lei municipal."; return; }
   if (!c.item){ el.textContent = "Escolha o serviço pelo item da LC 116 para trazer a alíquota de ISS de " + c.nome + (FICHA && FICHA.lcItens ? ". O NBS escolhido corresponde a mais de um item: restrinja ao item na ficha ao lado." : ".") + fim; return; }
   if (c.v === null || c.v === undefined){
     el.textContent = c.nome + " não tem alíquota para o item " + c.item + " na " + fonte + ". O campo abaixo não foi alterado: informe a alíquota da lei municipal.";
@@ -2882,9 +2911,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.26";
+window.AMCONT_VERSAO="2026.8.27";
 (function(){
-  var VT="Versão 2026.8.26, de 03/12/2026 14:29. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.27, de 03/12/2026 20:11. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
