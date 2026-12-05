@@ -608,7 +608,7 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
           <p class="dica">No Lucro Presumido eles incidem sobre a receita, então entram no fluxo de caixa da venda.</p>
           <label style="margin-top:9px"><input type="checkbox" id="lc224" style="width:auto;margin-right:7px">
             Receita anual acima de R$ 5 milhões</label>
-          <p class="dica">A LC 224/2025 acresce 10% aos percentuais de presunção sobre a receita que excede R$ 5 milhões no ano (8% passa a 8,8%). Há decisões judiciais suspendendo a regra.</p>
+          <p class="dica">A LC 224/2025 acresce 10% aos percentuais de presunção sobre a receita que excede R$ 5 milhões no ano (8% passa a 8,8%). A LC 239/2026 eleva o acréscimo para 20% a partir de 2027 (8% passa a 9,6%). A simulação aplica o acréscimo sobre toda a receita quando a caixa está marcada. Há decisões judiciais suspendendo a regra.</p>
         </div>
       </div>
     </section>
@@ -672,7 +672,7 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.30",
+ "versaoDados": "2026.8.31",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS provisória: 11,3% calculados pelo TCU (11,2% em 2027 e 2028), aguardando resolução do Senado. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -746,7 +746,8 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
   "limiteAdicional": 240000,
   "aliqAdicional": 0.1,
   "limitePresuncao": 5000000,
-  "acrescimoPresuncao": 0.1
+  "acrescimoPresuncao": 0.1,
+  "acrescimoPresuncao2027": 0.2
  },
  "atividades": [
   {
@@ -1086,7 +1087,7 @@ function opcoes(){
     cofins: reg==="real" ? P.regimeAtual.cofinsNaoCumulativo : P.regimeAtual.cofinsCumulativo,
     is: (ANO >= 2027 && TIPO === "produto") ? num("is")/100 : 0,
     r: incl ? (at.presIrpj*P.lucro.aliqIrpj + at.presCsll*P.lucro.aliqCsll)
-              * (1 + ($("#lc224").checked ? (P.lucro.acrescimoPresuncao || 0) : 0)) : 0
+              * (1 + ($("#lc224").checked ? ((ANO >= 2027 ? P.lucro.acrescimoPresuncao2027 : P.lucro.acrescimoPresuncao) || 0) : 0)) : 0
   };
 }
 
@@ -2914,9 +2915,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.30";
+window.AMCONT_VERSAO="2026.8.31";
 (function(){
-  var VT="Versão 2026.8.30, de 05/12/2026 13:03. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.31, de 05/12/2026 16:36. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";

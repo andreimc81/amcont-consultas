@@ -733,7 +733,7 @@ details.eq>summary em{font-style:normal;font-weight:400;font-size:12.5px;color:v
   <div class="rod" id="rodape-notas">
     <h3>Antes de usar este número</h3>
     <ol>
-      <li>Receita anual acima de R$ 5 milhões no Lucro Presumido: a presunção recebe o acréscimo de 10% da LC 224/2025 sobre a parcela excedente. Há decisões judiciais suspendendo a regra.</li>
+      <li>Receita anual acima de R$ 5 milhões no Lucro Presumido: a presunção recebe o acréscimo da LC 224/2025 sobre a parcela excedente: 10% em 2026 e 20% a partir de 2027 (LC 239/2026). Há decisões judiciais suspendendo a regra.</li>
       <li>O crédito de CBS e IBS das entradas é calculado sem o ICMS destacado na base, e o crédito de ICMS acompanha a redução do imposto de 2029 a 2032.</li>
       <li>A CBS é provisória: 11,3% calculados pelo TCU (11,2% em 2027 e 2028), aguardando resolução do Senado. O IBS de referência ainda é estimativa.</li>
       <li>A lei não definiu se CBS e IBS entram na base de cálculo do ICMS e do ISS. Por isso a ferramenta mostra uma faixa, e não um número único.</li>
@@ -753,7 +753,7 @@ details.eq>summary em{font-style:normal;font-weight:400;font-size:12.5px;color:v
 <script type="application/json" id="amcont-parametros">
 {
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.30",
+ "versaoDados": "2026.8.31",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; Acórdão TCU 2933/2026; Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS provisória: 11,3% calculados pelo TCU (11,2% em 2027 e 2028), aguardando resolução do Senado. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -827,7 +827,8 @@ details.eq>summary em{font-style:normal;font-weight:400;font-size:12.5px;color:v
   "limiteAdicional": 240000,
   "aliqAdicional": 0.1,
   "limitePresuncao": 5000000,
-  "acrescimoPresuncao": 0.1
+  "acrescimoPresuncao": 0.1,
+  "acrescimoPresuncao2027": 0.2
  },
  "atividades": [
   {
@@ -1173,11 +1174,12 @@ function motorReajuste(o){
      O adicional de IRPJ só incide acima de R$ 240.000, o que cria um degrau na
      equação dos tributos por dentro. As duas hipóteses são calculadas em forma
      fechada e a coerente é adotada. Mesmo algoritmo da planilha Amcont. */
-  const rBase = real ? 0 : (o.presIrpj*AL().aliqIrpj + o.presCsll*AL().aliqCsll);
+  const fAno = fatorLC224(o.ano), pIA = o.presIrpjBase*fAno, pCA = o.presCsllBase*fAno;
+  const rBase = real ? 0 : (pIA*AL().aliqIrpj + pCA*AL().aliqCsll);
   const base0 = liqAntes - impCano + (o.ipi ? ipiC : 0) - cred;
 
   function hipotese(comAdic){
-    const r = rBase + (comAdic && !real ? o.presIrpj*AL().aliqAdicional : 0);
+    const r = rBase + (comAdic && !real ? pIA*AL().aliqAdicional : 0);
     const base = base0 - (comAdic && !real ? AL().limiteAdicional*AL().aliqAdicional : 0);
     const A  = base/(1-i-r);
     const bc = (o.premissa === "lc") ? A*(1-i)/(1+c+b) : A*(1-i);
@@ -1188,14 +1190,14 @@ function motorReajuste(o){
     const NF = (A + cbsNF + ibsNF - k*(cbsD+ibsD+A))/(1-k);
     const BL = NF - cbsD - ibsD;
     return {NF, A, bc, cbsD, ibsD, cbsNF, ibsNF, BL,
-            bIrpj: real ? o.lucroLiq : BL*o.presIrpj};
+            bIrpj: real ? o.lucroLiq : BL*pIA};
   }
 
   const h1 = hipotese(false);
   const s = (real || h1.bIrpj <= AL().limiteAdicional) ? h1 : hipotese(true);
 
   const impD = ((o.premissa === "plp") ? s.NF-s.cbsNF-s.ibsNF : s.NF)*i;
-  const bCsll = real ? o.lucroLiq : s.BL*o.presCsll;
+  const bCsll = real ? o.lucroLiq : s.BL*pCA;
   const irpj = s.bIrpj*AL().aliqIrpj, adic = adicionalIRPJ(s.bIrpj), csll = bCsll*AL().aliqCsll;
   const cbsRec = s.cbsD-credC, ibsRec = s.ibsD-credB;
   const tribApos = cbsRec+ibsRec+(impD-impCano)+irpj+adic+csll;
@@ -1368,8 +1370,9 @@ function coletarGastos(){
   ];
 }
 
-function fatorLC224(){
-  const R = num("receita"), L = AL().limitePresuncao || 0, A = AL().acrescimoPresuncao || 0;
+function fatorLC224(ano){
+  // LC 224/2025: 10% em 2026; LC 239/2026: 20% a partir de 2027 (IRPJ em 1/1/2027, CSLL em 1/3/2027, simplificado para o ano todo)
+  const R = num("receita"), L = AL().limitePresuncao || 0, A = ((ano >= 2027 ? AL().acrescimoPresuncao2027 : AL().acrescimoPresuncao) || 0);
   return (L > 0 && R > L) ? 1 + A*(R-L)/R : 1;
 }
 function opcoes(premissa){
@@ -1382,7 +1385,8 @@ function opcoes(premissa){
     pis: reg==="real" ? RA().pisNaoCumulativo : RA().pisCumulativo,
     cofins: reg==="real" ? RA().cofinsNaoCumulativo : RA().cofinsCumulativo,
     // LC 224/2025: acrescimo de 10% na presuncao sobre a receita que excede R$ 5 milhoes no ano
-    presIrpj:num("p-irpj")/100*fatorLC224(), presCsll:num("p-csll")/100*fatorLC224(),
+    presIrpj:num("p-irpj")/100*fatorLC224(2026), presCsll:num("p-csll")/100*fatorLC224(2026),
+    presIrpjBase:num("p-irpj")/100, presCsllBase:num("p-csll")/100,
     regime:reg, receita:num("receita"), semPc:num("sem-pc")/100, lucroLiq:num("lucroliq"),
     gastos:coletarGastos().map(g => $("#reducao").value === "isento" ? Object.assign({}, g, {red:1}) : g), baseImp:num("g-bimp"), baseIpi:at.ipi ? num("g-bipi") : 0,
     anexo:$("#anexo").value, aliqSN:num("aliqsn")/100
@@ -1834,7 +1838,7 @@ sincronizar();
     let f = 1, bk = 1;
     if (reg !== "simples"){ const t = fatores(ano, prem); f = t.f; bk = t.bk; }
     const pI0 = num2("p-irpj") / 100, pC0 = num2("p-csll") / 100, T = reg === "simples" ? num("aliqsn") / 100 : 0;
-    const LP = A.limitePresuncao || 0, AC = A.acrescimoPresuncao || 0;
+    const LP = A.limitePresuncao || 0, AC = ((ano >= 2027 ? A.acrescimoPresuncao2027 : A.acrescimoPresuncao) || 0);
     const R0 = e.P / f;                                   // receita líquida unitária no preço informado
     function par(R, q){
       if (reg === "presumido"){
@@ -1912,7 +1916,7 @@ sincronizar();
     "O cálculo vale para um produto só, com preço e volume constantes. Se a empresa vende vários produtos, os custos fixos precisam ser divididos entre eles e o equilíbrio da empresa depende da mistura de vendas.",
     "Custos fixos incompletos dão um equilíbrio baixo demais. Inclua aluguel, folha e encargos, pró-labore, contador, energia, internet, sistemas, seguros, depreciação e financiamentos.",
     "As despesas variáveis são as que crescem com a venda: comissão, taxa de cartão, frete e embalagem. Elas incidem sobre o preço sem tributos.",
-    "No Lucro Presumido, o IRPJ e a CSLL incidem sobre a presunção da receita e são devidos mesmo sem lucro, o que eleva o equilíbrio. O adicional de IRPJ e o acréscimo da LC 224/2025 entram quando a receita anual passa dos limites. No Lucro Real, o imposto sobre o lucro só entra quando há lucro desejado. No Simples Nacional, vale o regime tradicional com a alíquota efetiva do DAS informada, sem considerar a opção pelo regime regular de CBS e IBS.",
+    "No Lucro Presumido, o IRPJ e a CSLL incidem sobre a presunção da receita e são devidos mesmo sem lucro, o que eleva o equilíbrio. O adicional de IRPJ e o acréscimo da presunção (LC 224/2025: 10% em 2026; LC 239/2026: 20% a partir de 2027) entram quando a receita anual passa dos limites. No Lucro Real, o imposto sobre o lucro só entra quando há lucro desejado. No Simples Nacional, vale o regime tradicional com a alíquota efetiva do DAS informada, sem considerar a opção pelo regime regular de CBS e IBS.",
     "O preço informado é o total da nota que o cliente paga e é mantido igual em todos os anos. A reforma muda a parcela do preço que fica com a empresa."
   ];
 
@@ -2092,9 +2096,9 @@ sincronizar();
 
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.30";
+window.AMCONT_VERSAO="2026.8.31";
 (function(){
-  var VT="Versão 2026.8.30, de 05/12/2026 13:03. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.31, de 05/12/2026 16:36. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
