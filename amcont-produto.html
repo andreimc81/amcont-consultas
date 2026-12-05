@@ -660,7 +660,7 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
       <li>O crédito transferido por fornecedor do Simples é limitado ao que ele paga dentro do DAS. No Simples tradicional vale para a CBS, o IBS e o ICMS; no optante do regime regular de CBS e IBS, só para o ICMS, que continua no DAS. No ICMS, a alíquota efetiva de ICMS da faixa dele, e não a alíquota cheia da nota. O crédito de ICMS só existe para mercadoria destinada a revenda ou industrialização.</li>
       <li>O PIS e a COFINS de hoje seguem o tratamento do produto: monofásico e alíquota zero não pagam na revenda e não geram crédito na compra. Fabricante e importador de produto monofásico pagam a alíquota concentrada da Tabela 4.3.10 da EFD-Contribuições.</li>
       <li>O ICMS de Santa Catarina é sugerido pela alíquota interna da lei. Substituição tributária, TTD, crédito presumido e operações interestaduais não são simulados.</li>
-      <li>A margem de contribuição aqui é antes das despesas fixas. Não é lucro.</li>
+      <li>A margem de contribuição aqui é o que sobra do preço depois dos tributos da venda e do custo informado, antes das despesas fixas. Não é lucro nem markup. A ferramenta parte do preço praticado hoje e mostra o preço que mantém essa mesma margem depois da reforma.</li>
       <li>Bases de cálculo conforme a LC 214/2025: a CBS e o IBS não incidem sobre si mesmos nem sobre o ICMS e o ISS (art. 12, § 2º). O ICMS e o ISS são calculados, por padrão, sobre o total da nota, incluindo CBS e IBS, que é a posição de São Paulo, Minas Gerais e Paraná para o ICMS e da Prefeitura de São Paulo para o ISS. O tema ainda não tem lei, há tese contrária e Santa Catarina não se manifestou sobre 2027: a opção "Base do ICMS e do ISS" simula os dois cenários.</li>
       <li>Análise de um produto, não da empresa. Para o efeito no faturamento total, use a calculadora de empresa.</li>
     </ol>
@@ -672,7 +672,7 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.28",
+ "versaoDados": "2026.8.30",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS provisória: 11,3% calculados pelo TCU (11,2% em 2027 e 2028), aguardando resolução do Senado. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -2342,6 +2342,9 @@ function montarRelatorio(){
       + kpi("Redução da margem por unidade", BRL.format(LA.perda), PCT(LA.pperda) + " da margem") + `</div>`;
   }
   const S = [];
+  S.push(["Como ler esta simulação", `<p>Esta ferramenta parte do <b>preço que a empresa já pratica hoje</b>. Ela presume que o empresário já tem o seu próprio método para formar o preço de venda e <b>não calcula preço de equilíbrio nem preço ideal</b>. O que ela calcula é o preço necessário, em cada ano da transição, para <b>manter a mesma margem de contribuição de hoje</b> depois da reforma tributária.</p>`
+    + `<p><b>Margem de contribuição não é lucro e não é markup.</b> É o que sobra do preço, por unidade, depois dos tributos da venda e do custo informado, antes das despesas fixas. Markup é o percentual aplicado sobre o custo para formar o preço. Lucro só existe depois de descontar também as despesas fixas e os demais custos da empresa. Por isso este resultado não diz se o produto dá lucro: diz quanto o preço precisa mudar para a margem de hoje não se perder com a mudança dos tributos.</p>`
+    + `<p>O empresário deve ter ciência disso ao usar os valores: o preço calculado preserva a margem que ele já tem, boa ou ruim.</p>`]);
   S.push(["Premissas", `<table class="r-prem"><tbody>` + P1.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join("") + `</tbody></table>`]);
   const fi = limpo($("#ficha")); if (fi && $("#ficha").offsetHeight > 0) S.push(["Classificação do código", fi]);
   { const pct = o.pv > 0 ? PCT(H.mc / o.pv) : "", it = sv ? "serviço" : "produto";
@@ -2911,9 +2914,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.28";
+window.AMCONT_VERSAO="2026.8.30";
 (function(){
-  var VT="Versão 2026.8.28, de 04/12/2026 08:25. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.30, de 05/12/2026 13:03. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
