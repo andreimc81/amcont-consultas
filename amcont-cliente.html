@@ -753,7 +753,7 @@ details.eq>summary em{font-style:normal;font-weight:400;font-size:12.5px;color:v
 <script type="application/json" id="amcont-parametros">
 {
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.31",
+ "versaoDados": "2026.8.32",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; Acórdão TCU 2933/2026; Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS provisória: 11,3% calculados pelo TCU (11,2% em 2027 e 2028), aguardando resolução do Senado. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -1917,7 +1917,8 @@ sincronizar();
     "Custos fixos incompletos dão um equilíbrio baixo demais. Inclua aluguel, folha e encargos, pró-labore, contador, energia, internet, sistemas, seguros, depreciação e financiamentos.",
     "As despesas variáveis são as que crescem com a venda: comissão, taxa de cartão, frete e embalagem. Elas incidem sobre o preço sem tributos.",
     "No Lucro Presumido, o IRPJ e a CSLL incidem sobre a presunção da receita e são devidos mesmo sem lucro, o que eleva o equilíbrio. O adicional de IRPJ e o acréscimo da presunção (LC 224/2025: 10% em 2026; LC 239/2026: 20% a partir de 2027) entram quando a receita anual passa dos limites. No Lucro Real, o imposto sobre o lucro só entra quando há lucro desejado. No Simples Nacional, vale o regime tradicional com a alíquota efetiva do DAS informada, sem considerar a opção pelo regime regular de CBS e IBS.",
-    "O preço informado é o total da nota que o cliente paga e é mantido igual em todos os anos. A reforma muda a parcela do preço que fica com a empresa."
+    "O preço informado é o total da nota que o cliente paga e é mantido igual em todos os anos. A reforma muda a parcela do preço que fica com a empresa.",
+    "O resultado é o equilíbrio contábil. Para o equilíbrio financeiro, tire dos custos fixos o que não sai do caixa, como a depreciação. Para o equilíbrio econômico, informe no lucro desejado o retorno que os sócios esperam do capital. Atenção: o lucro desejado é o valor depois do IRPJ e da CSLL; se o retorno que você tem em mente é antes do imposto, informe-o já líquido."
   ];
 
   function render(){
@@ -2096,9 +2097,9 @@ sincronizar();
 
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.31";
+window.AMCONT_VERSAO="2026.8.32";
 (function(){
-  var VT="Versão 2026.8.31, de 05/12/2026 16:36. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.32, de 05/12/2026 23:37. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
