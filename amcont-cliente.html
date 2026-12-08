@@ -672,6 +672,24 @@ details.eq>summary em{font-style:normal;font-weight:400;font-size:12.5px;color:v
       <ol class="eq-av-l" id="eq-avisos"></ol>
     </div>
   </details>
+
+  <details class="eq" id="al-det">
+    <summary>Renda de aluguel de imóveis <em>opcional, para pessoa jurídica que aluga imóveis</em></summary>
+    <div class="eq-corpo">
+      <p class="dica">Simula o IBS, a CBS, o PIS, a COFINS, o IRPJ e a CSLL sobre o aluguel de imóveis, de 2026 a 2033, e mostra os dados da nota fiscal. Usa o regime, o ano e a premissa jurídica escolhidos acima. Vale para Lucro Presumido e Lucro Real.</p>
+      <div class="eq-grade">
+        <div class="campo"><label for="al-v">Valor mensal do aluguel (R$)</label><input id="al-v" type="number" step="0.01" value="10000"></div>
+        <div class="campo"><label for="al-m">O valor informado é</label><select id="al-m"><option value="fora">Sem IBS e CBS: o tributo é cobrado do locatário além do aluguel</option><option value="absorve">O total que o locatário paga: o locador absorve o tributo</option></select></div>
+        <div class="campo"><label for="al-t">Tipo de imóvel</label><select id="al-t"><option value="nr">Não residencial</option><option value="re">Residencial</option><option value="zr">Zona de reabilitação urbana</option><option value="rh">Residencial por até 90 dias</option></select></div>
+        <div class="campo"><label for="al-n">Número de imóveis</label><input id="al-n" type="number" step="1" min="1" value="1"><p class="dica">Serve para o redutor social de R$ 600 por imóvel residencial. O valor do aluguel é o total dos imóveis.</p></div>
+        <div class="campo"><label for="al-d">Despesas do imóvel por mês (R$)</label><input id="al-d" type="number" step="0.01" value="0"><p class="dica">Manutenção, administração, depreciação e juros. No Lucro Real, reduzem o lucro tributável.</p></div>
+        <div class="campo"><label for="al-dc">Parte das despesas que gera crédito de IBS e CBS (R$)</label><input id="al-dc" type="number" step="0.01" value="0"><p class="dica">Valor da nota dos fornecedores que destacam IBS e CBS. Deve estar incluído nas despesas acima.</p></div>
+        <div class="campo"><label for="al-ic">IPTU e condomínio repassados ao locatário (R$)</label><input id="al-ic" type="number" step="0.01" value="0"><p class="dica">Não entram na base do IBS e da CBS. Só aparecem no total pago pelo locatário.</p></div>
+      </div>
+      <div id="al-out" aria-live="polite"></div>
+      <ol class="eq-av-l" id="al-avisos"></ol>
+    </div>
+  </details>
   </div><!-- fim tela-sim -->
 
   <!-- ---------- configuracao ---------- -->
@@ -753,7 +771,7 @@ details.eq>summary em{font-style:normal;font-weight:400;font-size:12.5px;color:v
 <script type="application/json" id="amcont-parametros">
 {
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.32",
+ "versaoDados": "2026.8.33",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; Acórdão TCU 2933/2026; Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS provisória: 11,3% calculados pelo TCU (11,2% em 2027 e 2028), aguardando resolução do Senado. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -1951,6 +1969,144 @@ sincronizar();
 
 </script>
 <script>
+/* R38-01: renda de aluguel de imóveis por pessoa jurídica (simulador da empresa). Valores mensais.
+   Base legal lida: LC 214/2025, arts. 251 (regime específico), 252, § 1º, I (cessão de uso e de espaço seguem a locação),
+   253 (residencial até 90 dias segue hotelaria), 254, III (fato gerador no pagamento), 255, § 2º (tributos e despesas de condomínio
+   fora da base), 260 (redutor social de R$ 600 por imóvel residencial), 261, parágrafo único (redução de 70%), 158, parágrafo único
+   (redução de 80% em zona reabilitada), 281 (hotelaria, redução de 40%) e 47 (créditos). Lei 9.249/1995, arts. 15, § 1º, III, c, e 20, I
+   (presunção de 32% para IRPJ e CSLL na locação de bens imóveis). LC 123/2006, art. 17, XV (locação de imóveis próprios veda o Simples). */
+(function(){
+  const num2 = id => { const n = parseFloat(document.getElementById(id).value); return isNaN(n) ? 0 : n; };
+  const esc4 = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const pct2 = x => (x * 100).toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2}) + "%";
+  const PRES = 0.32, REDUTOR = 600;
+  const TIPOS = {
+    nr:{nome:"Imóvel não residencial", red:0.7, nbs:"1.1002.20.00", cc:"200027", ccn:"Operações de locação, cessão onerosa e arrendamento de bens imóveis", indop:"020101 ou 020102", redutor:false,
+        aviso:""},
+    re:{nome:"Imóvel residencial", red:0.7, nbs:"1.1002.10.00", cc:"200027", ccn:"Operações de locação, cessão onerosa e arrendamento de bens imóveis", indop:"020101 ou 020102", redutor:true,
+        aviso:""},
+    zr:{nome:"Imóvel em zona de reabilitação urbana", red:0.8, nbs:"1.1002.20.00 ou 1.1002.10.00", cc:"200026", ccn:"Locação de imóveis localizados nas zonas reabilitadas", indop:"020101 ou 020102", redutor:false,
+        aviso:"A redução de 80% vale por 5 anos a partir do habite-se e depende de a zona estar delimitada por lei municipal (LC 214, arts. 158, parágrafo único, e 162, VI). Se o imóvel for residencial, o redutor social não foi aplicado aqui: confira."},
+    rh:{nome:"Imóvel residencial por até 90 dias (hotelaria)", red:0.4, nbs:"1.1002.10.00", cc:"200048", ccn:"Hotelaria, Parques de Diversão e Parques Temáticos", indop:"030101", redutor:false,
+        aviso:"Residencial por até 90 dias ininterruptos segue as regras de hotelaria (LC 214, art. 253), com redução de 40% (art. 281). O redutor social não foi aplicado: confira."}
+  };
+
+  function entradas(){
+    return {V:num2("al-v"), modo:document.getElementById("al-m").value, tipo:document.getElementById("al-t").value,
+            n:Math.max(1, Math.round(num2("al-n")) || 1), D:Math.max(0, num2("al-d")), Dc:Math.max(0, num2("al-dc")), ic:Math.max(0, num2("al-ic"))};
+  }
+
+  function calc(ano, prem, e){
+    const reg = $("#regime").value, A = AL(), a = aliquotas(ano), RAp = RA();
+    const T = TIPOS[e.tipo] || TIPOS.nr, tFull = a.cbs + a.ibs, t = tFull * (1 - T.red);
+    const redMax = T.redutor ? REDUTOR * e.n : 0;
+    let V, R, tax;
+    if (e.modo === "absorve"){          // o aluguel informado é o total que o locatário paga
+      const tot = e.V;
+      if (prem === "prof"){ R = Math.min(redMax, tot); tax = (tot - R) * t; V = tot - tax; }
+      else {
+        V = (tot + redMax * t) / (1 + t);                 // o redutor integral cabe na base
+        if (V >= redMax) { R = redMax; tax = (V - R) * t; }
+        else { V = tot; R = tot; tax = 0; }               // redutor maior que a base: sem tributo
+      }
+    } else {                             // o tributo é cobrado do locatário além do aluguel
+      V = e.V; R = Math.min(redMax, V);
+      if (prem === "prof"){ const tot = (V - R * t) / (1 - t); tax = tot - V; } else tax = (V - R) * t;
+    }
+    const cred = e.Dc * tFull / (1 + tFull);          // crédito de IBS e CBS sobre as despesas (mesma convenção do simulador)
+    const pc = ano === 2026 ? V * (reg === "real" ? RAp.pisNaoCumulativo + RAp.cofinsNaoCumulativo : RAp.pisCumulativo + RAp.cofinsCumulativo) : 0;
+    const adicLim = A.limiteAdicional / 12;
+    let irpj = 0, csll = 0, fat = 1;
+    if (reg === "presumido"){
+      const LP = A.limitePresuncao || 0, AC = ((ano >= 2027 ? A.acrescimoPresuncao2027 : A.acrescimoPresuncao) || 0), RAn = 12 * V;
+      fat = (LP > 0 && RAn > LP) ? 1 + AC * (RAn - LP) / RAn : 1;
+      const bI = V * PRES * fat; irpj = bI * A.aliqIrpj + Math.max(0, bI - adicLim) * A.aliqAdicional; csll = V * PRES * fat * A.aliqCsll;
+    } else if (reg === "real"){
+      const lucro = V - pc - (e.D - cred);
+      if (lucro > 0){ irpj = lucro * A.aliqIrpj + Math.max(0, lucro - adicLim) * A.aliqAdicional; csll = lucro * A.aliqCsll; }
+    }
+    const liq = tax - cred;
+    const sobra = V - (e.D - cred) - pc - irpj - csll;
+    return {ano, V, R, tax, cred, liq, pc, irpj, csll, fat, t, tFull, redPerc:T.red,
+            carga:V > 0 ? (liq + pc + irpj + csll) / V : 0, sobra, totalLocatario:V + tax + e.ic};
+  }
+
+  function anosAl(e){ return ANOS.map(an => calc(an, $("#premissa").value, e)); }
+  function kpiA(rot, val, obs, pri, rel){ return `<div class="${rel ? "" : "eq-k"}${pri ? (rel ? "pri" : " pri") : ""}"><span>${rot}</span><b>${val}</b>${obs ? `<small>${obs}</small>` : ""}</div>`; }
+
+  function dadosNota(e){
+    const T = TIPOS[e.tipo];
+    return `<p class="${"eq-cab"}">Dados para a emissão da NFS-e nacional (tabela de correlação v1.02.00, preliminar)</p>`
+      + `<table class="eq-tab"><tbody>`
+      + [["Item da NFS-e", "99.03.01 locação, 99.03.02 cessão onerosa, 99.03.03 arrendamento, 99.03.04 servidão, cessão de uso ou de espaço, 99.03.05 permissão de uso ou direito de passagem"],
+         ["NBS", T.nbs], ["Classificação tributária (cClassTrib)", T.cc + " " + T.ccn], ["Indicador de operação (indOp)", T.indop],
+         ["ISS", "Não incide sobre a locação de imóvel (fato gerador novo da LC 214)"]]
+        .map(x => `<tr><td style="text-align:left;font-weight:600">${esc4(x[0])}</td><td style="text-align:left">${esc4(x[1])}</td></tr>`).join("")
+      + `</tbody></table>`;
+  }
+
+  function corpo(e, rel){
+    const reg = $("#regime").value, prem = $("#premissa").value, T = TIPOS[e.tipo] || TIPOS.nr;
+    const KS = rel ? "r-kpis" : "eq-ks";
+    if (reg === "simples"){
+      return `<p class="eq-av"><b>Aluguel de imóvel próprio não é compatível com o Simples Nacional.</b> A LC 123/2006, art. 17, XV (redação da LC 214/2025), veda o Simples à empresa que realize atividade de locação de imóveis próprios. Escolha Lucro Presumido ou Lucro Real para simular.</p>`;
+    }
+    if (!(e.V > 0)) return `<p class="eq-av">Informe o valor mensal do aluguel para calcular.</p>`;
+    const r = calc(ANO, prem, e), tb = anosAl(e);
+    let h = `<div class="${KS}">`
+      + kpiA("IBS e CBS a recolher por mês", BRL.format(r.liq), "em " + ANO + (r.liq < 0 ? ", saldo credor" : "") + ": " + BRL.format(r.tax) + " devidos menos " + BRL.format(r.cred) + " de crédito", true, rel)
+      + kpiA("Carga total sobre o aluguel", pct2(r.carga), "IBS, CBS, PIS, COFINS, IRPJ e CSLL", false, rel)
+      + kpiA("Sobra mensal do locador", BRL.format(r.sobra), "depois de despesas e tributos", false, rel)
+      + kpiA("Total pago pelo locatário", BRL.format(r.totalLocatario), e.modo === "absorve" ? "o aluguel informado já é o total" : "aluguel, IBS e CBS, IPTU e condomínio", false, rel)
+      + `</div>`;
+    h += `<p class="${rel ? "" : "eq-cab"}">${rel ? "<b>" : ""}Alíquota efetiva de IBS e CBS sobre a base em ${ANO}: ${pct2(r.t)} (${pct2(r.tFull)} com redução de ${Math.round(T.red * 100)}%)${rel ? "</b>" : ""}${r.R > 0 ? ". Redutor social aplicado: " + BRL.format(r.R) : ""}</p>`;
+    h += `<table${rel ? "" : ' class="eq-tab"'}><thead><tr><th>Ano</th><th>IBS e CBS líquidos</th><th>PIS e COFINS</th><th>IRPJ e CSLL</th><th>Carga</th><th>Sobra do locador</th></tr></thead><tbody>`
+      + tb.map(x => `<tr${x.ano === ANO ? ' class="sel"' : ""}><td>${x.ano}</td><td>${BRL.format(x.liq)}</td><td>${BRL.format(x.pc)}</td><td>${BRL.format(x.irpj + x.csll)}</td><td>${pct2(x.carga)}</td><td>${BRL.format(x.sobra)}</td></tr>`).join("")
+      + `</tbody></table>`;
+    if (T.aviso) h += `<p class="eq-av">${esc4(T.aviso)}</p>`;
+    h += dadosNota(e);
+    return h;
+  }
+
+  const AVISOS_AL = [
+    "Vale para pessoa jurídica no Lucro Presumido ou no Lucro Real. A locação de imóveis próprios veda o Simples Nacional (LC 123/2006, art. 17, XV). Pessoa física só entra no IBS e na CBS acima de R$ 240.000 de aluguel no ano anterior ou com mais de 3 imóveis (LC 214, art. 251, § 1º, I) e não foi simulada.",
+    "Obrigação de emitir NFS-e nacional na locação, cessão onerosa e arrendamento de imóveis a partir de 1º de janeiro de 2027, inclusive no Simples (Ato Conjunto RFB/CGIBS nº 7/2026). A nota sai a cada pagamento do aluguel (LC 214, art. 254, III).",
+    "O IBS e a CBS têm alíquota reduzida em 70% na locação (LC 214, art. 261, parágrafo único). Não entram na base o IPTU, os emolumentos e as despesas de condomínio (art. 255, § 2º). No imóvel residencial, vale o redutor social de R$ 600 por imóvel (art. 260), até o limite da base. O texto da lei traz duas redações do art. 260; foi usada a da LC 227/2026, de R$ 600 por imóvel por mês, sem atualização pelo IPCA.",
+    "A opção de recolher 3,65% da receita bruta (LC 214, art. 487) vale só para contratos de prazo determinado firmados até a publicação da lei, e veda crédito e redutor social. Não foi simulada.",
+    "O IRPJ e a CSLL no Lucro Presumido usam a presunção de 32% da locação de imóveis (Lei 9.249/1995, arts. 15, § 1º, III, c, e 20, I). O acréscimo da presunção (LC 224/2025 e LC 239/2026) e o adicional de IRPJ consideram só o aluguel simulado; se a empresa tem outras receitas, os limites dependem da receita total. A alíquota de ISS não se aplica.",
+    "O crédito de IBS e CBS sobre as despesas segue a regra geral (LC 214, art. 47), exceto uso ou consumo pessoal, e só vale se o fornecedor destacar IBS e CBS em documento fiscal eletrônico. Informe só as despesas ligadas ao imóvel que geram crédito. No Lucro Real, o IRPJ e a CSLL usam o aluguel menos as despesas informadas; prejuízo não é compensado. Em 2026, o PIS e a COFINS entram sem créditos, e IBS e CBS ainda não são recolhidos.",
+    "A tabela de correlação da NFS-e (v1.02.00) é preliminar e pode mudar. Resultado é simulação: cada contrato precisa ser analisado."
+  ];
+
+  function render(){
+    const el = document.getElementById("al-out"); if (!el) return;
+    try { el.innerHTML = corpo(entradas(), false); } catch (err){ el.innerHTML = `<p class="eq-av">Não foi possível calcular com os dados informados.</p>`; }
+  }
+
+  window.alCalc = calc;
+  window.alHtmlRelatorio = function(){
+    const d = document.getElementById("al-det"); if (!d || !d.open) return "";
+    const e = entradas(); if (!(e.V > 0)) return "";
+    const T = TIPOS[e.tipo];
+    return `<table class="r-prem"><tbody>`
+      + [["Valor mensal do aluguel", BRL.format(e.V) + (e.modo === "absorve" ? " (já é o total que o locatário paga)" : " (sem IBS e CBS)")], ["Tipo de imóvel", T.nome], ["Número de imóveis", String(e.n)],
+         ["Despesas do imóvel por mês", BRL.format(e.D)], ["Despesas com crédito de IBS e CBS por mês", BRL.format(e.Dc)], ["IPTU e condomínio repassados", BRL.format(e.ic)]]
+        .map(x => `<tr><td>${esc4(x[0])}</td><td>${esc4(x[1])}</td></tr>`).join("") + `</tbody></table>`
+      + corpo(e, true)
+      + `<ol>` + AVISOS_AL.map(a => `<li>${esc4(a)}</li>`).join("") + `</ol>`;
+  };
+
+  document.addEventListener("input", ev => { if (ev.target && /^al-/.test(ev.target.id || "")) render(); });
+  document.addEventListener("change", ev => { if (ev.target && /^al-/.test(ev.target.id || "")) render(); });
+  const det = document.getElementById("al-det"); if (det) det.addEventListener("toggle", render);
+  const av = document.getElementById("al-avisos"); if (av) av.innerHTML = AVISOS_AL.map(a => `<li>${esc4(a)}</li>`).join("");
+  const orig = window.calcular;
+  if (typeof orig === "function") window.calcular = function(){ const r = orig.apply(this, arguments); render(); return r; };
+  render();
+})();
+
+</script>
+<script>
 /* R34-01: relatório em PDF do simulador da empresa, no padrão de documentos da Amcont.
    Montado na hora de imprimir (beforeprint) a partir dos mesmos motores da tela. */
 (function(){
@@ -2081,6 +2237,8 @@ sincronizar();
     S.push(["Todos os anos, de 2026 a 2033", todosAnos(tipo)]);
     const eqh = window.eqHtmlRelatorio ? window.eqHtmlRelatorio() : "";
     if (eqh) S.push(["Ponto de equilíbrio do produto", eqh]);
+    const alh = window.alHtmlRelatorio ? window.alHtmlRelatorio() : "";
+    if (alh) S.push(["Renda de aluguel de imóveis", alh]);
     const rod = document.querySelector("#rodape-notas ol");
     if (rod) S.push(["Antes de usar estes números", `<ol>${rod.innerHTML}</ol>`]);
     let h = `<p class="r-tit">Simulação de preço na Reforma Tributária</p>`
@@ -2097,9 +2255,9 @@ sincronizar();
 
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.32";
+window.AMCONT_VERSAO="2026.8.33";
 (function(){
-  var VT="Versão 2026.8.32, de 05/12/2026 23:37. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.33, de 08/12/2026 12:42. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
