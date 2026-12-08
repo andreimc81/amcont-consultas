@@ -194,10 +194,11 @@ header{padding:12px 0 0}
   #relatorio table.todos{font-size:7.5pt;table-layout:fixed}
   #relatorio table.todos th,#relatorio table.todos td{padding:3pt 2pt;text-align:right;white-space:nowrap}
   #relatorio table.todos td:first-child{white-space:normal}
-  #relatorio table.comp{font-size:7.5pt}
+  #relatorio table.comp{font-size:7pt;table-layout:auto}
+  #relatorio table.comp th,#relatorio table.comp td{padding:3pt 3pt;white-space:normal;word-break:keep-all}
   #relatorio table.comp th{white-space:normal;text-align:center;line-height:1.25}
-  #relatorio table.comp th:first-child,#relatorio table.comp td:first-child{width:21%;text-align:left}
-  #relatorio table.comp th:last-child,#relatorio table.comp td:last-child{width:17%}
+  #relatorio table.comp th:first-child,#relatorio table.comp td:first-child{text-align:left}
+  #relatorio table.comp th:last-child,#relatorio table.comp td:last-child{min-width:15%}
   #relatorio .r-sec:last-of-type p{font-size:8.5pt}
   #relatorio fieldset{border:0!important;padding:0!important}#relatorio legend{padding:0!important}
   #relatorio table.todos th:first-child,#relatorio table.todos td:first-child{width:25%;text-align:left}
@@ -672,7 +673,7 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.33",
+ "versaoDados": "2026.8.34",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS provisória: 11,3% calculados pelo TCU (11,2% em 2027 e 2028), aguardando resolução do Senado. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -2479,6 +2480,12 @@ function atualizarIss(){
   const fonte = "tabela do Portal da NFS-e Nacional, extrato de " + ISS.meta.extrato;
   const fim = " A tabela é informada pelo município e pode estar desatualizada: confira a lei municipal. Ela não considera ISS fixo, benefício ou regime especial.";
   const aviso = t => { esc2.style.cssText = "font-size:12px;color:#9A3B1E;margin:-6px 0 10px;line-height:1.4"; esc2.innerHTML = t; };
+  const itAl = issItem();
+  if (itAl && /^99\.03/.test(itAl)){
+    if (mudou) $("#icms-venda").value = 0;
+    el.textContent = "Locação, cessão e arrendamento de imóvel não têm ISS: a alíquota parte de 0%. A operação é tributada pelo IBS e pela CBS (LC 214/2025, arts. 251 a 263). Confira se o contrato inclui algum serviço à parte, como limpeza ou vigilância, que pode ter ISS próprio.";
+    return;
+  }
   if (!c){ el.textContent = "Opcional. Com o município e o item da LC 116 escolhidos, a alíquota de ISS vem da " + fonte + ". Escolha o estado e o município. O extrato do Portal não traz o Distrito Federal nem municípios com sistema próprio de nota fiscal, entre eles várias capitais (São Paulo, Rio de Janeiro e Belo Horizonte, por exemplo): nesses casos, informe a alíquota da lei municipal."; return; }
   if (!c.item){ el.textContent = "Escolha o serviço pelo item da LC 116 para trazer a alíquota de ISS de " + c.nome + (FICHA && FICHA.lcItens ? ". O NBS escolhido corresponde a mais de um item: restrinja ao item na ficha ao lado." : ".") + fim; return; }
   if (c.v === null || c.v === undefined){
@@ -2915,9 +2922,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.33";
+window.AMCONT_VERSAO="2026.8.34";
 (function(){
-  var VT="Versão 2026.8.33, de 08/12/2026 12:42. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.34, de 08/12/2026 13:34. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
