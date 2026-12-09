@@ -88,10 +88,31 @@ select{font-family:"IBM Plex Sans";font-size:14px}
 #prem #modo{max-width:520px;margin-bottom:14px}
 #prem-res{display:none;flex:1;font-size:14px;line-height:1.45}
 #prem.fechado #prem-grid{display:none}
+.ins-off{display:none!important}
+#etapas{display:flex;gap:2px;border-bottom:2px solid var(--petroleo);margin:0 0 14px;flex-wrap:wrap}
+#etapas [data-etapa]{font:600 14px Arial,sans-serif;background:transparent;border:0;padding:9px 16px;color:var(--petroleo);cursor:pointer;border-radius:4px 4px 0 0}
+#etapas [data-etapa] .n{display:inline-block;margin-right:6px;opacity:.7}
+#etapas [data-etapa][aria-selected=true]{background:var(--petroleo);color:#fff}
+#etapas #et-tudo{margin-left:auto;margin-bottom:4px}
+#prem.passos[data-passo="1"] [data-et]:not([data-et="1"]),#prem.passos[data-passo="2"] [data-et]:not([data-et="2"]),#prem.passos[data-passo="3"] [data-et]:not([data-et="3"]){display:none!important}
+#prem.passos #prem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#prem:not(.passos) #et-nav,#prem:not(.passos) #et-resumo,#prem:not(.passos) #et-vazio{display:none}
+#prem{scroll-margin-top:calc(var(--hh,120px) + var(--hb,0px))}
+#et-nav{display:flex;justify-content:space-between;gap:10px;padding:6px 0 10px}
+#et-resumo{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--nota);border-left:4px solid var(--petroleo);padding:10px 14px;margin-bottom:14px;font-size:14px;line-height:1.5}
+#prem.fechado #etapas,#prem.fechado #et-nav,#prem.fechado #et-resumo,#prem.fechado #et-vazio{display:none}
+@media(max-width:640px){#prem.passos #prem-grid{grid-template-columns:1fr}}
+@media print{#etapas,#et-nav{display:none!important}#prem [data-et]{display:block!important}#prem #prem-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}}
+#barra-topo{position:sticky;top:var(--hh,120px);z-index:40;background:var(--via);padding-bottom:10px}
+#barra-topo #prem-tg{margin-left:auto}
+#prem.fechado #prem-cab{margin-bottom:0}
+@media print{#barra-topo{position:static}}
+#prem-pe{display:flex;justify-content:flex-end;padding:4px 0 12px}
+#prem.fechado #prem-pe{display:none}
 #prem.fechado #prem-res{display:block}
 #prem.fechado #prem-cab h3{flex:0 0 auto}
 #prem.fechado #prem-cab{margin-bottom:8px}
-#abas{display:flex;gap:2px;border-bottom:2px solid var(--petroleo);margin-bottom:14px;position:sticky;top:var(--hh,120px);background:var(--via);z-index:30;padding-top:6px;overflow:hidden}
+#abas{display:flex;gap:2px;border-bottom:2px solid var(--petroleo);margin-bottom:14px;position:sticky;top:calc(var(--hh,120px) + var(--hb,0px));background:var(--via);z-index:30;padding-top:6px;overflow:hidden}
 #abas button{flex:1 1 auto;min-width:0;border:0;background:transparent;padding:10px 6px;font:500 13.5px "IBM Plex Sans";color:var(--petroleo-2);cursor:pointer;border-radius:4px 4px 0 0;white-space:nowrap;text-align:center}
 body.modo-compra #b-aliq,body.em-consulta #b-aliq{display:none}
 @media(max-width:1180px){#abas button{white-space:normal;line-height:1.2;font-size:12.5px}#abas button .n{display:none}}
@@ -223,11 +244,11 @@ header{padding:12px 0 0}
 #prem-grid .dica.balao{display:none;position:absolute;left:0;right:0;top:100%;z-index:35;margin:2px 0 0;background:#fff;border:1px solid var(--petroleo-2);border-radius:4px;box-shadow:0 6px 18px rgba(16,36,42,.18);padding:10px 12px;font-size:13px;line-height:1.45;color:var(--tinta)}
 #prem-grid .dica.balao.aberto{display:block}
 @media print{.aj{display:none}#prem-grid .dica.balao{display:block;position:static;border:0;box-shadow:none;padding:0;background:transparent}}
-body.em-consulta #prem,body.em-consulta #abas,body.em-consulta .aba-c,body.em-consulta #aba-nav{display:none!important}
+body.em-consulta #prem-tg,body.em-consulta #prem,body.em-consulta #abas,body.em-consulta .aba-c,body.em-consulta #aba-nav{display:none!important}
 body.em-consulta .grade{display:none!important}
 @media(max-width:1000px){#prem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#prem-grid{grid-template-columns:1fr}#prem-cab{flex-wrap:wrap}}
-@media print{#abas,#aba-nav,#prem-tg{display:none!important}.aba-c{display:block!important}#prem.fechado #prem-grid{display:grid}#prem.fechado #prem-res{display:none}}
+@media print{#abas,#aba-nav,#prem-tg,#prem-pe{display:none!important}.aba-c{display:block!important}#prem.fechado #prem-grid{display:grid}#prem.fechado #prem-res{display:none}}
 table.todos{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
 table.todos th,table.todos td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--linha);white-space:nowrap}
 table.todos th:first-child,table.todos td:first-child{text-align:left;white-space:normal;min-width:190px;position:sticky;left:0;background:var(--nota)}
@@ -397,7 +418,7 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
 </div></div></header>
 
 <main class="wrap">
-  <div class="barra">
+  <div class="barra" id="barra-topo">
     <button type="button" class="btn" id="b-abrir">Abrir estudo</button>
     <button type="button" class="btn forte" id="b-salvar">Salvar estudo</button>
     <button type="button" class="btn" id="b-consulta">Consultar tributação por código</button>
@@ -673,7 +694,7 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.37",
+ "versaoDados": "2026.8.38",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS provisória: 11,3% calculados pelo TCU (11,2% em 2027 e 2028), aguardando resolução do Senado. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -1767,6 +1788,24 @@ function perguntaAlimento(cod){
   if (/^200(4|5)/.test(cod)) return {perg:"O legume foi só cozido em água ou vapor, sem sal nem tempero? Só esse tem redução de 60%; conserva e pré-frito pagam integral.",
     nao:"Conserva ou preparado, com sal, salmoura, óleo, tempero ou molho. Ex.: milho e ervilha em lata, palmito em conserva, batata pré-frita congelada, seleta de legumes em salmoura",
     sim:[["Só cozido em água ou vapor, sem sal nem outro ingrediente. Ex.: milho cozido no vapor embalado a vácuo, legumes cozidos sem tempero", 0.6, s, "LC 214/2025, Anexo VII, item 16", "A lista de ingredientes deve ter só o legume."]]};
+  const e = DB.ncm[cod], ax = e && e.ax || "", it = e && e.it || "", cd = e ? St(e.c) : "";
+  if (/Anexo VII/.test(ax) && /Anexo IX/.test(ax) && /^(07|10|11|12)/.test(cod)){
+    const ix = it.split("|")[ax.split("|").findIndex(a=>/IX/.test(a))] || "";
+    const tem = n => new RegExp("(^|\\D)"+n+"(\\D|$)").test(ix);
+    const DIF = "Se quem compra é empresa do regime regular ou produtor rural ligado a crédito presumido, o imposto pode ficar diferido (art. 138, § 2º).";
+    const sim = [["Para consumo humano: vendido como alimento ou para a indústria de alimentos. Ex.: grão para moer, cozinhar ou empacotar, farinha para padaria", 0.6, "200034", "LC 214/2025, art. 135 e Anexo VII", ""]];
+    if (tem(10)) sim.push(["Semente para plantio, com registro no Ministério da Agricultura. Ex.: semente certificada, semente crioula ou de cultivar local", 0.6, "200038", "LC 214/2025, art. 138 e Anexo IX, item 10", "Exige registro no Ministério da Agricultura quando a lei pede (art. 138, § 1º). "+DIF]);
+    if (tem(19)) sim.push(["Para ração ou alimentação de animais de criação (gado, aves, suínos, peixes). Não vale para cães, gatos e outros animais domésticos", 0.6, "200038", "LC 214/2025, art. 138 e Anexo IX, item 19", DIF]);
+    if (tem(7)) sim.push(["Resíduo vegetal para adubo ou corretivo de solo", 0.6, "200038", "LC 214/2025, art. 138 e Anexo IX, item 7", DIF]);
+    if (sim.length > 1) return {perg:"Para que o produto é vendido? O mesmo código pode ser alimento, semente ou insumo agropecuário. A carga é a mesma (redução de 60%), mas o código da nota (cClassTrib) e o diferimento mudam.",
+      nao:"Outro uso, fora dos casos listados. Ex.: uso industrial não alimentar, ração para cães e gatos", sim};
+  }
+  const SECA = ["Fruta seca ou desidratada, sem açúcar. Ex.: uva-passa, banana-passa, damasco seco, ameixa seca sem açúcar", 0.6, "200034", "LC 214/2025, Anexo VII, item 14", "Sem açúcar nem adoçante na lista de ingredientes."];
+  const DOCE = "Com açúcar, adoçante ou cristalizada. Ex.: fruta cristalizada, banana-passa adoçada, cranberry desidratado com açúcar";
+  if (/^Só frutas frescas ou refrigeradas e frutas congeladas/.test(cd)) return {perg:"Como a fruta é vendida? Fresca tem alíquota zero; seca sem açúcar tem redução de 60%; com açúcar paga integral.",
+    nao:DOCE, sim:[["Fruta fresca, resfriada ou congelada sem açúcar. Ex.: banana, abacaxi, manga, uva de mesa, fruta congelada sem açúcar", 1, "200014", "LC 214/2025, Anexo XV, item 3", ""], SECA]};
+  if (/^08(04|06|13)/.test(cod) && /açúcar/.test(cd) && /Anexo VII/.test(ax)) return {perg:"A fruta seca tem açúcar ou adoçante? Sem açúcar tem redução de 60%; com açúcar paga integral.",
+    nao:DOCE, sim:[SECA]};
   return null;
 }
 function classificarNcm(cod){
@@ -2297,6 +2336,9 @@ function montarNav(){
     if (base) col[1].appendChild(bl);
   });
   col.forEach(c=>grid.appendChild(c)); prem.appendChild(grid);
+  $("#barra-topo").appendChild(prem.querySelector("#prem-tg"));
+  const pe = document.createElement("div"); pe.id = "prem-pe";
+  pe.innerHTML = `<button type="button" class="btn" id="prem-tg2">Recolher premissas</button>`; prem.appendChild(pe);
   const pf = document.createElement("div"); pf.id = "prem-ficha"; prem.appendChild(pf);
   const fi = prem.querySelector("#ficha"); if (fi) pf.appendChild(fi);
   main.insertBefore(prem, g);
@@ -2316,10 +2358,13 @@ function montarNav(){
   document.addEventListener("click", e=>{
     const b = e.target.closest("[data-aba]");
     if (b){ irAba(b.dataset.aba); const y = $("#abas").getBoundingClientRect().top; if (b.id === "b-aliq") $("#abas").scrollIntoView(); else if (y < 0 || b.closest("#aba-nav")) $("#prem").scrollIntoView(); return; }
+    if (e.target.id === "prem-tg2"){ $("#prem").classList.add("fechado"); $("#prem-tg").textContent = "Editar premissas"; ajustarAbas(); $("#prem").scrollIntoView({block:"start"}); return; }
     if (e.target.id === "prem-tg"){ const f = $("#prem").classList.toggle("fechado"); e.target.textContent = f ? "Editar premissas" : "Recolher premissas"; ajustarAbas(); }
   });
   montarBaloes();
+  montarEtapas();
   window.addEventListener("resize", ajustarAbas); ajustarAbas(); irAba("hoje");
+  if (window.ResizeObserver){ const ro = new ResizeObserver(ajustarAbas); ro.observe(document.querySelector("header")); ro.observe($("#barra-topo")); }
 }
 function montarBaloes(){
   let n = 0;
@@ -2444,7 +2489,50 @@ function montarRelatorio(){
   r.innerHTML = h;
 }
 window.addEventListener("beforeprint", montarRelatorio);
-function ajustarAbas(){ const h = document.querySelector("header"); if (h) document.documentElement.style.setProperty("--hh", h.offsetHeight + "px"); }
+const ETAPAS = ["Produto e empresa", "Entrevista fiscal", "Preço e simulação"];
+let ETAPA = 1;
+function montarEtapas(){
+  const prem = $("#prem"), grid = $("#prem-grid"), cols = [...grid.children], pf = $("#prem-ficha");
+  const marca = (el,n)=>{ if (el) el.dataset.et = n; };
+  marca($("#prem-topo"),1); marca(cols[0],1); marca(cols[1],1); marca(cols[2],3); marca(cols[3],3); marca(pf,2);
+  // tratamento de CBS e IBS e Imposto Seletivo são respostas fiscais: vão para a entrevista
+  ["#trat","#is"].forEach(q=>{ const c = $(q) && $(q).closest(".campo"); if (c && pf) pf.appendChild(c); });
+  const vazio = document.createElement("p"); vazio.id = "et-vazio"; vazio.className = "dica"; vazio.dataset.et = 2;
+  vazio.textContent = "Escolha o produto ou serviço na etapa 1 para ver as perguntas fiscais."; pf.before(vazio);
+  const res = document.createElement("div"); res.id = "et-resumo"; res.dataset.et = 3; grid.before(res);
+  const nav = document.createElement("div"); nav.id = "etapas"; nav.setAttribute("role","tablist");
+  nav.innerHTML = ETAPAS.map((t,i)=>`<button type="button" role="tab" data-etapa="${i+1}"><span class="n">${i+1}</span><span class="t">${t}</span></button>`).join("")
+    + (/interno/.test(location.hash) ? `<button type="button" class="btn" id="et-tudo">Ver tudo numa tela</button>` : "");
+  $("#prem-cab").after(nav);
+  const pn = document.createElement("div"); pn.id = "et-nav"; $("#prem-pe").before(pn);
+  prem.classList.add("passos");
+  document.addEventListener("click", e=>{
+    const b = e.target.closest("button[data-etapa]"); if (b){ irEtapa(+b.dataset.etapa, true); return; }
+    if (e.target.id === "et-tudo"){ const t = prem.classList.toggle("passos"); e.target.textContent = t ? "Ver tudo numa tela" : "Voltar às etapas"; ajustarAbas(); }
+  });
+  irEtapa(1);
+}
+function irEtapa(n, rolar){
+  ETAPA = n; const prem = $("#prem"); prem.dataset.passo = n;
+  $$("#etapas [data-etapa]").forEach(b=>b.setAttribute("aria-selected", +b.dataset.etapa === n));
+  $("#et-vazio").hidden = !!FICHA;
+  if (n === 3) resumoFiscal();
+  const pn = $("#et-nav");
+  pn.innerHTML = (n > 1 ? `<button type="button" class="btn" data-etapa="${n-1}">Voltar: ${ETAPAS[n-2]}</button>` : "<span></span>")
+    + (n < 3 ? `<button type="button" class="btn forte" data-etapa="${n+1}">Avançar: ${ETAPAS[n]}</button>` : "");
+  if (rolar) prem.scrollIntoView({block:"start"});
+  ajustarAbas();
+}
+function resumoFiscal(){
+  const r = $("#et-resumo"); if (!r) return;
+  if (!FICHA){ r.innerHTML = `<b>Produto ainda não escolhido.</b> <button type="button" class="btn" data-etapa="1">Escolher</button>`; return; }
+  const o = FICHA.opcoes[FICHA.sel] || {}, red = o.red === 1 ? "alíquota zero" : o.red ? "redução de " + Math.round(o.red*100) + "%" : "tributação integral";
+  const ic = [...document.querySelectorAll("#ficha *")].find(x=>x.children.length < 4 && /^ICMS da venda/.test(x.textContent.trim()));
+  r.innerHTML = `<div><b>${FICHA.fmt}</b> ${FICHA.desc ? "· " + FICHA.desc : ""}<br>IBS e CBS: <b>${red}</b> · CST ${o.cst || ""} · cClassTrib ${o.ccl || ""}`
+    + (ic ? `<br>${ic.textContent.trim().split("·")[0]}` : "") + `</div><button type="button" class="btn" data-etapa="2">Alterar respostas</button>`;
+}
+function ajustarAbas(){ const h = document.querySelector("header"), b = $("#barra-topo"); if (h) document.documentElement.style.setProperty("--hh", h.offsetHeight + "px");
+  if (b) document.documentElement.style.setProperty("--hb", b.offsetHeight + "px"); }
 function navPos(o){
   { let av = $("#aviso-cod"); const ab = $("#abas");
     if (!av && ab){ av = document.createElement("div"); av.id = "aviso-cod"; av.setAttribute("role", "alert"); ab.parentNode.insertBefore(av, ab); }
@@ -2462,9 +2550,12 @@ function navPos(o){
     oc($("#pc-hoje").closest(".campo"), compra && reg !== "real");
     const lp = document.querySelector('label[for="pc-hoje"]'); if (lp) (lp.querySelector(".lt") || lp).textContent = compra ? "PIS e COFINS do item comprado, hoje" : "PIS e COFINS hoje nesta venda";
     if (compra) $("#tit-venda").textContent = "Outros dados da compra";
+    const ppE = $("#prem"), psE = ppE && ppE.classList.contains("passos"); if (psE) ppE.classList.remove("passos");
     document.querySelectorAll("#prem-grid > div").forEach(c=>{ c.style.display = ""; });
-    document.querySelectorAll("#prem-grid .bloco").forEach(bl=>{ bl.classList.remove("reg-oculto"); oc(bl, ![...bl.querySelectorAll(".campo")].some(x=>x.offsetHeight > 0)); }); }
+    document.querySelectorAll("#prem-grid .bloco").forEach(bl=>{ bl.classList.remove("reg-oculto"); oc(bl, ![...bl.querySelectorAll(".campo")].some(x=>x.offsetHeight > 0)); }); if (psE) ppE.classList.add("passos"); }
+  { const ppE = $("#prem"), psE = ppE && ppE.classList.contains("passos"); if (psE) ppE.classList.remove("passos");
   document.querySelectorAll("#prem-grid > div").forEach(c=>{ c.style.display = ""; c.style.display = [...c.children].some(x=>x.offsetHeight > 0) ? "" : "none"; });
+  if (psE) ppE.classList.add("passos"); }
   { const pcp = $("#p-comp"); if (pcp){ const Hc = hoje(o); pcp.innerHTML = htmlComprador(o, Hc, noAno(o, Hc.mc, o.pcAno, o.forn, o.aliqForn, o.anexoForn)); } }
   const pmd = $("#p-md"); if (!pmd) return;
   pmd.innerHTML = MD_HTML ? `<h3>Mesmo desembolso <em>${ANO}</em></h3>` + MD_HTML.replace('style="margin-top:20px;padding-top:16px;border-top:1px dashed var(--linha)"', "")
@@ -2938,6 +3029,28 @@ function preencherSetores(){
   $("#setor").innerHTML = P.atividades.filter(a=>lista.includes(a.id)).map(a=>`<option value="${a.id}">${a.nome}</option>`).join("");
   $("#setor").value = lista.includes(atual) ? atual : lista[0];
 }
+function montarInsumos(sv, limpar){
+  const pc = $("#pc"), bl = pc.closest(".bloco");
+  let c = $("#c-tem-ins");
+  if (!c){
+    c = document.createElement("div"); c.className = "campo"; c.id = "c-tem-ins";
+    c.innerHTML = `<label for="tem-ins">O serviço usa insumos ou serviços de terceiros com nota?</label>
+      <select id="tem-ins"><option value="nao">Não</option><option value="sim">Sim</option></select>
+      <p class="dica">A maioria dos serviços não tem. Marque Sim se você compra material ou contrata outro prestador para executar este serviço.</p>`;
+    pc.closest(".campo").before(c);
+    $("#tem-ins").addEventListener("change", ()=>aplicarInsumos(true));
+  }
+  c.hidden = !sv;
+  if (sv) $("#tem-ins").value = (!limpar && parseFloat(pc.value) > 0) ? "sim" : "nao";
+  aplicarInsumos(false);
+}
+function aplicarInsumos(mudou){
+  const pc = $("#pc"), bl = pc.closest(".bloco"), sv = TIPO === "servico", sem = sv && $("#tem-ins").value === "nao";
+  [...bl.children].forEach(x=>{ if (x.id !== "c-tem-ins" && !x.classList.contains("bloco-tit")) x.classList.toggle("ins-off", sem); });
+  if (sem){ if (parseFloat(pc.value) > 0) pc.dataset.ant = pc.value; pc.value = 0; pc.dataset.zerado = "1"; }
+  else if (pc.dataset.zerado){ pc.value = pc.dataset.ant || (sv ? "" : 600); delete pc.dataset.zerado; if (mudou && sv) pc.focus(); }
+  if (mudou){ pc.dispatchEvent(new Event("input", {bubbles:true})); if (typeof calcular === "function") calcular(); }
+}
 function definirTipo(t, limpar){
   TIPO = t;
   preencherSetores();
@@ -2949,6 +3062,7 @@ function definirTipo(t, limpar){
   ($("#lb-pc .lt") || $("#lb-pc")).textContent = sv ? "Insumos e serviços tomados com nota, por unidade vendida" : "Preço de compra por unidade, valor total da nota";
   ($("#lb-reaj .lt") || $("#lb-reaj")).textContent = sv ? "Reajuste esperado dos insumos, no ano simulado (%)" : "Reajuste esperado do fornecedor, no ano simulado (%)";
   $("#tit-venda").textContent = sv ? "A venda deste serviço, hoje" : "A venda deste produto, hoje";
+  montarInsumos(sv, limpar);
   if (limpar){
     FICHA = null; LCP = null; $("#ncm").value = ""; $("#ncm-desc").textContent = ""; $("#ncm-lista").style.display = "none";
     $("#icms-venda").value = sv ? 5 : 12;
@@ -2980,9 +3094,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.37";
+window.AMCONT_VERSAO="2026.8.38";
 (function(){
-  var VT="Versão 2026.8.37, de 09/12/2026 13:16. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.38, de 09/12/2026 13:44. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
