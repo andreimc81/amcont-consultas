@@ -673,7 +673,7 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.34",
+ "versaoDados": "2026.8.35",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS provisória: 11,3% calculados pelo TCU (11,2% em 2027 e 2028), aguardando resolução do Senado. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -1994,6 +1994,8 @@ function perguntasSC(cod){
   const ise = vale26 ? S.isento.find(x=>x[0].includes(cod)) : null;
   if (m && !exato) q.push({id:"desc", txt:"O produto corresponde à descrição da lei de SC: "+m[1]+"?", ops:[["sim","Sim"],["nao","Não"]]});
   if (c7) q.push({id:"c7", txt:"O produto é: "+c7[1]+"? (carga de 7% até 31/12/2026)", ops:[["sim","Sim"],["nao","Não"]], se:r=>!m || exato || r.desc==="sim"});
+  if (c7 && c7[0].includes("0207"))
+    q.push({id:"temp", txt:"O produto já vem temperado ou salgado (com tempero pronto, sal, alho, molho ou marinada)?", ops:[["nao","Não, é natural: fresco, resfriado ou congelado"],["sim","Sim, vem temperado ou salgado"]], se:r=>r.c7==="sim" && (!m || exato || r.desc==="sim")});
   q.push({id:"dest", txt:"Para quem é a venda?", ops:[["rev","Contribuinte de SC, para revenda ou industrialização"],["uso","Contribuinte de SC, para uso, consumo, ativo ou uso em serviço do ISS"],["final","Consumidor final ou não contribuinte"],["orgao","Órgão da administração direta do Estado de SC, fundação ou autarquia estadual"]]});
   if (hit(SC_BOV)) q.push({id:"orig", txt:"Como a carne entrou na sua empresa?", ops:[["fora","Comprada de outro estado"],["sc","Abatida ou comprada em SC"],["imp","Importação própria"]]});
   if ((c7 && cod.startsWith("1101")) || hit(SC_TEXTIL())) q.push({id:"ativ", txt:"Quem vende?", ops:[["ind","Sou o fabricante (estabelecimento industrial)"],["com","Comércio (atacado ou varejo)"]]});
@@ -2024,7 +2026,9 @@ function resolverSC(cod, r){
   if (naLista){
     let carga = 0.12, base = "Lei 10.297/1996, art. 19, III, "+(/Seção III/.test(m[2]) ? "e" : "d")+", e Anexo I, "+m[2], rot = m[1], fim;
     const c7 = vale26 ? S.c7.find(x=>hit(x[0])) : null;
-    if (c7 && r.c7 === "sim" && !(cod.startsWith("1101") && r.ativ === "ind")){
+    const temperado = c7 && c7[0].includes("0207") && r.temp === "sim";
+    if (temperado && r.c7 === "sim") notas.push("Carne ou miúdo temperado ou salgado não tem a redução da cesta básica: a lei cita só os frescos, resfriados ou congelados (RICMS/SC, Anexo 2, art. 11-A, X). A carga fica em 12%.");
+    if (c7 && r.c7 === "sim" && !temperado && !(cod.startsWith("1101") && r.ativ === "ind")){
       carga = 0.07; base = "RICMS/SC, Anexo 2, art. 11-A (base reduzida em 41,667%)"; rot = "Cesta básica: "+c7[1]; fim = 2026;
     }
     if (hit(SC_BOV) && r.orig === "fora" && (r.dest === "rev" || r.dest === "uso")){
@@ -2922,9 +2926,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.34";
+window.AMCONT_VERSAO="2026.8.35";
 (function(){
-  var VT="Versão 2026.8.34, de 08/12/2026 13:34. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.35, de 09/12/2026 11:30. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
