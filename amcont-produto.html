@@ -673,7 +673,7 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.35",
+ "versaoDados": "2026.8.36",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS provisória: 11,3% calculados pelo TCU (11,2% em 2027 e 2028), aguardando resolução do Senado. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -1807,6 +1807,18 @@ function classificarNcm(cod){
   }
   // IS so para NCM listado no Anexo XVII da base; aeronaves (88.02, exceto 8802.60.00) entram pela MP.
   const noXVII = !!(e && /XVII/.test(e.ax||"")), aeronave = cod.startsWith("8802") && cod !== "88026000" && vigente;
+  if (cod === "22029900"){
+    f.opcoes = [
+      Object.assign({}, INTEGRAL, {rot:"Outra bebida. Ex.: néctar de fruta, refresco, chá pronto, isotônico, energético, bebida de soja, de aveia ou de amêndoa",
+        base:"Sem benefício na LC 214/2025: tributação integral", cond:"É a regra geral. A simulação parte desta opção até você escolher outra."}),
+      {rot:"Bebida láctea ou feita com leite. Ex.: bebida láctea de morango, achocolatado pronto feito com leite, iogurte líquido", red:0.6, cst:"200", ccl:"200034",
+        base:"LC 214/2025, Anexo VII, item 2", cond:"Vale para o produto que segue as regras do Ministério da Agricultura para bebida láctea. Se a bebida só tem sabor de leite ou usa leite vegetal, escolha \"Outra bebida\"."},
+      {rot:"Fórmula nutricional especial, de uso médico. Ex.: fórmula com triglicerídios de cadeia média (TCM) ou triheptanoína", red:0.6, cst:"200", ccl:"200033",
+        base:"LC 214/2025, Anexo VI, itens 47 e 48", cond:"Só a fórmula hiperlipídica e a preparação de trioleato e trierucato de glicerol do Anexo VI."}];
+    f.sel = 0; f.cor = "amarelo"; f.selo = "Conferir";
+    f.msg = "Que tipo de bebida é? O código 2202.99.00 reúne bebidas muito diferentes. Só a bebida láctea e duas fórmulas nutricionais têm redução de 60%. Sem resposta, a simulação usa a tributação integral.";
+    f.avisos = f.avisos.filter(a=>!/mais de um cClassTrib/.test(a));
+  }
   const is = (noXVII || aeronave) ? impostoSeletivo(cod) : null;
   if (aeronave && !noXVII) f.avisos.push("Aeronave: a posição 88.02, exceto 8802.60.00, consta do Anexo XVII da LC 214/2025 e está sujeita ao Imposto Seletivo. Há alíquota zero e redução em casos específicos da MP 1.399/2026 (arts. 4º e 6º).");
   if (is || noXVII){
@@ -2926,9 +2938,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.35";
+window.AMCONT_VERSAO="2026.8.36";
 (function(){
-  var VT="Versão 2026.8.35, de 09/12/2026 11:30. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.36, de 09/12/2026 12:13. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
