@@ -98,6 +98,19 @@ select{font-family:"IBM Plex Sans";font-size:14px}
 #prem.passos #prem-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 #prem:not(.passos) #et-nav,#prem:not(.passos) #et-resumo,#prem:not(.passos) #et-vazio{display:none}
 #prem{scroll-margin-top:calc(var(--hh,120px) + var(--hb,0px))}
+#prem.passos .fpasso:not(.on){display:none}
+#prem:not(.passos) .fprog,#prem:not(.passos) .fprog-nav{display:none}
+.fprog{margin:10px 0 12px}
+.fprog-t{font-size:14px;color:var(--petroleo);margin-bottom:6px}
+.fprog-b{height:6px;background:#D6E8EB;border-radius:3px;overflow:hidden}
+.fprog-b span{display:block;height:100%;background:#2A5F6B}
+.fprog-p{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.fp-ir{font:13px Arial,sans-serif;border:1px solid #D6E8EB;background:#fff;color:#4A8FA0;padding:4px 10px;border-radius:12px;cursor:pointer}
+.fp-ir.on{background:#2A5F6B;color:#fff;border-color:#2A5F6B}
+.fprog-nav{display:flex;justify-content:space-between;gap:10px;margin:12px 0 4px}
+details.fund{margin:4px 0 10px}
+details.fund summary{cursor:pointer;color:#4A8FA0;font-size:13px}
+@media print{.fprog,.fprog-nav{display:none!important}.fpasso{display:block!important}details.fund{display:block}details.fund>*{display:block}}
 #et-nav{display:flex;justify-content:space-between;gap:10px;padding:6px 0 10px}
 #et-resumo{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--nota);border-left:4px solid var(--petroleo);padding:10px 14px;margin-bottom:14px;font-size:14px;line-height:1.5}
 #prem.fechado #etapas,#prem.fechado #et-nav,#prem.fechado #et-resumo,#prem.fechado #et-vazio{display:none}
@@ -694,7 +707,7 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.38",
+ "versaoDados": "2026.8.39",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS provisória: 11,3% calculados pelo TCU (11,2% em 2027 e 2028), aguardando resolução do Senado. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -2186,7 +2199,8 @@ function selecionarCodigo(cod, manter, item){
   }
   desenharFicha(); calcular();
 }
-function desenharFicha(){
+function desenharFicha(){ desenharFicha0(); passosFicha(); }
+function desenharFicha0(){
   const el = $("#ficha"), f = FICHA;
   if (!f && LCP && TIPO === "servico"){ desenharPainelLc(el); return; }
   if (!f){ const tx = $("#ncm").value.trim();
@@ -2491,6 +2505,45 @@ function montarRelatorio(){
 window.addEventListener("beforeprint", montarRelatorio);
 const ETAPAS = ["Produto e empresa", "Entrevista fiscal", "Preço e simulação"];
 let ETAPA = 1;
+let FPASSO = 0, FPASSO_COD = null;
+function passosFicha(){
+  const fi = $("#ficha"); if (!fi || !FICHA) return;
+  if (FPASSO_COD !== FICHA.cod){ FPASSO = 0; FPASSO_COD = FICHA.cod; }
+  // base legal recolhida
+  fi.querySelectorAll("dl.f-dl").forEach(dl=>{
+    const dts = [...dl.querySelectorAll("dt")].filter(dt=>/^Base legal/i.test(dt.textContent.trim()));
+    if (!dts.length) return;
+    const d = document.createElement("details"); d.className = "fund"; d.innerHTML = "<summary>Ver fundamento legal</summary>";
+    const nd = document.createElement("dl"); nd.className = "f-dl"; d.appendChild(nd);
+    dts.forEach(dt=>{ const dd = dt.nextElementSibling; nd.appendChild(dt); if (dd && dd.tagName === "DD") nd.appendChild(dd); });
+    dl.after(d); if (!dl.children.length) dl.remove();
+  });
+  // passos: cada fieldset.opc abre um passo; o que vem depois dele, até o próximo, pertence a ele
+  const kids = [...fi.children], passos = []; let atual = null;
+  kids.forEach(k=>{
+    if (k.tagName === "FIELDSET" && k.classList.contains("opc")){ atual = document.createElement("div"); atual.className = "fpasso"; k.before(atual); passos.push(atual); }
+    if (atual) atual.appendChild(k);
+  });
+  if (passos.length < 2) return;
+  const nome = p=>{ const l = p.querySelector("legend"); const t = l ? l.textContent.trim() : "";
+    return /^Classifica/i.test(t) ? "Classificação de IBS e CBS" : /^PIS/i.test(t) ? "PIS e COFINS hoje" : /^ICMS/i.test(t) ? "ICMS em Santa Catarina" : t; };
+  if (FPASSO >= passos.length) FPASSO = passos.length - 1;
+  passos.forEach((p,i)=>p.classList.toggle("on", i === FPASSO));
+  const n = passos.length, pr = document.createElement("div"); pr.className = "fprog";
+  pr.innerHTML = `<div class="fprog-t">Passo ${FPASSO+1} de ${n}: <b>${nome(passos[FPASSO])}</b></div>`
+    + `<div class="fprog-b"><span style="width:${Math.round((FPASSO+1)/n*100)}%"></span></div>`
+    + `<div class="fprog-p">` + passos.map((p,i)=>`<button type="button" class="fp-ir${i===FPASSO?" on":""}" data-fp="${i}">${i+1}. ${nome(p)}</button>`).join("") + `</div>`;
+  passos[0].before(pr);
+  const nv = document.createElement("div"); nv.className = "fprog-nav";
+  nv.innerHTML = (FPASSO > 0 ? `<button type="button" class="btn" data-fp="${FPASSO-1}">Anterior: ${nome(passos[FPASSO-1])}</button>` : "<span></span>")
+    + (FPASSO < n-1 ? `<button type="button" class="btn forte" data-fp="${FPASSO+1}">Próximo: ${nome(passos[FPASSO+1])}</button>`
+                    : `<button type="button" class="btn forte" data-etapa="3">Concluir entrevista: ir para o preço</button>`);
+  passos[n-1].after(nv);
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("button[data-fp]"); if (!b) return;
+  FPASSO = +b.dataset.fp; desenharFicha(); const f = $("#ficha"); if (f) f.scrollIntoView({block:"start"});
+});
 function montarEtapas(){
   const prem = $("#prem"), grid = $("#prem-grid"), cols = [...grid.children], pf = $("#prem-ficha");
   const marca = (el,n)=>{ if (el) el.dataset.et = n; };
@@ -3094,9 +3147,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.38";
+window.AMCONT_VERSAO="2026.8.39";
 (function(){
-  var VT="Versão 2026.8.38, de 09/12/2026 13:44. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.39, de 09/12/2026 18:06. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
