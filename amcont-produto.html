@@ -463,20 +463,6 @@ body.modo-compra #cards{display:none!important}
 .rod.aberto h3.rod-tg::after{content:""}
 .rod:not(.aberto)>:not(h3){display:none}
 @media print{.rod>*{display:block!important}#cards{display:none!important}}
-@media(min-width:1101px){
- body.duo-on #duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
- body.duo-on #duo-d{position:sticky;top:var(--duo-top,100px);max-height:calc(100vh - var(--duo-top,100px) - 8px);overflow-y:auto;padding-right:4px}
- body.duo-on #prem.passos[data-passo="3"] #prem-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
- body.duo-on #prem.passos[data-passo="3"] #prem-grid .bloco{display:block}
- body.duo-on #prem #etapas{flex-wrap:nowrap}
- body.duo-on #prem #etapas button{padding:7px 9px;white-space:nowrap}
- body.duo-on #prem #etapas button .t{font-size:12.5px}
- body.duo-on #abas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-bottom:2px solid var(--petroleo)}
- body.duo-on #abas button{padding:6px 8px;font-size:12.5px;white-space:normal;text-align:left;line-height:1.2;border:1px solid var(--linha);border-radius:4px 4px 0 0}
- body.duo-on #et-nav{display:none}
- body.duo-on #prem-grid .bloco-tit{white-space:normal}
- body.duo-on #prem #ficha,body.duo-on #prem .f-res{font-size:13px}
-}
 #cards .cr-anos{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:12px;color:#4E6165}
 #cards .cr-anos button{border:1px solid var(--linha);background:#fff;color:var(--petroleo);padding:3px 9px;border-radius:12px;font:12px Arial;cursor:pointer}
 #cards .cr-anos button.on{background:var(--petroleo);color:#fff;border-color:var(--petroleo)}
@@ -498,6 +484,21 @@ body.modo-compra #cards{display:none!important}
 .opc.lcp label small{display:inline!important;margin:0 0 0 auto!important;white-space:nowrap;color:#4E6165;font-size:11px}
 .opc.lcp{max-height:300px!important}
 @media(max-width:700px){.opc.lcp label span{flex-wrap:wrap}.opc.lcp label small{margin-left:0!important}}
+/* R62-01: entrevista mais limpa */
+#ficha .f-top{display:inline-flex;vertical-align:middle}
+#ficha .f-desc{display:inline;margin-left:6px;color:#4E6165;vertical-align:middle}
+#ficha .f-msg{margin-top:8px}
+#ficha .fprog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--linha)}
+#ficha .fprog-b{display:none}
+#ficha .fprog-p{order:0;flex:1 1 auto;margin:0!important}
+#ficha .fprog-t{order:1;font-size:0;margin:0}
+#ficha .fprog-t>b{display:none}
+#ficha .fprog-t .fprog-top{font-size:13px;margin:0}
+#ficha fieldset.opc:has(.scq)>p.dica{display:none}
+#ficha .opc label{background:#fff}
+#ficha .opc label.sel{background:#E7F0F1}
+#ficha .opc label:hover{border-color:var(--petroleo-2)}
+#ficha p.dica.nsim{font-size:11px;color:#6B7B7E;margin-top:10px}
 .logo-gate{display:block;height:58px;margin-bottom:18px;filter:brightness(0) invert(1)}
 .logo-hd{height:32px;align-self:center;filter:brightness(0) invert(1)}
 @media print{header{background:#fff!important;color:#10242A!important;border-bottom:2px solid #2A5F6B}.logo-hd{filter:none}header .sub,header .lei{color:#2A5F6B!important}}
@@ -807,7 +808,7 @@ body.modo-compra #cards{display:none!important}
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.42",
+ "versaoDados": "2026.8.43",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -2400,9 +2401,8 @@ function desenharFicha0(){
     const z = f.scRes;
     if (z) h += `<div class="f-al" style="background:#E8F1EA;border-color:#2E7D4F"><b>ICMS da venda: ${z.carga === 0 ? "isento" : PCT(z.carga)}</b>${z.carga !== z.aliq && z.carga ? " (alíquota de "+PCT(z.aliq)+" com base reduzida)" : ""} · ${esc(z.rot)}<br><small>${esc(z.base)}${z.fim ? " · vale até 31/12/"+z.fim : ""}</small></div>`
       + (z.notas||[]).map(n=>`<div class="f-al">${esc(n)}</div>`).join("");
-    else h += `<div class="f-al">Responda as perguntas para a alíquota entrar no campo de ICMS da venda.</div>`;
     h += `</fieldset>` + f.sc.notas.map(n=>`<div class="f-al">${esc(n)}</div>`).join("")
-      + `<p class="dica">Não simulado: TTD, crédito presumido e substituição tributária. Venda para outro estado: use o campo de destino. ${esc(DB.sc.meta.aviso)}</p>`;
+      + `<p class="dica nsim">Não simulado: TTD, crédito presumido e substituição tributária. Venda para outro estado: use o campo de destino. ${esc(DB.sc.meta.aviso)}</p>`;
   } else if (f.sc){
     const atual = num("icms-venda")/100;
     h += `<fieldset class="opc" style="margin-top:10px"><legend>ICMS em Santa Catarina, venda interna</legend>`
@@ -2510,14 +2510,14 @@ function cenariosAno(ano){
 function cardsTopo58(){
   var el = document.getElementById("cards"); if (!el) return;
   if (CARD_ANO_REF !== ANO){ CARD_ANO = null; CARD_ANO_REF = ANO; }
-  var ano = CARD_ANO || ANO, C = cenariosAno(ano), o = C.o, H = C.H;
+  CARD_ANO = null; var ano = ANO, C = cenariosAno(ano), o = C.o, H = C.H;
   var NOMES = {ano:"Preço que preserva a margem", md:"Mesmo desembolso do cliente", rep:"Repasse integral"};
   var cen = (ABA === "md" || ABA === "rep") ? ABA : "ano", x = C.c[cen];
   var f = function(v){ return (v>=0?"+":"") + BRL.format(v); }, cl = function(v){ return v>0.005?"sobe":(v<-0.005?"desce":""); };
   var anos = '<div class="cr-anos">Ano dos cartões:';
   for (var y = 2026; y <= 2033; y++) anos += '<button type="button" data-cano="'+y+'" class="'+(y===ano?"on ":"")+(y===ANO?"sim":"")+'"'+(y===ANO?' title="Ano simulado na barra do topo"':'')+'>'+y+'</button>';
   anos += '</div>';
-  var h = anos + '<p class="cr-cen">Cenário: <b>'+NOMES[cen]+'</b>, '+ano+(C.simples?', optando pelo regime regular de CBS e IBS':'')+'. Clique numa linha do quadro para trocar.</p>';
+  var h = '';
   if (x){
     var un = o.servico ? "serviço" : "produto", dif = x.nf - o.pv, dm = x.mc - H.mc;
     if (Math.abs(dm) < 0.005) dm = 0; if (Math.abs(dif) < 0.005) dif = 0;
@@ -2539,6 +2539,7 @@ function cardsTopo58(){
   el.innerHTML = h;
 }
 window.cardsTopo = cardsTopo58;
+document.addEventListener("click", function(ev){ if (ev.target.closest && ev.target.closest("#anos button")) setTimeout(function(){ try{ cardsTopo58(); }catch(e){} }, 0); });
 document.addEventListener("click", function(ev){
   var b = ev.target.closest && ev.target.closest("#cards [data-cano]");
   if (b){ CARD_ANO = +b.dataset.cano; CARD_ANO_REF = ANO; cardsTopo58(); return; }
@@ -3448,9 +3449,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.42";
+window.AMCONT_VERSAO="2026.8.43";
 (function(){
-  var VT="Versão 2026.8.42, de 10/12/2026 13:45. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.43, de 10/12/2026 14:36. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
