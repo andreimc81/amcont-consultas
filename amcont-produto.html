@@ -522,6 +522,15 @@ body[data-passo="2"] #et-nav [data-etapa="3"]{display:none}
  #prem.passos[data-passo="3"] #prem-grid #c-dupla{order:0;grid-column:1;margin-top:-4px}
  #prem.passos[data-passo="3"] #prem-grid .bloco:has(#c-dupla)>.campo:last-child{grid-row:span 2}
 }
+/* R66-01 */
+@media(min-width:1001px){
+ #prem.passos[data-passo="1"] #prem-grid>[data-et="1"]:nth-child(2){display:contents}
+ #prem.passos[data-passo="1"] #prem-grid>[data-et="1"]:nth-child(2)>.bloco:first-child{grid-row:span 2}
+}
+@media(max-width:700px){
+ .barra{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:thin}
+ .barra .btn,.barra button{flex:0 0 auto;white-space:nowrap;font-size:12.5px;padding:7px 10px}
+}
 .logo-gate{display:block;height:58px;margin-bottom:18px;filter:brightness(0) invert(1)}
 .logo-hd{height:32px;align-self:center;filter:brightness(0) invert(1)}
 @media print{header{background:#fff!important;color:#10242A!important;border-bottom:2px solid #2A5F6B}.logo-hd{filter:none}header .sub,header .lei{color:#2A5F6B!important}}
@@ -831,7 +840,7 @@ body[data-passo="2"] #et-nav [data-etapa="3"]{display:none}
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.44",
+ "versaoDados": "2026.8.45",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -2549,14 +2558,14 @@ function cardsTopo58(){
       + '<div class="card-r forte"><div class="cr-r">O cliente paga (total da nota)</div><div class="cr-v">'+BRL.format(x.nf)+'</div>'
       + '<div class="cr-bar"><span>hoje</span><i style="width:'+(o.pv/mx*100).toFixed(1)+'%"></i><span>'+ano+'</span><i class="a" style="width:'+(x.nf/mx*100).toFixed(1)+'%"></i></div></div>'
       + '<div class="card-r"><div class="cr-r">Aumento para o cliente</div><div class="cr-v '+cl(dif)+'">'+(dif>=0?"+":"")+PCT(dif/o.pv)+'</div><div class="cr-d">'+f(dif)+' por unidade; hoje '+BRL.format(o.pv)+'</div></div>'
-      + '<div class="card-r"><div class="cr-r">Sua margem de contribuição</div><div class="cr-v">'+BRL.format(x.mc)+'</div><div class="cr-d">hoje '+BRL.format(H.mc)+' (<span class="'+cl(-dm)+'">'+f(dm)+'</span>)</div></div>';
+      + '<div class="card-r"><div class="cr-r">Sua margem de contribuição</div><div class="cr-v">'+BRL.format(x.mc)+'</div><div class="cr-d">hoje '+BRL.format(H.mc)+' (<span class="'+cl(-dm)+'">'+f(dm)+(H.mc>0.005?'; '+(dm>=0?'+':'')+PCT(dm/H.mc):'')+'</span>)</div></div>';
   } else h += '<p class="cr-cen">'+NOMES[cen]+': sem efeito em '+ano+'. CBS e IBS ainda não mudam o preço.</p>';
   h += '<table class="cr-cmp"><thead><tr><th>Estratégia em '+ano+'</th><th>Cliente paga</th><th>Aumento</th><th>Sua margem</th><th>Margem contra hoje</th></tr></thead><tbody>';
   ["ano","md","rep"].forEach(function(k){
     var y = C.c[k];
     if (!y){ h += '<tr class="cen'+(k===cen?' on':'')+'" data-caba="'+k+'"><td>'+NOMES[k]+'</td><td colspan="4">sem efeito em '+ano+'</td></tr>'; return; }
     var d = y.nf - o.pv, m = y.mc - H.mc; if (Math.abs(d)<0.005) d = 0; if (Math.abs(m)<0.005) m = 0;
-    h += '<tr class="cen'+(k===cen?' on':'')+'" data-caba="'+k+'"><td>'+NOMES[k]+'</td><td>'+BRL.format(y.nf)+'</td><td class="'+cl(d)+'">'+(d>=0?"+":"")+PCT(d/o.pv)+'</td><td>'+BRL.format(y.mc)+'</td><td class="'+cl(-m)+'">'+f(m)+'</td></tr>';
+    h += '<tr class="cen'+(k===cen?' on':'')+'" data-caba="'+k+'"><td>'+NOMES[k]+'</td><td>'+BRL.format(y.nf)+'</td><td class="'+cl(d)+'">'+(d>=0?"+":"")+PCT(d/o.pv)+'</td><td>'+BRL.format(y.mc)+'</td><td class="'+cl(-m)+'">'+f(m)+(H.mc>0.005?' ('+(m>=0?'+':'')+PCT(m/H.mc)+')':'')+'</td></tr>';
   });
   h += '</tbody></table>';
   el.innerHTML = h;
@@ -3472,9 +3481,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.44";
+window.AMCONT_VERSAO="2026.8.45";
 (function(){
-  var VT="Versão 2026.8.44, de 10/12/2026 16:08. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.45, de 10/12/2026 17:56. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
