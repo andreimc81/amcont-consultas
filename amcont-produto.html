@@ -531,6 +531,11 @@ body[data-passo="2"] #et-nav [data-etapa="3"]{display:none}
  .barra{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:thin}
  .barra .btn,.barra button{flex:0 0 auto;white-space:nowrap;font-size:12.5px;padding:7px 10px}
 }
+/* R67-01 */
+html.validador main.wrap>*:not(#tela-consulta):not(#aviso),html.validador #faixa-ano,
+html.validador #b-cq-salvar,html.validador #b-cq-abrir,html.validador [data-sim]{display:none!important}
+html.validador #tela-consulta .painel{margin-top:22px}
+.val-aviso{background:#fff;border-left:4px solid #4A8FA0;padding:10px 12px;font-size:13px;line-height:1.5;margin:0 0 10px;border-radius:6px}
 .logo-gate{display:block;height:58px;margin-bottom:18px;filter:brightness(0) invert(1)}
 .logo-hd{height:32px;align-self:center;filter:brightness(0) invert(1)}
 @media print{header{background:#fff!important;color:#10242A!important;border-bottom:2px solid #2A5F6B}.logo-hd{filter:none}header .sub,header .lei{color:#2A5F6B!important}}
@@ -840,7 +845,7 @@ body[data-passo="2"] #et-nav [data-etapa="3"]{display:none}
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.45",
+ "versaoDados": "2026.8.46",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -2220,6 +2225,14 @@ function pcHoje(cod){
   }
   return {reg:"normal"};
 }
+// R67-01: CST de saída de PIS e COFINS (IN RFB 1.009/2010, Tabelas II e III), derivado do tratamento
+function pcCst(q){
+  if (q.st) return "05 (substituição tributária)";
+  if (q.reg === "mono" && q.g === "4") return "04 só na revenda pelo varejista; 02 para fabricante, importador ou atacadista (alíquotas diferenciadas)";
+  if (q.reg === "mono") return "04 na revenda; 02 para fabricante ou importador (03 se a alíquota for por unidade de medida)";
+  if (q.reg === "zero") return "06 (alíquota zero)";
+  return "01 (alíquota básica)";
+}
 const PC_ROT = {normal:"Tributação normal", mono:"Monofásico: alíquota zero na revenda", monofab:"Monofásico: fabricante ou importador", zero:"Alíquota zero", isento:"Isento, suspenso ou sem incidência"};
 // aliquota concentrada do fabricante ou importador de monofasico (Tabela 4.3.10)
 function pcConc(){ return (TIPO === "produto" && FICHA && FICHA.pc && FICHA.pc.conc) ? FICHA.pc.conc : 0; }
@@ -2578,6 +2591,23 @@ document.addEventListener("click", function(ev){
   var r = ev.target.closest && ev.target.closest("#cards [data-caba]");
   if (r) irAba(r.dataset.caba === "ano" && (CARD_ANO||ANO) === 2026 ? "hoje" : r.dataset.caba);
 });
+/* R67-01: Validador fiscal */
+var VALIDADOR = document.documentElement.classList.contains("validador");
+function validador67(){
+  if (!VALIDADOR) return;
+  document.title = "Validador fiscal | Amcont";
+  var t = document.querySelector("header .hd-t"); if (t) t.textContent = "Validador fiscal por NCM";
+  telaConsulta(true);
+  var p = document.querySelector("#tela-consulta .painel");
+  p.querySelector("h3").textContent = "Tributação por NCM";
+  p.querySelector("p.dica").innerHTML = "Cole ou digite os NCM, um por linha ou separados por vírgula, com ou sem pontos. Até 200 por vez. "
+    + "Aparecem a classificação de CBS e IBS (CST e cClassTrib), o Imposto Seletivo, o ICMS de Santa Catarina e o PIS e a COFINS de hoje, com o CST de saída.";
+  var a = document.createElement("p"); a.className = "val-aviso";
+  a.innerHTML = "<b>Apoio à classificação.</b> O resultado parte só do NCM. Ex da TIPI, destinatário, regime do vendedor e benefícios condicionados podem mudar o tratamento. Confira a regra e a nota fiscal antes de alterar o cadastro.";
+  p.insertBefore(a, p.querySelector("textarea"));
+  $("#cq").value = ""; $("#cq").placeholder = "2202.10.00\n3004.90.69\n8471.30.12";
+  $("#cq-res").innerHTML = "";
+}
 /* R27-03: custo líquido do comprador. Premissa: o comprador usa o item na atividade e tem direito aos créditos do regime dele.
    Hoje: crédito de ICMS (produto) para contribuinte do regime normal; crédito de PIS e COFINS de 9,25% só no Lucro Real e só se a venda é tributada.
    No ano simulado: crédito de CBS e IBS destacados (regime regular, que inclui Lucro Real e Presumido) e do ICMS que ainda existir. */
@@ -3374,7 +3404,7 @@ function consultarLote(){
   const cor = {verde:"var(--saldo)", amarelo:"#B98A14", vermelho:"var(--carimbo)", cinza:"#7C8A8D"};
   const lista = [];
   for (const bruto of itens){
-    const d = bruto.replace(/\D/g,""), il = (d.length !== 8 && d.length !== 9) ? itemLc(bruto) : null;
+    const d = bruto.replace(/\D/g,""), il = (!VALIDADOR && d.length !== 8 && d.length !== 9) ? itemLc(bruto) : null;
     if (!il){ lista.push([bruto, d, null]); continue; }
     const it = LCMAP.get(il.item);
     if (!it.n.length) lista.push([bruto, "", il.item]);
@@ -3383,6 +3413,8 @@ function consultarLote(){
   const linhas = lista.slice(0,600).map(([bruto, d, lcI])=>{
     if (lcI && !d)
       return `<tr><td class="c">LC 116 ${esc(lcI)}</td><td colspan="7">${esc(LCMAP.get(lcI).d)} Item sem NBS correlacionado no Anexo VIII desta base.</td></tr>`;
+    if (VALIDADOR && d.length !== 8)
+      return `<tr><td class="c">${esc(bruto)}</td><td colspan="7">Código inválido: informe o NCM com 8 dígitos, com ou sem pontos.</td></tr>`;
     if (d.length !== 8 && d.length !== 9)
       return `<tr><td class="c">${esc(bruto)}</td><td colspan="7">Código inválido: use 8 dígitos para NCM, 9 para NBS ou o item da LC 116 (ex.: 04.01).</td></tr>`;
     const prod = d.length === 8, f = prod ? classificarNcm(d) : classificarNbs(d, lcI || undefined), o = f.opcoes[f.sel];
@@ -3395,13 +3427,13 @@ function consultarLote(){
       + (outras ? `<br><span style="color:#5C6E72">Outras possíveis: ${esc(outras)}</span>` : "") + `</td>`
       + `<td>${esc(o.base)}${o.cond ? "<br>"+esc(o.cond) : ""}${f.avisos.length ? "<br><i>"+esc(f.avisos.join(" "))+"</i>" : ""}</td>`
       + `<td>${(()=>{ if (!prod || f.cor === "cinza") return prod ? "" : "Normal"; const q = pcHoje(d);
-            return "<b>"+esc(q.st ? "Substituição tributária" : PC_ROT[q.reg])+"</b>"+(q.base ? "<br>"+esc(q.base) : "")+(q.obs ? "<br><i>"+esc(q.obs)+"</i>" : "")+(q.ind ? "<br><i>Pela descrição ou Ex da TIPI</i>" : ""); })()}</td>`
+            return "<b>"+esc(q.st ? "Substituição tributária" : PC_ROT[q.reg])+"</b><br>CST "+esc(pcCst(q))+(q.base ? "<br>"+esc(q.base) : "")+(q.obs ? "<br><i>"+esc(q.obs)+"</i>" : "")+(q.ind ? "<br><i>Pela descrição ou Ex da TIPI</i>" : ""); })()}</td>`
       + `<td>${f.isNota !== undefined ? (f.is == null ? "Informar. " : PCT(f.is)+". ") + esc(f.isNota) : "Não se aplica"}</td>`
       + `<td>${sc ? sc.ops.map(x=>"<b>"+(x.aliq===0?"Isento":PCT(x.aliq))+"</b> "+esc(x.rot)+(x.fim?" (até 31/12/"+x.fim+")":"")).join("<br>")
                     + (sc.notas.length ? "<br><i>"+esc(sc.notas.join(" "))+"</i>" : "") : (prod ? "" : "ISS municipal")}</td></tr>`;
   });
   $("#cq-res").innerHTML = linhas.length
-    ? `<table class="cq"><thead><tr><th>Código</th><th>Descrição</th><th>Situação</th><th>CBS e IBS</th><th>Base legal e condição</th><th>PIS e COFINS hoje</th><th>Imposto Seletivo 2027</th><th>ICMS em SC, venda interna</th></tr></thead><tbody>`
+    ? `<table class="cq"><thead><tr><th>Código</th><th>Descrição</th><th>Situação</th><th>CBS e IBS</th><th>Base legal e condição</th><th>PIS e COFINS hoje (CST de saída)</th><th>Imposto Seletivo 2027</th><th>ICMS em SC, venda interna</th></tr></thead><tbody>`
       + linhas.join("") + `</tbody></table><p class="dica" style="margin-top:10px">${esc(DB.meta.aviso)} ${esc(DB.sc.meta.aviso)}</p>`
     : `<p class="dica">Nenhum código informado.</p>`;
 }
@@ -3481,9 +3513,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.45";
+window.AMCONT_VERSAO="2026.8.46";
 (function(){
-  var VT="Versão 2026.8.45, de 10/12/2026 17:56. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.46, de 10/12/2026 20:02. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
