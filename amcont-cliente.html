@@ -6,9 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Amcont · Calculadora de Preço na Reforma Tributária</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    AMCONT · CALCULADORA DE PREÇO NA REFORMA TRIBUTÁRIA
@@ -31,12 +28,12 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
-  font:400 15px/1.55 "IBM Plex Sans",system-ui,sans-serif;
+  font:400 15px/1.55 "Arial",system-ui,sans-serif;
   color:var(--tinta);background:var(--via);
   padding-bottom:60px;
 }
-h1,h2,h3,.disp{font-family:"IBM Plex Sans Condensed",system-ui,sans-serif;font-weight:600;letter-spacing:.01em}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+h1,h2,h3,.disp{font-family:"Arial",system-ui,sans-serif;font-weight:600;letter-spacing:.01em}
+.mono{font-family:"Arial",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 :focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 var(--sp)}
 
@@ -46,7 +43,7 @@ h1,h2,h3,.disp{font-family:"IBM Plex Sans Condensed",system-ui,sans-serif;font-w
   background:var(--petroleo);padding:24px;
 }
 .gate-card{width:100%;max-width:380px;text-align:left}
-.gate-mark{font-family:"IBM Plex Sans Condensed";font-size:13px;letter-spacing:.34em;
+.gate-mark{font-family:"Arial";font-size:13px;letter-spacing:.34em;
   text-transform:uppercase;color:var(--petroleo-3);margin-bottom:10px}
 .gate-card h1{color:#fff;font-size:clamp(28px,5vw,38px);line-height:1.08;margin-bottom:8px}
 .gate-card p{color:var(--petroleo-3);font-size:14px;margin-bottom:26px}
@@ -54,12 +51,12 @@ h1,h2,h3,.disp{font-family:"IBM Plex Sans Condensed",system-ui,sans-serif;font-w
 #senha{
   flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid var(--petroleo-2);
   color:#fff;padding:13px 14px;border-radius:var(--r);font-size:15px;
-  font-family:"IBM Plex Mono";letter-spacing:.14em;
+  font-family:"Arial";letter-spacing:.14em;
 }
-#senha::placeholder{color:var(--petroleo-3);letter-spacing:normal;font-family:"IBM Plex Sans"}
+#senha::placeholder{color:var(--petroleo-3);letter-spacing:normal;font-family:"Arial"}
 #gate button{
   background:#fff;color:var(--petroleo);border:0;padding:13px 22px;border-radius:var(--r);
-  font:600 14px "IBM Plex Sans Condensed";letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+  font:600 14px "Arial";letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
 }
 #gate button:hover{background:var(--via)}
 #gate-erro{color:#F0B8A4;font-size:13px;margin-top:12px;min-height:18px}
@@ -67,7 +64,7 @@ h1,h2,h3,.disp{font-family:"IBM Plex Sans Condensed",system-ui,sans-serif;font-w
 /* ---------- cabeçalho ---------- */
 header{background:var(--petroleo);color:#fff;padding:15px 0}
 .hd{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.hd .mark{font-family:"IBM Plex Sans Condensed";font-weight:700;font-size:19px;letter-spacing:.2em}
+.hd .mark{font-family:"Arial";font-weight:700;font-size:19px;letter-spacing:.2em}
 .hd .sep{color:var(--petroleo-2)}
 .hd .sub{font-size:13.5px;color:var(--petroleo-3)}
 .hd .lei{margin-left:auto;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--petroleo-3)}
@@ -75,12 +72,12 @@ header{background:var(--petroleo);color:#fff;padding:15px 0}
 /* ---------- abas ---------- */
 .abas{display:flex;gap:4px;padding-top:calc(var(--sp)*1.1);border-bottom:1px solid var(--linha)}
 .abas button{background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;
-  padding:9px 16px;font:600 13.5px "IBM Plex Sans Condensed";letter-spacing:.05em;
+  padding:9px 16px;font:600 13.5px "Arial";letter-spacing:.05em;
   text-transform:uppercase;color:#5C6E72}
 .abas button[aria-selected=true]{color:var(--petroleo);border-bottom-color:var(--petroleo)}
 .abas .barra{margin-left:auto;display:flex;gap:8px;align-items:center;padding-bottom:6px}
 .btn{background:var(--via-2);border:1px solid var(--linha);color:var(--petroleo);
-  padding:7px 13px;border-radius:var(--r);font:500 12.5px "IBM Plex Sans";cursor:pointer;white-space:nowrap}
+  padding:7px 13px;border-radius:var(--r);font:500 12.5px "Arial";cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:var(--petroleo-2)}
 .btn.forte{background:var(--petroleo);color:#fff;border-color:var(--petroleo)}
 .btn.forte:hover{background:var(--petroleo-2)}
@@ -92,13 +89,13 @@ header{background:var(--petroleo);color:#fff;padding:15px 0}
 #tela-config{padding-top:calc(var(--sp)*1.2)}
 .cfg-cab{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:6px}
 .cfg-cab h2{font-size:20px;color:var(--petroleo)}
-.cfg-meta{font-family:"IBM Plex Mono";font-size:11.5px;color:#5C6E72}
+.cfg-meta{font-family:"Arial";font-size:11.5px;color:#5C6E72}
 .cfg-bloco{background:var(--nota);padding:20px var(--sp);margin-top:16px;box-shadow:0 1px 0 var(--linha)}
-.cfg-bloco h3{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+.cfg-bloco h3{font-family:"Arial";font-size:11px;letter-spacing:.18em;text-transform:uppercase;
   color:var(--petroleo);padding-bottom:8px;border-bottom:1px solid var(--linha);margin-bottom:14px}
 .cfg-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px 16px}
 .cfg-tab{width:100%;border-collapse:collapse;font-size:13px}
-.cfg-tab th{text-align:left;font:600 10.5px "IBM Plex Mono";letter-spacing:.12em;text-transform:uppercase;
+.cfg-tab th{text-align:left;font:600 10.5px "Arial";letter-spacing:.12em;text-transform:uppercase;
   color:var(--petroleo-2);padding:0 8px 7px 0;border-bottom:1px solid var(--linha)}
 .cfg-tab td{padding:4px 8px 4px 0;border-bottom:1px solid #EEEDE8}
 .cfg-tab input{padding:6px 8px;font-size:13.5px}
@@ -113,7 +110,7 @@ header{background:var(--petroleo);color:#fff;padding:15px 0}
 /* ---------- painel de entrada ---------- */
 .bloco{margin-bottom:26px}
 .bloco-tit{
-  font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  font-family:"Arial";font-size:11px;letter-spacing:.2em;text-transform:uppercase;
   color:var(--petroleo);padding-bottom:7px;border-bottom:1px solid var(--linha);margin-bottom:14px;
   display:flex;justify-content:space-between;align-items:baseline;
 }
@@ -123,9 +120,9 @@ label{display:block;font-size:13px;font-weight:500;margin-bottom:5px}
 .campo{margin-bottom:14px}
 input[type=number],input[type=text],select{
   width:100%;padding:9px 11px;border:1px solid var(--linha);border-radius:var(--r);
-  background:var(--via-2);font:500 15px "IBM Plex Mono";color:var(--tinta);
+  background:var(--via-2);font:500 15px "Arial";color:var(--tinta);
 }
-select{font-family:"IBM Plex Sans";font-size:14px}
+select{font-family:"Arial";font-size:14px}
 input:hover,select:hover{border-color:var(--petroleo-2)}
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:420px){.dupla{grid-template-columns:1fr}}
@@ -134,7 +131,7 @@ input:hover,select:hover{border-color:var(--petroleo-2)}
 .seg{display:flex;border:1px solid var(--linha);border-radius:var(--r);overflow:hidden;background:var(--via-2)}
 .seg button{
   flex:1;padding:9px 6px;border:0;background:none;cursor:pointer;
-  font:500 13px "IBM Plex Sans";color:#4E6165;border-right:1px solid var(--linha);
+  font:500 13px "Arial";color:#4E6165;border-right:1px solid var(--linha);
 }
 .seg button:last-child{border-right:0}
 .seg button[aria-pressed=true]{background:var(--petroleo);color:#fff;font-weight:600}
@@ -143,7 +140,7 @@ input:hover,select:hover{border-color:var(--petroleo-2)}
 .anos{display:flex;gap:4px;flex-wrap:wrap}
 .anos button{
   flex:1;min-width:52px;padding:8px 2px;border:1px solid var(--linha);border-radius:var(--r);
-  background:var(--via-2);cursor:pointer;font:500 13px "IBM Plex Mono";color:#4E6165;
+  background:var(--via-2);cursor:pointer;font:500 13px "Arial";color:#4E6165;
 }
 .anos button[aria-pressed=true]{background:var(--petroleo);color:#fff;border-color:var(--petroleo)}
 .anos button:hover:not([aria-pressed=true]){border-color:var(--petroleo-2)}
@@ -151,7 +148,7 @@ input:hover,select:hover{border-color:var(--petroleo-2)}
 details{border-top:1px solid var(--linha);padding-top:12px;margin-top:6px}
 summary{cursor:pointer;font-size:12.5px;color:var(--petroleo);font-weight:500;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::before{content:"+ ";font-family:"IBM Plex Mono"}
+summary::before{content:"+ ";font-family:"Arial"}
 details[open] summary::before{content:"– "}
 details>div{padding-top:14px}
 
@@ -171,20 +168,20 @@ details>div{padding-top:14px}
 .nota::after{bottom:0;transform:rotate(180deg)}
 .nota-topo{display:flex;justify-content:space-between;align-items:baseline;
   padding-bottom:12px;border-bottom:1px solid var(--linha);margin-bottom:18px}
-.nota-topo .t{font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.18em;
+.nota-topo .t{font-family:"Arial";font-size:10.5px;letter-spacing:.18em;
   text-transform:uppercase;color:var(--petroleo-2)}
-.nota-topo .a{font-family:"IBM Plex Mono";font-size:12px;font-weight:600;color:var(--petroleo)}
+.nota-topo .a{font-family:"Arial";font-size:12px;font-weight:600;color:var(--petroleo)}
 
 .destaque{margin-bottom:20px}
-.destaque .rot{font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.18em;
+.destaque .rot{font-family:"Arial";font-size:10.5px;letter-spacing:.18em;
   text-transform:uppercase;color:var(--petroleo-2);margin-bottom:2px}
-.destaque .val{font-family:"IBM Plex Mono";font-weight:600;
+.destaque .val{font-family:"Arial";font-weight:600;
   font-size:clamp(34px,5.4vw,46px);line-height:1.05;color:var(--petroleo);letter-spacing:-.02em}
 .destaque .cmp{font-size:13px;color:#5C6E72;margin-top:6px}
 .destaque .cmp b{font-weight:600;color:var(--tinta)}
 
 .linhas{border-top:1px dashed var(--linha);padding-top:12px}
-.li{display:flex;align-items:baseline;gap:6px;padding:4.5px 0;font-family:"IBM Plex Mono";font-size:13.5px}
+.li{display:flex;align-items:baseline;gap:6px;padding:4.5px 0;font-family:"Arial";font-size:13.5px}
 .li .n{white-space:nowrap}
 .li .p{flex:1;border-bottom:1px dotted var(--linha);transform:translateY(-3px);min-width:14px}
 .li .v{white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -201,7 +198,7 @@ details>div{padding-top:14px}
 
 /* tabela de tributos */
 .tt{display:grid;grid-template-columns:1fr auto auto auto;
-  font-family:"IBM Plex Mono";font-size:12.5px;font-variant-numeric:tabular-nums}
+  font-family:"Arial";font-size:12.5px;font-variant-numeric:tabular-nums}
 .tt>div{padding:4px 0 4px 10px;border-bottom:1px solid #EEEDE8}
 .tt>div:first-child{padding-left:0}
 .tt .num{text-align:right;white-space:nowrap}
@@ -215,19 +212,19 @@ details>div{padding-top:14px}
 .tt .zero{color:#AFBAB9}
 .tt .tot>div,.tt div.tot{font-weight:600;border-bottom:0;border-top:2px solid var(--tinta);
   padding-top:7px;font-size:13.5px}
-.tt .var{grid-column:1/-1;padding:9px 0 0;border-bottom:0;font-family:"IBM Plex Sans";
+.tt .var{grid-column:1/-1;padding:9px 0 0;border-bottom:0;font-family:"Arial";
   font-size:12.5px;color:#4E6165}
 
 /* faixa de premissa */
 .faixa{margin-top:18px;padding:14px 16px;background:var(--via-2);border-left:3px solid var(--carimbo)}
-.faixa .ft{font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.16em;
+.faixa .ft{font-family:"Arial";font-size:10.5px;letter-spacing:.16em;
   text-transform:uppercase;color:var(--carimbo);margin-bottom:9px}
 .escala{position:relative;height:44px;margin:0 4px 8px}
 .escala .trilho{position:absolute;top:13px;left:0;right:0;height:2px;background:var(--linha)}
 .escala .pt{position:absolute;top:8px;width:12px;height:12px;border-radius:50%;
   background:var(--nota);border:2px solid var(--petroleo-3);transform:translateX(-50%)}
 .escala .pt.on{background:var(--carimbo);border-color:var(--carimbo);width:14px;height:14px;top:7px}
-.escala .lb{position:absolute;top:24px;font-family:"IBM Plex Mono";font-size:10px;
+.escala .lb{position:absolute;top:24px;font-family:"Arial";font-size:10px;
   color:#5C6E72;white-space:nowrap}
 .escala .lb.on{color:var(--carimbo);font-weight:600}
 .faixa p{font-size:12.5px;color:#4E6165;line-height:1.5}
@@ -238,7 +235,7 @@ details>div{padding-top:14px}
   box-shadow:0 1px 0 var(--linha)}
 .lt-cab{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:6px}
 .lt-cab h2{font-size:19px;color:var(--petroleo)}
-.legenda{display:flex;gap:14px;flex-wrap:wrap;font-family:"IBM Plex Mono";font-size:11px;color:#4E6165}
+.legenda{display:flex;gap:14px;flex-wrap:wrap;font-family:"Arial";font-size:11px;color:#4E6165}
 .legenda span{display:flex;align-items:center;gap:5px}
 .legenda i{width:10px;height:10px;display:block}
 #grafico{width:100%;height:auto;display:block;margin-top:6px}
@@ -251,12 +248,12 @@ details>div{padding-top:14px}
 .cta{margin-top:22px;background:var(--petroleo);color:#fff;padding:22px var(--sp);
   display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
 .cta p{font-size:14.5px;max-width:56ch}
-.cta b{font-family:"IBM Plex Sans Condensed";font-size:17px;display:block;margin-bottom:3px}
+.cta b{font-family:"Arial";font-size:17px;display:block;margin-bottom:3px}
 .cta a{background:#fff;color:var(--petroleo);text-decoration:none;padding:11px 20px;border-radius:var(--r);
-  font:600 14px "IBM Plex Sans Condensed";letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+  font:600 14px "Arial";letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
 .cta a:hover{background:var(--via)}
 .btn-imprimir{background:none;border:1px solid var(--linha);color:var(--petroleo);
-  padding:8px 14px;border-radius:var(--r);font:500 12.5px "IBM Plex Sans";cursor:pointer}
+  padding:8px 14px;border-radius:var(--r);font:500 12.5px "Arial";cursor:pointer}
 .btn-imprimir:hover{border-color:var(--petroleo-2)}
 
 @media print{
@@ -342,7 +339,7 @@ details>div{padding-top:14px}
 }
 
 details.eq{margin:22px 0;border:1px solid var(--linha);border-radius:var(--r);background:#fff}
-details.eq>summary{cursor:pointer;padding:14px 18px;font:600 15px "IBM Plex Sans";color:var(--petroleo)}
+details.eq>summary{cursor:pointer;padding:14px 18px;font:600 15px "Arial";color:var(--petroleo)}
 details.eq>summary em{font-style:normal;font-weight:400;font-size:12.5px;color:var(--petroleo-2);margin-left:8px}
 .eq-corpo{padding:4px 18px 18px}
 .eq-corpo .dica{margin:0 0 12px}
@@ -366,6 +363,19 @@ details.eq>summary em{font-style:normal;font-weight:400;font-size:12.5px;color:v
 .logo-gate{display:block;height:58px;margin-bottom:18px;filter:brightness(0) invert(1)}
 .logo-hd{height:32px;align-self:center;filter:brightness(0) invert(1)}
 @media print{header{background:#fff!important;color:#10242A!important;border-bottom:2px solid #2A5F6B}.logo-hd{filter:none}header .sub,header .lei{color:#2A5F6B!important}}
+.cards-nf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0 4px}
+.card-r{background:#fff;border:1px solid #D6E8EB;border-radius:6px;padding:9px 11px;min-width:0;font-family:Arial,Helvetica,sans-serif}
+.card-r .cr-r{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#4E6165;line-height:1.25}
+.card-r .cr-v{font-size:20px;font-weight:700;color:#2A5F6B;margin-top:4px;white-space:nowrap}
+.card-r .cr-d{font-size:11.5px;color:#4E6165;margin-top:3px;line-height:1.3}
+.card-r.forte{background:#2A5F6B;border-color:#2A5F6B}.card-r.forte .cr-r,.card-r.forte .cr-d{color:#D6E8EB}.card-r.forte .cr-v{color:#fff}
+.card-r .sobe{color:#A33A1F}.card-r .desce{color:#2E6B3F}
+body{font-variant-numeric:tabular-nums}
+.rod h3{cursor:pointer;user-select:none}
+.rod h3::before{content:"\25B8  "}.rod.aberto h3::before{content:"\25BE  "}
+.rod h3::after{content:" (clique para abrir)";text-transform:none;letter-spacing:0;font-weight:400;color:#4E6165}.rod.aberto h3::after{content:""}
+.rod:not(.aberto)>:not(h3){display:none}
+@media print{.rod>*{display:block!important}}
 </style>
 </head>
 <body>
@@ -771,7 +781,7 @@ details.eq>summary em{font-style:normal;font-weight:400;font-size:12.5px;color:v
 <script type="application/json" id="amcont-parametros">
 {
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.40",
+ "versaoDados": "2026.8.42",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -1051,7 +1061,7 @@ function montarTrocaSenha(){
     f.reset(); abrir(false); b.textContent = "Trocar senha";
     avisar("Senha própria gravada neste navegador. No próximo acesso, use a nova senha.", "ok");
   });
-  if (!hashProprio()) avisar("Primeiro acesso: se quiser, clique em Definir senha própria para trocar a senha neste computador.", "ok");
+  if (!hashProprio() && !(()=>{try{return localStorage.getItem("amc-1acesso")}catch(e){return null}})() && ((()=>{try{localStorage.setItem("amc-1acesso","1")}catch(e){}})(), true)) avisar("Primeiro acesso: se quiser, clique em Definir senha própria para trocar a senha neste computador.", "ok");
 }
 let HASH_ALVO = null;
 sha256(CONFIG.SENHA_PADRAO).then(h => { HASH_ALVO = CONFIG.SENHA_SHA256 || h; });
@@ -1461,7 +1471,7 @@ function calcular(estrutural){
   chaveRender = nova;
 
   $("#nt-ano").textContent = ANO;
-  let linhas = "", rotulo = "Preço de venda sugerido", preco = r.NF, comp = "";
+  let linhas = "", rotulo = "Preço de venda sugerido: o cliente paga (total da nota)", preco = r.NF, comp = "";
 
   if (tipo === "custo"){
     linhas += li("Custo do produto", o.custo, "g");
@@ -1504,7 +1514,17 @@ function calcular(estrutural){
 
   $("#nt-rotulo").textContent = rotulo;
   $("#nt-preco").textContent = BRL.format(preco);
-  $("#nt-comparativo").innerHTML = comp;
+  $("#nt-comparativo").innerHTML = comp + (()=>{ try {
+    if (tipo === "custo"){
+      const a0 = ANO; let r26; ANO = 2026; try { r26 = rodar(prem).r; } finally { ANO = a0; }
+      const d = r.NF - r26.NF, dp = r26.NF ? d / r26.NF : 0;
+      return `<div class="cards-nf"><div class="card-r forte"><div class="cr-r">Aumento para o cliente, contra 2026</div><div class="cr-v ${d>0.005?"sobe":(d<-0.005?"desce":"")}">${d>=0?"+":""}${PCT(dp)}</div><div class="cr-d">${d>=0?"+":""}${BRL.format(d)}; em 2026: ${BRL.format(r26.NF)}</div></div>`
+        + `<div class="card-r"><div class="cr-r">Seu lucro por unidade</div><div class="cr-v">${BRL.format(r.lucroV)}</div><div class="cr-d">mantido no preço</div></div></div>`;
+    }
+    if (tipo === "reajuste" && r.variacao != null){
+      return `<div class="cards-nf"><div class="card-r forte"><div class="cr-r">Aumento de preço para o cliente</div><div class="cr-v">${r.variacao>=0?"+":""}${PCT(r.variacao)}</div><div class="cr-d">para manter a mesma sobra em ${ANO}</div></div></div>`;
+    }
+  } catch(e){} return ""; })();
   const cont = $("#nt-linhas");
   cont.className = "linhas" + (anima ? " anima" : "");
   cont.innerHTML = linhas;
@@ -1589,10 +1609,10 @@ function grafico(){
       s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" fill="${p.c}"><title>${d.ano}</title></rect>`;
     });
     s += `<text x="${(x+w/2).toFixed(1)}" y="${(y-7).toFixed(1)}" text-anchor="middle" `
-       + `font-family="IBM Plex Mono" font-size="12" font-weight="500" fill="#10242A">${rotulo(d.NF)}</text>`;
+       + `font-family="Arial" font-size="12" font-weight="500" fill="#10242A">${rotulo(d.NF)}</text>`;
     const on = d.ano === ANO;
     s += `<text x="${(x+w/2).toFixed(1)}" y="${H-PB+20}" text-anchor="middle" `
-       + `font-family="IBM Plex Mono" font-size="13" font-weight="${on?600:400}" `
+       + `font-family="Arial" font-size="13" font-weight="${on?600:400}" `
        + `fill="${on?"#A63D1B":"#5C6E72"}">${d.ano}</text>`;
     if (on) s += `<rect x="${x.toFixed(1)}" y="${H-PB+27}" width="${w.toFixed(1)}" height="2" fill="#A63D1B"/>`;
   });
@@ -2254,10 +2274,11 @@ sincronizar();
 })();
 
 </script>
+<script>(function(){var r=document.getElementById("rodape-notas");if(r){var h=r.querySelector("h3");if(h)h.addEventListener("click",function(){r.classList.toggle("aberto")});}})();</script>
 <script>
-window.AMCONT_VERSAO="2026.8.40";
+window.AMCONT_VERSAO="2026.8.42";
 (function(){
-  var VT="Versão 2026.8.40, de 10/12/2026 09:08. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.42, de 10/12/2026 13:45. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";

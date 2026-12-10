@@ -6,9 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Amcont · Preço por Produto ou Serviço na Reforma Tributária</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --tinta:#10242A; --petroleo:#2A5F6B; --petroleo-2:#4A8593; --petroleo-3:#8FB0B7;
@@ -16,35 +13,35 @@
   --carimbo:#A63D1B; --saldo:#2F6B4A; --r:3px; --sp:clamp(16px,2.2vw,26px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:400 15px/1.55 "IBM Plex Sans",system-ui,sans-serif;color:var(--tinta);
+body{font:400 15px/1.55 "Arial",system-ui,sans-serif;color:var(--tinta);
   background:var(--via);padding-bottom:60px}
-h1,h2,h3{font-family:"IBM Plex Sans Condensed",system-ui,sans-serif;font-weight:600}
-.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"Arial",system-ui,sans-serif;font-weight:600}
+.mono{font-family:"Arial",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 :focus-visible{outline:2px solid var(--carimbo);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 var(--sp)}
 
 #gate{position:fixed;inset:0;z-index:99;display:grid;place-items:center;background:var(--petroleo);padding:24px}
 .gate-card{width:100%;max-width:390px}
-.gate-mark{font-family:"IBM Plex Sans Condensed";font-size:13px;letter-spacing:.34em;
+.gate-mark{font-family:"Arial";font-size:13px;letter-spacing:.34em;
   text-transform:uppercase;color:var(--petroleo-3);margin-bottom:10px}
 .gate-card h1{color:#fff;font-size:clamp(27px,5vw,36px);line-height:1.1;margin-bottom:8px}
 .gate-card p{color:var(--petroleo-3);font-size:14px;margin-bottom:26px}
 .gate-row{display:flex;gap:8px}
 #senha{flex:1;min-width:0;background:rgba(255,255,255,.08);border:1px solid var(--petroleo-2);
-  color:#fff;padding:13px 14px;border-radius:var(--r);font:400 15px "IBM Plex Mono";letter-spacing:.14em}
+  color:#fff;padding:13px 14px;border-radius:var(--r);font:400 15px "Arial";letter-spacing:.14em}
 #gate button{background:#fff;color:var(--petroleo);border:0;padding:13px 22px;border-radius:var(--r);
-  font:600 14px "IBM Plex Sans Condensed";letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+  font:600 14px "Arial";letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 #gate-erro{color:#F0B8A4;font-size:13px;margin-top:12px;min-height:18px}
 
 header{background:var(--petroleo);color:#fff;padding:15px 0}
 .hd{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.hd .mark{font-family:"IBM Plex Sans Condensed";font-weight:700;font-size:19px;letter-spacing:.2em}
+.hd .mark{font-family:"Arial";font-weight:700;font-size:19px;letter-spacing:.2em}
 .hd .sub{font-size:13.5px;color:var(--petroleo-3)}
 .hd .lei{margin-left:auto;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--petroleo-3)}
 
 .barra{display:flex;gap:8px;align-items:center;padding:14px 0 0;flex-wrap:wrap}
 .btn{background:var(--via-2);border:1px solid var(--linha);color:var(--petroleo);padding:7px 13px;
-  border-radius:var(--r);font:500 12.5px "IBM Plex Sans";cursor:pointer}
+  border-radius:var(--r);font:500 12.5px "Arial";cursor:pointer}
 .btn:hover{border-color:var(--petroleo-2)}
 .btn.forte{background:var(--petroleo);color:#fff;border-color:var(--petroleo)}
 #aviso{margin-top:10px;padding:9px 13px;border-radius:var(--r);font-size:13px;display:none}
@@ -56,21 +53,21 @@ header{background:var(--petroleo);color:#fff;padding:15px 0}
 @media(max-width:960px){.grade{grid-template-columns:1fr}}
 
 .bloco{margin-bottom:24px}
-.bloco-tit{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+.bloco-tit{font-family:"Arial";font-size:11px;letter-spacing:.2em;text-transform:uppercase;
   color:var(--petroleo);padding-bottom:7px;border-bottom:1px solid var(--linha);margin-bottom:14px}
 label{display:block;font-size:13px;font-weight:500;margin-bottom:5px}
 .dica{font-size:12px;color:#5C6E72;margin-top:4px;line-height:1.4}
 .campo{margin-bottom:13px;position:relative}
 input[type=number],input[type=text],select{width:100%;padding:9px 11px;border:1px solid var(--linha);
-  border-radius:var(--r);background:var(--via-2);font:500 15px "IBM Plex Mono";color:var(--tinta)}
-select{font-family:"IBM Plex Sans";font-size:14px}
+  border-radius:var(--r);background:var(--via-2);font:500 15px "Arial";color:var(--tinta)}
+select{font-family:"Arial";font-size:14px}
 .dupla{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .anos{display:flex;gap:4px;flex-wrap:wrap}
 .faixa-ano{border-top:1px solid rgba(255,255,255,.16);padding:10px 0 11px}
 .faixa-ano .fa-in{display:flex;align-items:center;gap:14px}
-.faixa-ano .fa-rot{font:500 10.5px "IBM Plex Mono";letter-spacing:.16em;text-transform:uppercase;color:var(--petroleo-3);white-space:nowrap}
+.faixa-ano .fa-rot{font:500 10.5px "Arial";letter-spacing:.16em;text-transform:uppercase;color:var(--petroleo-3);white-space:nowrap}
 .faixa-ano .anos{flex:1;flex-wrap:nowrap;overflow-x:auto;gap:6px}
-.faixa-ano .anos button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);padding:7px 2px;font:500 13px "IBM Plex Mono"}
+.faixa-ano .anos button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);padding:7px 2px;font:500 13px "Arial"}
 .faixa-ano .anos button:hover{border-color:#fff}
 .faixa-ano .anos button[aria-pressed=true]{background:#fff;color:var(--petroleo);border-color:#fff;font-weight:700}
 .faixa-ano .dica{margin:6px 0 0;color:#CFE0E4;font-size:12.5px}
@@ -82,7 +79,7 @@ select{font-family:"IBM Plex Sans";font-size:14px}
 .grade{display:block}
 #prem{background:var(--nota);border:1px solid var(--linha);padding:14px 18px 4px;margin-bottom:14px}
 #prem-cab{display:flex;align-items:center;gap:14px;margin-bottom:10px}
-#prem-cab h3{font:500 11px "IBM Plex Mono";letter-spacing:.16em;text-transform:uppercase;color:var(--petroleo);margin:0;flex:1}
+#prem-cab h3{font:500 11px "Arial";letter-spacing:.16em;text-transform:uppercase;color:var(--petroleo);margin:0;flex:1}
 #prem-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:start}
 #prem-grid .bloco{margin:0 0 12px}
 #prem #modo{max-width:520px;margin-bottom:14px}
@@ -111,7 +108,37 @@ select{font-family:"IBM Plex Sans";font-size:14px}
 details.fund{margin:4px 0 10px}
 details.fund summary{cursor:pointer;color:#4A8FA0;font-size:13px}
 @media print{.fprog,.fprog-nav{display:none!important}.fpasso{display:block!important}details.fund{display:block}details.fund>*{display:block}}
-#et-nav{display:flex;justify-content:space-between;gap:10px;padding:6px 0 10px}
+body.ent-pend:has(#prem.passos) #abas,body.ent-pend:has(#prem.passos) .aba-c,body.ent-pend:has(#prem.passos) #aba-nav{display:none!important}
+#ent-aviso{display:none}
+body.ent-pend:has(#prem.passos) #ent-aviso{display:flex;gap:14px;align-items:center;justify-content:space-between;background:#D6E8EB;border-left:4px solid #2A5F6B;padding:14px 16px;margin:14px 0;font-size:14px}
+#prem.passos #etapas [data-etapa].bloq .t::after{content:" (bloqueada)";font-weight:400;font-size:12px}
+@media print{body.ent-pend #ent-aviso{display:none!important}}
+#et-nav{display:flex;justify-content:flex-end;gap:8px;padding:0 0 4px;margin-left:auto;align-items:center}
+#et-nav .btn{padding:6px 12px}
+#prem.passos #prem-pe{display:none!important}
+#etapas #et-nav [data-etapa]{font:500 13px Arial,sans-serif;border:1px solid #B9D3D8;background:#fff;color:#2A5F6B;border-radius:4px;padding:6px 12px}
+#etapas #et-nav [data-etapa].forte{background:#2A5F6B;color:#fff;border-color:#2A5F6B}
+#prem.passos #etapas{margin-bottom:8px;align-items:flex-end}
+#prem.passos #prem-cab{margin-bottom:4px}
+#prem.passos #ficha{padding:10px 14px}
+#prem.passos #ficha .f-top{margin-bottom:2px}
+#prem.passos #ficha .f-msg{margin-bottom:4px;font-size:13.5px}
+#prem.passos .fprog{margin:4px 0 6px}
+#prem.passos .fprog-t{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.fprog-top{margin-left:auto}
+.fprog-top{display:flex;gap:8px}
+.fprog-top .btn{padding:5px 12px}
+#prem.passos .fprog-p{margin-top:5px}
+#prem.passos .opc{margin-bottom:5px}
+#prem.passos .opc label{padding-top:5px;padding-bottom:5px}
+#prem.passos .fprog-nav{margin:6px 0 0}
+@media print{.fprog-top{display:none!important}}
+#et-desc{background:#D6E8EB;border-left:4px solid #2A5F6B;padding:10px 12px;margin:-6px 0 14px;font-size:14px;line-height:1.45;color:#1F3F47}
+#et-desc .ed-cod{font:600 13px "Arial",monospace;color:#2A5F6B;margin-right:6px}
+#prem:not(.passos) #et-desc{display:none}
+#prem.passos .scq{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#prem.passos .scq > b{flex-basis:100%;margin-bottom:2px}
+#prem.passos .scq label{flex:1 1 220px;margin:0;padding-top:5px;padding-bottom:5px}
 #et-resumo{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--nota);border-left:4px solid var(--petroleo);padding:10px 14px;margin-bottom:14px;font-size:14px;line-height:1.5}
 #prem.fechado #etapas,#prem.fechado #et-nav,#prem.fechado #et-resumo,#prem.fechado #et-vazio{display:none}
 @media(max-width:640px){#prem.passos #prem-grid{grid-template-columns:1fr}}
@@ -126,21 +153,23 @@ details.fund summary{cursor:pointer;color:#4A8FA0;font-size:13px}
 #prem.fechado #prem-cab h3{flex:0 0 auto}
 #prem.fechado #prem-cab{margin-bottom:8px}
 #abas{display:flex;gap:2px;border-bottom:2px solid var(--petroleo);margin-bottom:14px;position:sticky;top:calc(var(--hh,120px) + var(--hb,0px));background:var(--via);z-index:30;padding-top:6px;overflow:hidden}
-#abas button{flex:1 1 auto;min-width:0;border:0;background:transparent;padding:10px 6px;font:500 13.5px "IBM Plex Sans";color:var(--petroleo-2);cursor:pointer;border-radius:4px 4px 0 0;white-space:nowrap;text-align:center}
+#abas button{flex:1 1 auto;min-width:0;border:0;background:transparent;padding:10px 6px;font:500 13.5px "Arial";color:var(--petroleo-2);cursor:pointer;border-radius:4px 4px 0 0;white-space:nowrap;text-align:center}
 body.modo-compra #b-aliq,body.em-consulta #b-aliq{display:none}
 @media(max-width:1180px){#abas button{white-space:normal;line-height:1.2;font-size:12.5px}#abas button .n{display:none}}
 #abas button:hover{color:var(--petroleo)}
 #abas button.on{background:var(--petroleo);color:#fff}
-#abas button .n{font:500 11px "IBM Plex Mono";opacity:.7;margin-right:6px}
+#abas button .n{font:500 11px "Arial";opacity:.7;margin-right:6px}
 .aba-c{display:none}.aba-c.on{display:block}
 #aba-nav{display:flex;justify-content:space-between;gap:10px;margin:0 0 26px}
 #aba-nav .btn.forte{padding:9px 16px}
-body.modo-compra #abas,body.modo-compra #aba-nav,body.modo-compra #aba-hoje,body.modo-compra #aba-ano,body.modo-compra #aba-md,body.modo-compra #aba-comp,body.modo-compra #aba-nota,body.modo-compra #aba-forn{display:none}
+body.modo-compra #abas,body.modo-compra #aba-nav,body.modo-compra #aba-hoje,body.modo-compra #aba-ano,table.todos tr.paga td{font-weight:700;background:#EEF5F6}
+table.todos tr.paga td.sel{background:#D6E8EB}
+body.modo-compra #aba-md,body.modo-compra #aba-rep,body.modo-compra #aba-comp,body.modo-compra #aba-nota,body.modo-compra #aba-forn{display:none}
 body.modo-compra #aba-todos,body.modo-compra #aba-aliq{display:block}
 body:not(.modo-compra) .grade{display:none}
 #prem-grid .campo{position:relative;margin-bottom:12px}
 #prem,#abas{scroll-margin-top:calc(var(--hh,140px) + 10px)}
-#selo-versao.no-topo{position:static!important;background:transparent!important;opacity:1!important;padding:0!important;margin-left:16px;font:500 11.5px "IBM Plex Sans",Arial,sans-serif!important;color:var(--petroleo-3)!important;white-space:nowrap}
+#selo-versao.no-topo{position:static!important;background:transparent!important;opacity:1!important;padding:0!important;margin-left:16px;font:500 11.5px "Arial",Arial,sans-serif!important;color:var(--petroleo-3)!important;white-space:nowrap}
 #prem-ficha{margin:0 0 12px}
 #prem-ficha:empty{display:none}
 #prem.fechado #prem-ficha{display:none}
@@ -159,8 +188,8 @@ body:not(.modo-compra) .grade{display:none}
 header{padding:12px 0 0}
 .hd{align-items:center;gap:18px;flex-wrap:nowrap}
 .hd .sub{display:flex;flex-direction:column;gap:2px;min-width:0}
-.hd .sub .hd-t{font:600 15.5px/1.25 "IBM Plex Sans",Arial,sans-serif;color:#fff}
-.hd .sub .hd-s{font:400 12px/1.3 "IBM Plex Sans",Arial,sans-serif;color:var(--petroleo-3)}
+.hd .sub .hd-t{font:600 15.5px/1.25 "Arial",Arial,sans-serif;color:#fff}
+.hd .sub .hd-s{font:400 12px/1.3 "Arial",Arial,sans-serif;color:var(--petroleo-3)}
 .hd .lei{white-space:nowrap}
 .faixa-ano{border-top:0;padding:12px 0 13px}
 @media(max-width:700px){.hd .sub{display:flex}.hd .sub .hd-s{display:none}.hd .sub .hd-t{font-size:13px}}
@@ -252,7 +281,7 @@ header{padding:12px 0 0}
   #relatorio a{color:inherit;text-decoration:none}
 }
 #prem-grid select,#prem-grid input[type=number],#prem-grid input[type=text],#prem-grid input:not([type]){width:100%}
-.aj{flex:0 0 auto;width:19px;height:19px;border-radius:50%;border:1px solid var(--petroleo-2);background:#fff;color:var(--petroleo);font:600 12px/17px "IBM Plex Sans",Arial,sans-serif;text-align:center;cursor:pointer;padding:0;margin-left:6px;vertical-align:middle}
+.aj{flex:0 0 auto;width:19px;height:19px;border-radius:50%;border:1px solid var(--petroleo-2);background:#fff;color:var(--petroleo);font:600 12px/17px "Arial",Arial,sans-serif;text-align:center;cursor:pointer;padding:0;margin-left:6px;vertical-align:middle}
 .aj:hover,.aj[aria-expanded=true]{background:var(--petroleo);color:#fff;border-color:var(--petroleo)}
 #prem-grid .dica.balao{display:none;position:absolute;left:0;right:0;top:100%;z-index:35;margin:2px 0 0;background:#fff;border:1px solid var(--petroleo-2);border-radius:4px;box-shadow:0 6px 18px rgba(16,36,42,.18);padding:10px 12px;font-size:13px;line-height:1.45;color:var(--tinta)}
 #prem-grid .dica.balao.aberto{display:block}
@@ -265,18 +294,18 @@ body.em-consulta .grade{display:none!important}
 table.todos{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
 table.todos th,table.todos td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--linha);white-space:nowrap}
 table.todos th:first-child,table.todos td:first-child{text-align:left;white-space:normal;min-width:190px;position:sticky;left:0;background:var(--nota)}
-table.todos th[data-a]{cursor:pointer;font:500 12px "IBM Plex Mono";color:var(--petroleo)}
-table.todos tr.grp td{font:500 10.5px "IBM Plex Mono";letter-spacing:.14em;text-transform:uppercase;color:var(--petroleo-2);background:var(--via-2);text-align:left}
+table.todos th[data-a]{cursor:pointer;font:500 12px "Arial";color:var(--petroleo)}
+table.todos tr.grp td{font:500 10.5px "Arial";letter-spacing:.14em;text-transform:uppercase;color:var(--petroleo-2);background:var(--via-2);text-align:left}
 table.todos .sel{background:#EAF2F4}
 table.todos td.neg{color:var(--carimbo)}table.todos td.pos{color:var(--saldo)}
 .graf{position:relative;margin:14px 0 6px}
 .graf svg{width:100%;height:auto;display:block}
 .graf .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--linha);padding:7px 9px;font-size:12px;box-shadow:0 2px 8px rgba(16,36,42,.12);display:none;min-width:190px;z-index:5}
-.graf .tip b{font:600 12.5px "IBM Plex Mono";color:var(--tinta)}
+.graf .tip b{font:600 12.5px "Arial";color:var(--tinta)}
 .graf .tip .k{display:inline-block;width:14px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
 .leg{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:#4E6165;margin-top:4px}
 .leg .k{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
-#p-aliq summary{cursor:pointer;font:500 11px "IBM Plex Mono";letter-spacing:.16em;text-transform:uppercase;color:var(--petroleo-2)}
+#p-aliq summary{cursor:pointer;font:500 11px "Arial";letter-spacing:.16em;text-transform:uppercase;color:var(--petroleo-2)}
 #p-aliq table{border-collapse:collapse;margin:12px 0}
 #p-aliq th,#p-aliq td{padding:5px 8px;border-bottom:1px solid var(--linha);font-size:13px;text-align:right}
 #p-aliq th:first-child,#p-aliq td:first-child{text-align:left}
@@ -287,7 +316,7 @@ header{position:sticky;top:0;z-index:45}
 @media(max-width:700px){.hd .sub,.hd .lei{display:none}.logo-hd{height:30px;width:auto}}
 @media print{header{position:static}}
 .anos button{flex:1;min-width:50px;padding:8px 2px;border:1px solid var(--linha);border-radius:var(--r);
-  background:var(--via-2);cursor:pointer;font:500 13px "IBM Plex Mono";color:#4E6165}
+  background:var(--via-2);cursor:pointer;font:500 13px "Arial";color:#4E6165}
 .anos button[aria-pressed=true]{background:var(--petroleo);color:#fff;border-color:var(--petroleo)}
 
 /* busca de NCM */
@@ -295,23 +324,23 @@ header{position:sticky;top:0;z-index:45}
   border:1px solid var(--linha);border-top:0;max-height:270px;overflow-y:auto;display:none}
 #ncm-lista div{padding:7px 11px;cursor:pointer;font-size:13px;border-bottom:1px solid var(--via)}
 #ncm-lista div:hover{background:var(--via-2)}
-#ncm-lista b{font-family:"IBM Plex Mono";color:var(--petroleo);margin-right:7px}
+#ncm-lista b{font-family:"Arial";color:var(--petroleo);margin-right:7px}
 #ncm-desc{font-size:12.5px;color:var(--saldo);margin-top:5px;line-height:1.4;min-height:16px}
 
 /* paineis */
 .painel{background:var(--nota);padding:22px 24px;margin-bottom:16px;box-shadow:0 1px 0 var(--linha)}
-.painel h3{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+.painel h3{font-family:"Arial";font-size:11px;letter-spacing:.18em;text-transform:uppercase;
   color:var(--petroleo-2);padding-bottom:9px;border-bottom:1px solid var(--linha);margin-bottom:14px;
   display:flex;justify-content:space-between;align-items:baseline}
 .painel h3 em{font-style:normal;color:var(--petroleo);font-weight:600;letter-spacing:.04em}
 .destaque{margin-bottom:14px}
-.destaque .rot{font-family:"IBM Plex Mono";font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+.destaque .rot{font-family:"Arial";font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
   color:var(--petroleo-2)}
-.destaque .val{font-family:"IBM Plex Mono";font-weight:600;font-size:clamp(28px,4.2vw,38px);
+.destaque .val{font-family:"Arial";font-weight:600;font-size:clamp(28px,4.2vw,38px);
   line-height:1.08;color:var(--petroleo);letter-spacing:-.02em}
 .destaque .cmp{font-size:13px;color:#5C6E72;margin-top:5px}
 .destaque .cmp b{color:var(--tinta)}
-.li{display:flex;align-items:baseline;gap:6px;padding:4px 0;font-family:"IBM Plex Mono";font-size:13.5px}
+.li{display:flex;align-items:baseline;gap:6px;padding:4px 0;font-family:"Arial";font-size:13.5px}
 .li .n{white-space:nowrap}
 .li .p{flex:1;border-bottom:1px dotted var(--linha);transform:translateY(-3px);min-width:12px}
 .li .v{white-space:nowrap}
@@ -321,12 +350,12 @@ header{position:sticky;top:0;z-index:45}
 .li.sum{border-top:2px solid var(--tinta);margin-top:8px;padding-top:8px;font-weight:600;font-size:15px}
 
 table.cmp{width:100%;border-collapse:collapse;font-size:13px}
-table.cmp th{text-align:right;font:600 10px "IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;
+table.cmp th{text-align:right;font:600 10px "Arial";letter-spacing:.1em;text-transform:uppercase;
   color:var(--petroleo-2);padding:0 0 7px 10px;border-bottom:1px solid var(--linha)}
 table.cmp th:first-child{text-align:left;padding-left:0}
 table.cmp td{padding:7px 0 7px 10px;border-bottom:1px solid #EEEDE8;text-align:right;
-  font-family:"IBM Plex Mono";font-variant-numeric:tabular-nums;white-space:nowrap}
-table.cmp td:first-child{text-align:left;padding-left:0;font-family:"IBM Plex Sans";white-space:normal}
+  font-family:"Arial";font-variant-numeric:tabular-nums;white-space:nowrap}
+table.cmp td:first-child{text-align:left;padding-left:0;font-family:"Arial";white-space:normal}
 table.cmp tr.melhor td{background:#EAF2EC}
 table.cmp tr.melhor td:first-child::after{content:" · melhor";color:var(--saldo);font-size:11px;font-weight:600}
 .neg{color:var(--carimbo)} .pos{color:var(--saldo)}
@@ -348,19 +377,19 @@ table.nf td{padding:5px 0 5px 10px}
 table.nf tr.tot td{font-weight:700;border-top:2px solid var(--tinta);border-bottom:none}
 table.nf tr.cr td{color:var(--saldo)}
 table.nf tr.sub td{color:#5C6E72;font-size:12px}
-table.nf tr.sep td{padding-top:14px;font:600 10px "IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--petroleo-2);border-bottom:1px solid var(--linha)}
+table.nf tr.sep td{padding-top:14px;font:600 10px "Arial";letter-spacing:.1em;text-transform:uppercase;color:var(--petroleo-2);border-bottom:1px solid var(--linha)}
 #p-compra tr[data-i]{cursor:pointer}
 #p-compra tr.ver td{box-shadow:inset 0 -2px 0 var(--petroleo)}
 table.cq{width:100%;border-collapse:collapse;font-size:12px;line-height:1.4}
-table.cq th{text-align:left;font:600 10px "IBM Plex Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--petroleo-2);padding:0 8px 6px 0;border-bottom:1px solid var(--linha);white-space:nowrap}
+table.cq th{text-align:left;font:600 10px "Arial";letter-spacing:.08em;text-transform:uppercase;color:var(--petroleo-2);padding:0 8px 6px 0;border-bottom:1px solid var(--linha);white-space:nowrap}
 table.cq td{padding:7px 8px 7px 0;border-bottom:1px solid #EEEDE8;vertical-align:top}
-table.cq td.c{font-family:"IBM Plex Mono";white-space:nowrap;color:var(--petroleo);font-weight:600}
+table.cq td.c{font-family:"Arial";white-space:nowrap;color:var(--petroleo);font-weight:600}
 table.cq .selo{display:inline-block}
 table.cq button{margin-top:4px;font-size:11px;padding:3px 7px}
 /* tipo do item e ficha fiscal */
 .seg{display:flex;gap:4px;margin-bottom:13px}
 .seg button{flex:1;padding:8px 4px;border:1px solid var(--linha);border-radius:var(--r);background:var(--via-2);
-  cursor:pointer;font:500 13px "IBM Plex Sans";color:#4E6165}
+  cursor:pointer;font:500 13px "Arial";color:#4E6165}
 .seg button[aria-pressed=true]{background:var(--petroleo);color:#fff;border-color:var(--petroleo)}
 #ficha{margin:2px 0 14px;background:var(--nota);border:1px solid var(--linha);border-left:4px solid var(--petroleo-3);
   border-radius:var(--r);padding:13px 14px;font-size:12.5px;line-height:1.45}
@@ -371,21 +400,21 @@ table.cq button{margin-top:4px;font-size:11px;padding:3px 7px}
 #ficha.verde{border-left-color:var(--saldo)} #ficha.amarelo{border-left-color:#B98A14}
 #ficha.vermelho{border-left-color:var(--carimbo)} #ficha.cinza{border-left-color:#7C8A8D}
 .f-top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
-.selo{font:600 10px "IBM Plex Mono";letter-spacing:.14em;text-transform:uppercase;padding:2px 7px;border-radius:2px;color:#fff;background:#7C8A8D}
+.selo{font:600 10px "Arial";letter-spacing:.14em;text-transform:uppercase;padding:2px 7px;border-radius:2px;color:#fff;background:#7C8A8D}
 .verde .selo{background:var(--saldo)} .amarelo .selo{background:#B98A14} .vermelho .selo{background:var(--carimbo)}
-.f-cod{font:600 14px "IBM Plex Mono";color:var(--petroleo)}
+.f-cod{font:600 14px "Arial";color:var(--petroleo)}
 .f-desc{color:#3C4E52;margin-bottom:9px}
 .f-msg{margin-bottom:9px;font-weight:500}
 .opc{border:0;margin:0 0 9px}
-.opc legend{font:600 10px "IBM Plex Mono";letter-spacing:.14em;text-transform:uppercase;color:var(--petroleo-2);margin-bottom:5px}
+.opc legend{font:600 10px "Arial";letter-spacing:.14em;text-transform:uppercase;color:var(--petroleo-2);margin-bottom:5px}
 .opc label{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:12.5px;padding:6px 8px;margin:0 0 4px;
   border:1px solid var(--linha);border-radius:var(--r);cursor:pointer;background:var(--via-2)}
 .opc label.sel{border-color:var(--petroleo);background:#E7F0F1}
 .opc input{width:auto;margin-top:3px}
-.opc b{font-family:"IBM Plex Mono";font-weight:600}
+.opc b{font-family:"Arial";font-weight:600}
 .opc small{display:block;color:#5C6E72;font-size:11.5px}
 .f-dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0}
-.f-dl dt{font:600 10px "IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--petroleo-2);padding-top:2px;white-space:nowrap}
+.f-dl dt{font:600 10px "Arial";letter-spacing:.1em;text-transform:uppercase;color:var(--petroleo-2);padding-top:2px;white-space:nowrap}
 .f-dl dd{margin:0;overflow-wrap:anywhere}
 .f-al{margin-top:8px;padding:7px 9px;background:#FBF3DC;border-radius:var(--r);color:#6B5210}
 .f-al.is{background:#F6E3DC;color:var(--carimbo)}
@@ -395,9 +424,80 @@ table.cq button{margin-top:4px;font-size:11px;padding:3px 7px}
 .rod summary{cursor:pointer;color:var(--petroleo);font-weight:600}
 .rod table{border-collapse:collapse;margin-top:8px;width:100%}
 .rod td,.rod th{border-bottom:1px solid var(--linha);padding:5px 8px 5px 0;text-align:left;vertical-align:top;font-size:12px}
-.rod th{font:600 10px "IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--petroleo-2)}
+.rod th{font:600 10px "Arial";letter-spacing:.1em;text-transform:uppercase;color:var(--petroleo-2)}
 @media print{#gate,.barra,.btn{display:none!important}body{background:#fff}}
 div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4px}
+body{font-variant-numeric:tabular-nums}
+@media(min-width:1001px){
+header{padding:6px 0 0}
+header .logo-hd{height:26px}
+#prem.passos[data-passo="3"] #prem-grid .bloco{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;align-content:start}
+#prem.passos[data-passo="3"] #prem-grid .bloco>.bloco-tit{grid-column:1/-1}
+#prem.passos[data-passo="3"] #prem-grid .bloco>div:not(.campo):not(.bloco-tit){display:contents}
+#prem.passos[data-passo="3"] #prem-grid .bloco label.chk,#prem.passos[data-passo="3"] #prem-grid .bloco>p{grid-column:1/-1}
+#prem.passos[data-passo="3"] #prem-grid .campo{margin-bottom:6px}
+#prem.passos[data-passo="3"] #prem-grid .campo>label:not(.chk){min-height:2.6em;margin-bottom:3px;font-size:13px}
+#prem.passos[data-passo="3"] #prem-grid input,#prem.passos[data-passo="3"] #prem-grid select{padding-top:6px;padding-bottom:6px}
+#prem.passos[data-passo="3"] #prem-grid #c-dupla{order:5;grid-column:1/-1;margin-top:-4px}
+}
+.faixa-ano{padding:6px 0 7px}
+.faixa-ano .anos button{padding:4px 2px}
+.faixa-ano .dica{margin:4px 0 0;font-size:12px}
+#cards{display:none}
+body.duo-on #cards,#cards.on{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.card-r{background:#fff;border:1px solid var(--linha);border-radius:6px;padding:10px 12px;min-width:0}
+.card-r .cr-r{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#4E6165;line-height:1.25;min-height:2.5em}
+.card-r .cr-v{font-size:22px;font-weight:700;color:var(--petroleo);margin-top:4px;white-space:nowrap}
+.card-r .cr-d{font-size:12px;color:#4E6165;margin-top:3px;line-height:1.3}
+.card-r.forte{background:var(--petroleo);border-color:var(--petroleo)}
+.card-r.forte .cr-r,.card-r.forte .cr-d{color:#D6E8EB}.card-r.forte .cr-v{color:#fff}
+.card-r .sobe{color:#A33A1F;font-weight:700}.card-r .desce{color:#2E6B3F;font-weight:700}
+.card-r.forte .sobe,.card-r.forte .desce{color:#fff}
+#cards .cr-cen{grid-column:1/-1;font-size:12px;color:#4E6165;margin:0 0 -4px}
+#cards .cr-cen b{color:var(--petroleo)}
+body.modo-compra #cards{display:none!important}
+.rod h3.rod-tg{cursor:pointer;user-select:none}
+.rod h3.rod-tg::before{content:"\25B8  "}
+.rod.aberto h3.rod-tg::before{content:"\25BE  "}
+.rod h3.rod-tg::after{content:" (clique para abrir)";text-transform:none;letter-spacing:0;font-weight:400;color:#4E6165}
+.rod.aberto h3.rod-tg::after{content:""}
+.rod:not(.aberto)>:not(h3){display:none}
+@media print{.rod>*{display:block!important}#cards{display:none!important}}
+@media(min-width:1101px){
+ body.duo-on #duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+ body.duo-on #duo-d{position:sticky;top:var(--duo-top,100px);max-height:calc(100vh - var(--duo-top,100px) - 8px);overflow-y:auto;padding-right:4px}
+ body.duo-on #prem.passos[data-passo="3"] #prem-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ body.duo-on #prem.passos[data-passo="3"] #prem-grid .bloco{display:block}
+ body.duo-on #prem #etapas{flex-wrap:nowrap}
+ body.duo-on #prem #etapas button{padding:7px 9px;white-space:nowrap}
+ body.duo-on #prem #etapas button .t{font-size:12.5px}
+ body.duo-on #abas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-bottom:2px solid var(--petroleo)}
+ body.duo-on #abas button{padding:6px 8px;font-size:12.5px;white-space:normal;text-align:left;line-height:1.2;border:1px solid var(--linha);border-radius:4px 4px 0 0}
+ body.duo-on #et-nav{display:none}
+ body.duo-on #prem-grid .bloco-tit{white-space:normal}
+ body.duo-on #prem #ficha,body.duo-on #prem .f-res{font-size:13px}
+}
+#cards .cr-anos{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:12px;color:#4E6165}
+#cards .cr-anos button{border:1px solid var(--linha);background:#fff;color:var(--petroleo);padding:3px 9px;border-radius:12px;font:12px Arial;cursor:pointer}
+#cards .cr-anos button.on{background:var(--petroleo);color:#fff;border-color:var(--petroleo)}
+#cards .cr-anos button.sim{font-weight:700}
+.card-r .cr-bar{margin-top:7px;display:grid;grid-template-columns:auto 1fr;gap:3px 6px;align-items:center;font-size:10.5px;color:#D6E8EB}
+.card-r .cr-bar i{display:block;height:6px;border-radius:3px;background:#8FB8C2}
+.card-r .cr-bar i.a{background:#fff}
+#cards table.cr-cmp{grid-column:1/-1;width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;border:1px solid var(--linha);border-radius:6px}
+#cards table.cr-cmp th{font-weight:400;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#4E6165;text-align:right;padding:6px 8px;border-bottom:1px solid var(--linha)}
+#cards table.cr-cmp th:first-child,#cards table.cr-cmp td:first-child{text-align:left}
+#cards table.cr-cmp td{text-align:right;padding:6px 8px;border-bottom:1px solid #EEF3F4;white-space:nowrap}
+#cards table.cr-cmp tr.cen{cursor:pointer}
+#cards table.cr-cmp tr.cen:hover td{background:#F2F7F8}
+#cards table.cr-cmp tr.on td{background:#D6E8EB;font-weight:700}
+#cards table.cr-cmp .sobe{color:#A33A1F}#cards table.cr-cmp .desce{color:#2E6B3F}
+.opc.lcp label{padding:3px 8px!important;margin:0 0 2px;align-items:center;line-height:1.3}
+.opc.lcp label span{display:flex;gap:8px;align-items:baseline;flex:1;min-width:0}
+.opc.lcp label span b{white-space:nowrap}
+.opc.lcp label small{display:inline!important;margin:0 0 0 auto!important;white-space:nowrap;color:#4E6165;font-size:11px}
+.opc.lcp{max-height:300px!important}
+@media(max-width:700px){.opc.lcp label span{flex-wrap:wrap}.opc.lcp label small{margin-left:0!important}}
 .logo-gate{display:block;height:58px;margin-bottom:18px;filter:brightness(0) invert(1)}
 .logo-hd{height:32px;align-self:center;filter:brightness(0) invert(1)}
 @media print{header{background:#fff!important;color:#10242A!important;border-bottom:2px solid #2A5F6B}.logo-hd{filter:none}header .sub,header .lei{color:#2A5F6B!important}}
@@ -444,7 +544,7 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
     <div class="painel" style="margin-top:18px">
       <h3>Consulta de tributação por NCM ou NBS</h3>
       <p class="dica" style="margin-bottom:8px">A lista de códigos é gravada junto com o estudo, no mesmo arquivo .json. Cole ou digite os códigos, um por linha ou separados por vírgula, com ou sem pontos: 8 dígitos para NCM (produto) e 9 para NBS (serviço). Até 200 por vez.</p>
-      <textarea id="cq" rows="5" style="width:100%;padding:9px 11px;border:1px solid var(--linha);border-radius:var(--r);background:var(--via-2);font:500 14px 'IBM Plex Mono',monospace" placeholder="1006.30.21&#10;2202.10.00&#10;1.2301.22.00"></textarea>
+      <textarea id="cq" rows="5" style="width:100%;padding:9px 11px;border:1px solid var(--linha);border-radius:var(--r);background:var(--via-2);font:500 14px 'Arial',monospace" placeholder="1006.30.21&#10;2202.10.00&#10;1.2301.22.00"></textarea>
       <div class="barra" style="padding-top:10px"><button type="button" class="btn forte" id="b-consultar">Consultar</button>
         <button type="button" class="btn" id="b-cq-salvar">Salvar consulta</button>
         <button type="button" class="btn" id="b-cq-abrir">Abrir consulta</button>
@@ -707,7 +807,7 @@ div.scq{margin:6px 0 8px} div.scq>b{display:block;font-size:13px;margin-bottom:4
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.40",
+ "versaoDados": "2026.8.42",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -967,7 +1067,7 @@ function montarTrocaSenha(){
     f.reset(); abrir(false); b.textContent = "Trocar senha";
     avisar("Senha própria gravada neste navegador. No próximo acesso, use a nova senha.", "ok");
   });
-  if (!hashProprio()) avisar("Primeiro acesso: se quiser, clique em Definir senha própria para trocar a senha neste computador.", "ok");
+  if (!hashProprio() && !(()=>{try{return localStorage.getItem("amc-1acesso")}catch(e){return null}})() && ((()=>{try{localStorage.setItem("amc-1acesso","1")}catch(e){}})(), true)) avisar("Primeiro acesso: se quiser, clique em Definir senha própria para trocar a senha neste computador.", "ok");
 }
 let HASH=null; sha256(CONFIG.SENHA_PADRAO).then(h=>{HASH=CONFIG.SENHA_SHA256||h;});
 document.getElementById("form-gate").addEventListener("submit", async e=>{
@@ -1341,6 +1441,38 @@ function mesmoDesembolso(o, A){
   return {tipo:"simples", trad:{nf:pv, mc:pv*(1-aliqT) - o.pcAno},
           hib:{nf:pv, cad:pH, cbs:cbsH, ibs:ibsH, mc:pH - o.pcAno - pH*Th + A.cred.cbsIbs}};
 }
+function repasseIntegral(o, A){
+  const M1 = mesmoDesembolso(o, A); if (!M1) return null;
+  if (M1.tipo === "geral"){
+    const f = M1.cad / o.pv; if (!(f > 0)) return null;
+    const M = mesmoDesembolso(Object.assign({}, o, {pv: o.pv / f}), A);
+    return Object.assign(M, {cad: o.pv});
+  }
+  const f = M1.hib.cad / o.pv; if (!(f > 0)) return null;
+  const M = mesmoDesembolso(Object.assign({}, o, {pv: o.pv / f}), A);
+  return {tipo:"simples", trad:M1.trad, hib:Object.assign(M.hib, {cad: o.pv})};
+}
+function blocoRepasse(o, A, H){
+  const R = repasseIntegral(o, A); if (!R) return "";
+  const un = o.servico ? "serviço" : "produto";
+  const alvo = R.tipo === "geral" ? A.mc : H.mc;
+  const x = R.tipo === "geral" ? R : R.hib, dif = x.mc - alvo, aum = x.nf - o.pv;
+  const txt = `O cliente passa a pagar <b>${BRL.format(x.nf)}</b> em vez de <b>${BRL.format(o.pv)}</b>: aumento de <b>${BRL.format(aum)}</b> (<b>${PCT(o.pv > 0 ? aum/o.pv : 0)}</b>). `
+    + (Math.abs(dif) < 0.005 ? `A margem de contribuição fica igual à de hoje, em <b>${BRL.format(x.mc)}</b>.`
+      : dif > 0 ? `A margem de contribuição sobe de <b>${BRL.format(alvo)}</b> para <b>${BRL.format(x.mc)}</b>: ganho de <b>${BRL.format(dif)}</b> por unidade.`
+      : `Mesmo repassando a CBS e o IBS, a margem de contribuição cai de <b>${BRL.format(alvo)}</b> para <b>${BRL.format(x.mc)}</b>: redução de <b class="neg">${BRL.format(-dif)}</b> por unidade.`);
+  let h = `<div class="destaque"><div class="rot">Repassando toda a CBS e o IBS ao cliente</div>`
+    + `<div class="val">${BRL.format(x.nf)}</div>`
+    + `<div class="cmp">Total da nota com o valor do ${un} igual ao preço de hoje (<b>${BRL.format(o.pv)}</b>) e a CBS e o IBS somados por fora. ${txt}</div></div>`
+    + li("Valor do "+un+", igual ao preço de hoje", x.cad, "g")
+    + li("CBS e IBS, somados por fora", x.cbs + x.ibs, "g")
+    + li("Total da nota", x.nf, "sum")
+    + li("Margem de contribuição de hoje", alvo, "g")
+    + li("Margem de contribuição neste cenário", x.mc, "sum")
+    + li(dif >= 0 ? "Variação da margem por unidade" : "Redução da margem por unidade", dif, dif >= 0 ? "g" : "trib");
+  if (R.tipo === "simples") h += `<p class="dica" style="margin-top:9px">Valores para optante do regime regular de CBS e IBS. No Simples tradicional a CBS e o IBS ficam dentro do DAS e não são somados por fora: o preço e a margem são os de hoje.</p>`;
+  return h + `<p class="dica" style="margin-top:9px">Compare com as abas Preço necessário (manter a margem) e Mesmo desembolso (manter o preço ao cliente). Repassar todo o tributo é uma decisão comercial: confira se o mercado aceita o aumento.</p>`;
+}
 function blocoMesmoDesembolso(o, A, H){
   const M = mesmoDesembolso(o, A); if (!M) return "";
   const un = o.servico ? "serviço" : "produto";
@@ -1482,7 +1614,9 @@ function linhaAno(o, H, ano){
   const g = A.tipo === "geral";
   const nf = g ? A.nf : A.hib.nf, cad = g ? (ano >= 2027 ? A.nf - A.cbs - A.ibs : A.nf) : A.hib.preco;
   const mc2 = M ? (g ? M.mc : M.hib.mc) : H.mc, alvo = g ? A.mc : H.mc;
-  return {ano, A, M, g, nf, cad, var: nf/o.pv - 1, cad2: M ? (g ? M.cad : M.hib.cad) : null, mc2, perda: alvo - mc2, pperda: alvo > 0.005 ? (alvo - mc2)/alvo : 0,
+  const R = repasseIntegral(o2, A), xR = R ? (g ? R : R.hib) : null;
+  const rep = xR ? {nf: xR.nf, var: xR.nf/o.pv - 1, mc: xR.mc, dif: xR.mc - alvo} : null;
+  return {ano, A, M, g, nf, cad, rep, var: nf/o.pv - 1, cad2: M ? (g ? M.cad : M.hib.cad) : null, mc2, perda: alvo - mc2, pperda: alvo > 0.005 ? (alvo - mc2)/alvo : 0,
           nfT: g ? null : A.trad.nf, mc2T: (M && !g) ? M.trad.mc : null, perdaT: (M && !g) ? H.mc - M.trad.mc : null};
 }
 function atualizarTodos(o, H){
@@ -1494,6 +1628,7 @@ function atualizarTodos(o, H){
   const sg0 = x => Math.abs(x) < 0.00005 ? PCT(0) : (x > 0 ? "+" : "-") + PCT(Math.abs(x));
   const c = (l, f, extra) => `<td class="${l.ano===ANO?"sel ":""}${extra||""}">${f}</td>`;
   const lin = (rot, fn, ex) => `<tr><td>${rot}</td>` + L.map(l=>c(l, fn(l), ex ? ex(l) : "")).join("") + `</tr>`;
+  const linP = (rot, fn, ex) => lin(rot, fn, ex).replace("<tr>", '<tr class="paga">');
   const grp = t => `<tr class="grp"><td colspan="${L.length+1}">${t}</td></tr>`;
   const sem = "sem efeito";
   let h = `<h3>Todos os anos <em>2026 a 2033</em></h3>`
@@ -1501,15 +1636,21 @@ function atualizarTodos(o, H){
     + `<div class="rolar"><table class="todos" id="tb-todos"><thead><tr><th></th>` + L.map(l=>`<th data-a="${l.ano}" class="${l.ano===ANO?"sel":""}">${l.ano}</th>`).join("") + `</tr></thead><tbody>`
     + grp("Preço que preserva a margem")
     + lin("Valor do "+un+" a cadastrar" + (simp ? ", regime regular" : ""), l=>BRL.format(l.cad))
-    + lin("Total da nota, o que o cliente paga" + (simp ? ", regime regular" : ""), l=>BRL.format(l.nf))
+    + linP("Total da nota, o que o cliente paga" + (simp ? ", regime regular" : ""), l=>BRL.format(l.nf))
     + lin("Variação do total contra hoje", l=>sg(l.var), l=>cls(l.var))
     + (simp ? lin("Total da nota, Simples tradicional", l=>BRL.format(l.nfT)) : "")
     + grp("Mesmo desembolso do cliente (total da nota igual ao de hoje, " + BRL.format(o.pv) + ")")
+    + linP("Total da nota, o que o cliente paga", l=>BRL.format(o.pv))
     + lin("Valor do "+un+" a cadastrar" + (simp ? ", regime regular" : ""), l=>l.cad2 == null ? sem : BRL.format(l.cad2))
     + lin("Margem de contribuição" + (simp ? ", regime regular" : ""), l=>BRL.format(l.mc2))
     + lin("Variação da margem, R$ por unidade", l=>l.M ? sgR(-l.perda) : sem, l=>cls(l.perda))
     + lin("Variação da margem, % da margem preservada", l=>l.M ? sg0(-l.pperda) : sem, l=>cls(l.pperda))
     + (simp ? lin("Variação da margem, Simples tradicional, R$", l=>l.perdaT == null ? sem : sgR(-l.perdaT), l=>cls(l.perdaT||0)) : "")
+    + grp("Repasse integral (valor do " + un + " igual ao preço de hoje, " + BRL.format(o.pv) + ", e CBS e IBS somados por fora)")
+    + linP("Total da nota, o que o cliente paga" + (simp ? ", regime regular" : ""), l=>BRL.format(l.rep ? l.rep.nf : o.pv))
+    + lin("Variação do total contra hoje", l=>l.rep ? sg(l.rep.var) : sem, l=>l.rep ? cls(l.rep.var) : "")
+    + lin("Margem de contribuição" + (simp ? ", regime regular" : ""), l=>l.rep ? BRL.format(l.rep.mc) : sem)
+    + lin("Variação da margem, R$ por unidade", l=>l.rep ? sgR(l.rep.dif) : sem, l=>l.rep ? cls(-l.rep.dif) : "")
     + `</tbody></table></div>`;
   h += `<div class="graf" id="graf"></div>`
     + `<div class="leg"><span><i class="k" style="border-color:#0A7FA0"></i>Preço necessário: variação do total da nota contra hoje</span>`
@@ -1532,11 +1673,11 @@ function desenharGraf(L){
   for (let v = Math.ceil(lo/passo)*passo; v <= hi; v += passo){
     const y = Y(v), zero = Math.abs(v) < passo/1000;
     svg += `<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="${zero?"#5C6E72":"#DDE6E8"}" stroke-width="${zero?1.4:1}"/>`
-        + `<text x="${ml-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#5C6E72" font-family="IBM Plex Mono">${(v*100).toFixed(Math.abs(passo)<0.01?1:0).replace(".", ",")}%</text>`;
+        + `<text x="${ml-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#5C6E72" font-family="Arial">${(v*100).toFixed(Math.abs(passo)<0.01?1:0).replace(".", ",")}%</text>`;
   }
   L.forEach((l,i)=>{ const sel = l.ano === ANO;
     if (sel) svg += `<rect x="${X(i)-((W-ml-mr)/(L.length-1))/2}" y="${mt}" width="${(W-ml-mr)/(L.length-1)}" height="${Hh-mt-mb}" fill="#EAF2F4"/>`;
-    svg += `<text x="${X(i)}" y="${Hh-9}" text-anchor="middle" font-size="11.5" ${sel?'font-weight="700"':''} fill="#10242A" font-family="IBM Plex Mono">${l.ano}</text>`; });
+    svg += `<text x="${X(i)}" y="${Hh-9}" text-anchor="middle" font-size="11.5" ${sel?'font-weight="700"':''} fill="#10242A" font-family="Arial">${l.ano}</text>`; });
   const linha = (vals, cor, dash, forma)=>{
     let d = vals.map((v,i)=>(i?"L":"M")+X(i)+" "+Y(v)).join(" ");
     let t = `<path d="${d}" fill="none" stroke="${cor}" stroke-width="2" ${dash?'stroke-dasharray="6 4"':""}/>`;
@@ -1544,7 +1685,7 @@ function desenharGraf(L){
     return t; };
   svg += linha(s1, "#0A7FA0", false, "q") + linha(s2, "#A63D1B", true, "c");
   const ult = L.length-1; let y1 = Y(s1[ult]), y2 = Y(s2[ult]); if (Math.abs(y1-y2) < 15){ if (y1 <= y2){ y1 -= 8; y2 += 8; } else { y1 += 8; y2 -= 8; } }
-  svg += `<text x="${X(ult)+9}" y="${y1+4}" font-size="11.5" fill="#10242A" font-family="IBM Plex Sans">Preço</text><text x="${X(ult)+9}" y="${y2+4}" font-size="11.5" fill="#10242A" font-family="IBM Plex Sans">Margem</text>`;
+  svg += `<text x="${X(ult)+9}" y="${y1+4}" font-size="11.5" fill="#10242A" font-family="Arial">Preço</text><text x="${X(ult)+9}" y="${y2+4}" font-size="11.5" fill="#10242A" font-family="Arial">Margem</text>`;
   svg += `<line id="gcruz" x1="0" x2="0" y1="${mt}" y2="${Hh-mb}" stroke="#5C6E72" stroke-width="1" style="display:none"/>`;
   L.forEach((l,i)=>{ const w = (W-ml-mr)/(L.length-1); svg += `<rect class="ghit" data-i="${i}" x="${X(i)-w/2}" y="${mt}" width="${w}" height="${Hh-mt-mb}" fill="transparent" tabindex="0"/>`; });
   svg += `</svg><div class="tip" id="gtip"></div>`;
@@ -1552,7 +1693,7 @@ function desenharGraf(L){
   const tip = $("#gtip"), cruz = g.querySelector("#gcruz");
   const mostrar = i=>{
     const l = L[i]; tip.replaceChildren();
-    const t = document.createElement("div"); t.style.cssText = "font:600 12px IBM Plex Mono;margin-bottom:4px"; t.textContent = String(l.ano); tip.appendChild(t);
+    const t = document.createElement("div"); t.style.cssText = "font:600 12px Arial;margin-bottom:4px"; t.textContent = String(l.ano); tip.appendChild(t);
     [["#0A7FA0","", "Total da nota", BRL.format(l.nf)+" ("+(l.var>=0?"+":"")+PCT(l.var)+")", false],
      ["#A63D1B","dashed", "Margem no mesmo desembolso", BRL.format(l.mc2)+" ("+(l.pperda>=0?"-":"+")+PCT(Math.abs(l.pperda))+")", true]].forEach(([cor,est,nome,val])=>{
       const r = document.createElement("div"); const k = document.createElement("i"); k.className = "k"; k.style.borderColor = cor; if (est) k.style.borderTopStyle = est;
@@ -1831,7 +1972,7 @@ function classificarNcm(cod){
       e.o.forEach((o,i)=>f.opcoes.push({rot:"Opção "+"ABC"[i]+": "+(o[0]||"")+(o[1]?", item "+o[1]:""), red:o[2]||0,
         cst:o[3], ccl:o[4], base:St(o[5]), cond:St(o[6]) || St(o[7])}));
       f.sel = f.opcoes.reduce((m,o,i)=> o.red < f.opcoes[m].red ? i : m, 0);
-      f.avisos.push("Enquanto você não escolher, a simulação usa a opção de menor redução, que é a mais conservadora para o preço.");
+      f.avisos.push("Enquanto você não escolher, a etapa de preço fica bloqueada.");
     } else {
       const r = e.r || 0;
       f.cor = e.e === "i" || e.u ? "verde" : "amarelo"; f.selo = e.e === "i" ? "Integral" : (e.u ? "Benefício" : "Conferir");
@@ -1889,22 +2030,22 @@ function classificarNcm(cod){
   if (cod === "22029900"){
     f.opcoes = [
       Object.assign({}, INTEGRAL, {rot:"Outra bebida. Ex.: néctar de fruta, refresco, chá pronto, isotônico, energético, bebida de soja, de aveia ou de amêndoa",
-        base:"Sem benefício na LC 214/2025: tributação integral", cond:"É a regra geral. A simulação parte desta opção até você escolher outra."}),
+        base:"Sem benefício na LC 214/2025: tributação integral", cond:"É a regra geral. Vale para o que não se enquadra nas outras opções."}),
       {rot:"Bebida láctea ou feita com leite. Ex.: bebida láctea de morango, achocolatado pronto feito com leite, iogurte líquido", red:0.6, cst:"200", ccl:"200034",
         base:"LC 214/2025, Anexo VII, item 2", cond:"Vale para o produto que segue as regras do Ministério da Agricultura para bebida láctea. Se a bebida só tem sabor de leite ou usa leite vegetal, escolha \"Outra bebida\"."},
       {rot:"Fórmula nutricional especial, de uso médico. Ex.: fórmula com triglicerídios de cadeia média (TCM) ou triheptanoína", red:0.6, cst:"200", ccl:"200033",
         base:"LC 214/2025, Anexo VI, itens 47 e 48", cond:"Só a fórmula hiperlipídica e a preparação de trioleato e trierucato de glicerol do Anexo VI."}];
     f.sel = 0; f.cor = "amarelo"; f.selo = "Conferir";
-    f.msg = "Que tipo de bebida é? O código 2202.99.00 reúne bebidas muito diferentes. Só a bebida láctea e duas fórmulas nutricionais têm redução de 60%. Sem resposta, a simulação usa a tributação integral.";
+    f.msg = "Que tipo de bebida é? O código 2202.99.00 reúne bebidas muito diferentes. Só a bebida láctea e duas fórmulas nutricionais têm redução de 60%. Responda para liberar a etapa de preço.";
     f.avisos = f.avisos.filter(a=>!/mais de um cClassTrib/.test(a));
   }
   const PERG = perguntaAlimento(cod);
   if (PERG){
     f.opcoes = [Object.assign({}, INTEGRAL, {rot:PERG.nao, base:"Sem benefício na LC 214/2025: tributação integral",
-      cond:"É a regra geral. A simulação parte desta opção até você escolher outra."})]
+      cond:"É a regra geral. Vale para o que não se enquadra nas outras opções."})]
       .concat(PERG.sim.map(o=>({rot:o[0], red:o[1], cst:"200", ccl:o[2], base:o[3], cond:o[4]||""})));
     f.sel = 0; f.cor = "amarelo"; f.selo = "Escolher";
-    f.msg = PERG.perg + " Confira no rótulo ou na lista de ingredientes. Enquanto você não responder, a simulação usa a tributação integral.";
+    f.msg = PERG.perg + " Confira no rótulo ou na lista de ingredientes. Responda para liberar a etapa de preço.";
     f.avisos = f.avisos.filter(a=>!/mais de um cClassTrib/.test(a));
   }
   if (cod === "19021900"){
@@ -2199,7 +2340,14 @@ function selecionarCodigo(cod, manter, item){
   }
   desenharFicha(); calcular();
 }
-function desenharFicha(){ desenharFicha0(); passosFicha(); }
+function descCodigo(){
+  const c = $("#ncm") && $("#ncm").closest(".campo"); if (!c) return;
+  let d = $("#et-desc"); if (!d){ d = document.createElement("div"); d.id = "et-desc"; c.after(d); }
+  if (!FICHA){ d.hidden = true; d.innerHTML = ""; return; }
+  d.hidden = false;
+  d.innerHTML = `<span class="ed-cod">${esc(FICHA.fmt || FICHA.cod || "")}</span> ${esc(FICHA.desc || "Descrição não encontrada na tabela")}`;
+}
+function desenharFicha(){ desenharFicha0(); passosFicha(); marcarEntrevista(); descCodigo(); }
 function desenharFicha0(){
   const el = $("#ficha"), f = FICHA;
   if (!f && LCP && TIPO === "servico"){ desenharPainelLc(el); return; }
@@ -2284,10 +2432,11 @@ function mostrarPcAno(){
     +" (hoje "+BRL.format(num("pc"))+"). Informe só o reajuste que o fornecedor sinalizou. O regime dele muda o crédito que você toma, mesmo com preço igual.";
 }
 document.addEventListener("input", e=>{ const id = e.target && e.target.id; if (id === "reaj-forn" || id === "pc") aplicarReaj(); }, true);
-let MD_HTML = "", ABA = "hoje";
-const ABAS = [["hoje","Como é hoje"],["ano","Preço necessário"],["md","Mesmo desembolso"],["nota","Nota fiscal"],["todos","Todos os anos"],["forn","Compra e fornecedores"],["comp","Visão do comprador"]];
+let MD_HTML = "", REP_HTML = "", ABA = "hoje";
+const ABAS = [["hoje","Como é hoje"],["ano","Preço necessário"],["md","Mesmo desembolso"],["rep","Repasse integral"],["nota","Nota fiscal"],["todos","Todos os anos"],["forn","Compra e fornecedores"],["comp","Visão do comprador"]];
 let ABA_ANT = "hoje";
 function irAba(a){
+  if (a === "ano" && ANO === 2026) a = ABA === "md" ? "hoje" : "md";
   if (a === "aliq"){ if (ABA !== "aliq") ABA_ANT = ABA; } 
   ABA = a;
   { const ba = $("#b-aliq"); if (ba) ba.classList.toggle("forte", a === "aliq"); }
@@ -2298,6 +2447,104 @@ function irAba(a){
   nav.innerHTML = (i > 0 ? `<button type="button" class="btn" data-aba="${ABAS[i-1][0]}">Voltar: ${ABAS[i-1][1]}</button>` : "<span></span>")
     + (i < ABAS.length-1 ? `<button type="button" class="btn forte" data-aba="${ABAS[i+1][0]}">Avançar: ${ABAS[i+1][1]}</button>` : "");
 }
+/* R57-01: duas colunas na etapa 3 e cartões do que o cliente paga */
+(function(){
+  function montar(){
+    var prem=document.getElementById("prem"); if(!prem||document.getElementById("duo")) return;
+    var duo=document.createElement("div"); duo.id="duo";
+    var e=document.createElement("div"); e.id="duo-e"; var d=document.createElement("div"); d.id="duo-d";
+    duo.appendChild(e); duo.appendChild(d); prem.parentNode.insertBefore(duo,prem); e.appendChild(prem);
+    var c=document.createElement("div"); c.id="cards"; c.className="so-venda"; d.appendChild(c);
+    ["ent-aviso","aviso-cod","abas"].forEach(function(id){var x=document.getElementById(id); if(x) d.appendChild(x);});
+    document.querySelectorAll(".aba-c").forEach(function(x){d.appendChild(x);});
+    var n=document.getElementById("aba-nav"); if(n) d.appendChild(n);
+    var rod=document.querySelector(".rod"); if(rod){var h=rod.querySelector("h3"); if(h){h.classList.add("rod-tg"); h.addEventListener("click",function(){rod.classList.toggle("aberto");});}}
+  }
+  function topo(){var h=document.querySelector("header"); document.documentElement.style.setProperty("--duo-top",((h?h.offsetHeight:90)+8)+"px");}
+  window.duoAtualizar=function(){
+    montar(); var p=document.getElementById("prem");
+    var on=!!(p&&p.classList.contains("passos")&&p.dataset.passo==="3"&&!document.body.classList.contains("ent-pend"));
+    document.body.classList.toggle("duo-on",on); topo(); try{cardsTopo();}catch(err){}
+  };
+  function pct(v){return (v>=0?"+":"")+PCT(v);}
+  window.cardsTopo=function(){
+    var el=document.getElementById("cards"); if(!el) return;
+    var o=opcoes(), H=hoje(o), A=noAno(o,H.mc,o.pcAno,o.forn,o.aliqForn,o.anexoForn);
+    var cen="preco", nome="Preço que preserva a margem", x=null;
+    if(ABA==="md"){cen="md";nome="Mesmo desembolso do cliente";}
+    else if(ABA==="rep"){cen="rep";nome="Repasse integral";}
+    var simples=A.tipo!=="geral";
+    if(cen==="preco"){
+      if(!simples) x={cad:ANO>=2027?A.nf-A.cbs-A.ibs:null,nf:A.nf,mc:A.mc};
+      else x={cad:ANO>=2027?A.hib.preco:null,nf:A.hib.nf,mc:H.mc};
+    } else {
+      var M=cen==="md"?mesmoDesembolso(o,A):repasseIntegral(o,A);
+      if(M) x=simples?M.hib:M;
+    }
+    if(!x){el.innerHTML='<p class="cr-cen">'+nome+': sem efeito em '+ANO+'. CBS e IBS ainda não mudam o preço.</p>';return;}
+    var un=o.servico?"serviço":"produto", dif=x.nf-o.pv, dm=x.mc-H.mc; if(Math.abs(dm)<0.005) dm=0; if(Math.abs(dif)<0.005) dif=0;
+    el.innerHTML='<p class="cr-cen">Cenário: <b>'+nome+'</b>, '+ANO+(simples?', optando pelo regime regular de CBS e IBS':'')+'. Troque pelas abas abaixo.</p>'
+     +'<div class="card-r"><div class="cr-r">Valor do '+un+' a cadastrar</div><div class="cr-v">'+(x.cad!=null?BRL.format(x.cad):"–")+'</div><div class="cr-d">'+(x.cad!=null?'mais CBS e IBS por fora':'sem CBS e IBS por fora em 2026')+'</div></div>'
+     +'<div class="card-r forte"><div class="cr-r">O cliente paga (total da nota)</div><div class="cr-v">'+BRL.format(x.nf)+'</div><div class="cr-d">hoje paga '+BRL.format(o.pv)+'</div></div>'
+     +'<div class="card-r"><div class="cr-r">Aumento para o cliente</div><div class="cr-v '+(dif>0.005?'sobe':(dif<-0.005?'desce':''))+'">'+pct(dif/o.pv)+'</div><div class="cr-d">'+(dif>=0?'+':'')+BRL.format(dif)+' por unidade</div></div>'
+     +'<div class="card-r"><div class="cr-r">Sua margem de contribuição</div><div class="cr-v">'+BRL.format(x.mc)+'</div><div class="cr-d">hoje '+BRL.format(H.mc)+' (<span class="'+(dm>0.005?'desce':(dm<-0.005?'sobe':''))+'">'+(dm>=0?'+':'')+BRL.format(dm)+'</span>)</div></div>';
+  };
+  montar();
+  var _c=calcular; calcular=function(){var r=_c.apply(this,arguments); try{cardsTopo();}catch(err){} return r;};
+  var _a=irAba; irAba=function(){var r=_a.apply(this,arguments); try{cardsTopo();}catch(err){} return r;};
+  var _e=irEtapa; irEtapa=function(){var r=_e.apply(this,arguments); duoAtualizar(); return r;};
+  window.addEventListener("resize",topo);
+  duoAtualizar();
+})();
+/* R58-01: cartões por cenário e por ano */
+var CARD_ANO = null, CARD_ANO_REF = null;
+function cenariosAno(ano){
+  var a0 = ANO; ANO = ano;
+  try {
+    var o = opcoes(), H = hoje(o), A = noAno(o, H.mc, o.pcAno, o.forn, o.aliqForn, o.anexoForn), simples = A.tipo !== "geral";
+    var pr = simples ? {cad: ano>=2027 ? A.hib.preco : null, nf:A.hib.nf, mc:H.mc} : {cad: ano>=2027 ? A.nf-A.cbs-A.ibs : null, nf:A.nf, mc:A.mc};
+    var M = mesmoDesembolso(o, A), R = repasseIntegral(o, A);
+    return {o:o, H:H, simples:simples, ano:ano, c:{ano:pr, md: M ? (simples ? M.hib : M) : null, rep: R ? (simples ? R.hib : R) : null}};
+  } finally { ANO = a0; }
+}
+function cardsTopo58(){
+  var el = document.getElementById("cards"); if (!el) return;
+  if (CARD_ANO_REF !== ANO){ CARD_ANO = null; CARD_ANO_REF = ANO; }
+  var ano = CARD_ANO || ANO, C = cenariosAno(ano), o = C.o, H = C.H;
+  var NOMES = {ano:"Preço que preserva a margem", md:"Mesmo desembolso do cliente", rep:"Repasse integral"};
+  var cen = (ABA === "md" || ABA === "rep") ? ABA : "ano", x = C.c[cen];
+  var f = function(v){ return (v>=0?"+":"") + BRL.format(v); }, cl = function(v){ return v>0.005?"sobe":(v<-0.005?"desce":""); };
+  var anos = '<div class="cr-anos">Ano dos cartões:';
+  for (var y = 2026; y <= 2033; y++) anos += '<button type="button" data-cano="'+y+'" class="'+(y===ano?"on ":"")+(y===ANO?"sim":"")+'"'+(y===ANO?' title="Ano simulado na barra do topo"':'')+'>'+y+'</button>';
+  anos += '</div>';
+  var h = anos + '<p class="cr-cen">Cenário: <b>'+NOMES[cen]+'</b>, '+ano+(C.simples?', optando pelo regime regular de CBS e IBS':'')+'. Clique numa linha do quadro para trocar.</p>';
+  if (x){
+    var un = o.servico ? "serviço" : "produto", dif = x.nf - o.pv, dm = x.mc - H.mc;
+    if (Math.abs(dm) < 0.005) dm = 0; if (Math.abs(dif) < 0.005) dif = 0;
+    var mx = Math.max(x.nf, o.pv) || 1;
+    h += '<div class="card-r"><div class="cr-r">Valor do '+un+' a cadastrar</div><div class="cr-v">'+(x.cad!=null?BRL.format(x.cad):"–")+'</div><div class="cr-d">'+(x.cad!=null?'mais CBS e IBS por fora':'sem CBS e IBS por fora em 2026')+'</div></div>'
+      + '<div class="card-r forte"><div class="cr-r">O cliente paga (total da nota)</div><div class="cr-v">'+BRL.format(x.nf)+'</div>'
+      + '<div class="cr-bar"><span>hoje</span><i style="width:'+(o.pv/mx*100).toFixed(1)+'%"></i><span>'+ano+'</span><i class="a" style="width:'+(x.nf/mx*100).toFixed(1)+'%"></i></div></div>'
+      + '<div class="card-r"><div class="cr-r">Aumento para o cliente</div><div class="cr-v '+cl(dif)+'">'+(dif>=0?"+":"")+PCT(dif/o.pv)+'</div><div class="cr-d">'+f(dif)+' por unidade; hoje '+BRL.format(o.pv)+'</div></div>'
+      + '<div class="card-r"><div class="cr-r">Sua margem de contribuição</div><div class="cr-v">'+BRL.format(x.mc)+'</div><div class="cr-d">hoje '+BRL.format(H.mc)+' (<span class="'+cl(-dm)+'">'+f(dm)+'</span>)</div></div>';
+  } else h += '<p class="cr-cen">'+NOMES[cen]+': sem efeito em '+ano+'. CBS e IBS ainda não mudam o preço.</p>';
+  h += '<table class="cr-cmp"><thead><tr><th>Estratégia em '+ano+'</th><th>Cliente paga</th><th>Aumento</th><th>Sua margem</th><th>Margem contra hoje</th></tr></thead><tbody>';
+  ["ano","md","rep"].forEach(function(k){
+    var y = C.c[k];
+    if (!y){ h += '<tr class="cen'+(k===cen?' on':'')+'" data-caba="'+k+'"><td>'+NOMES[k]+'</td><td colspan="4">sem efeito em '+ano+'</td></tr>'; return; }
+    var d = y.nf - o.pv, m = y.mc - H.mc; if (Math.abs(d)<0.005) d = 0; if (Math.abs(m)<0.005) m = 0;
+    h += '<tr class="cen'+(k===cen?' on':'')+'" data-caba="'+k+'"><td>'+NOMES[k]+'</td><td>'+BRL.format(y.nf)+'</td><td class="'+cl(d)+'">'+(d>=0?"+":"")+PCT(d/o.pv)+'</td><td>'+BRL.format(y.mc)+'</td><td class="'+cl(-m)+'">'+f(m)+'</td></tr>';
+  });
+  h += '</tbody></table>';
+  el.innerHTML = h;
+}
+window.cardsTopo = cardsTopo58;
+document.addEventListener("click", function(ev){
+  var b = ev.target.closest && ev.target.closest("#cards [data-cano]");
+  if (b){ CARD_ANO = +b.dataset.cano; CARD_ANO_REF = ANO; cardsTopo58(); return; }
+  var r = ev.target.closest && ev.target.closest("#cards [data-caba]");
+  if (r) irAba(r.dataset.caba === "ano" && (CARD_ANO||ANO) === 2026 ? "hoje" : r.dataset.caba);
+});
 /* R27-03: custo líquido do comprador. Premissa: o comprador usa o item na atividade e tem direito aos créditos do regime dele.
    Hoje: crédito de ICMS (produto) para contribuinte do regime normal; crédito de PIS e COFINS de 9,25% só no Lucro Real e só se a venda é tributada.
    No ano simulado: crédito de CBS e IBS destacados (regime regular, que inclui Lucro Real e Presumido) e do ICMS que ainda existir. */
@@ -2367,6 +2614,7 @@ function montarNav(){
   const pmd = document.createElement("div"); pmd.className = "painel so-venda"; pmd.id = "p-md";
   const pcp = document.createElement("div"); pcp.className = "painel so-venda"; pcp.id = "p-comp"; cont.comp.appendChild(pcp);
   cont.hoje.appendChild($("#p-hoje")); cont.ano.appendChild($("#p-ano")); cont.ano.appendChild($("#p-simples")); cont.md.appendChild(pmd);
+  { const pr = document.createElement("div"); pr.className = "painel so-venda"; pr.id = "p-rep"; cont.rep.appendChild(pr); }
   cont.nota.appendChild($("#p-nota")); cont.todos.appendChild($("#p-todos")); cont.forn.appendChild($("#p-forn")); cont.aliq.appendChild($("#p-aliq"));
   $("#p-aliq").open = true;
   document.addEventListener("click", e=>{
@@ -2481,9 +2729,10 @@ function montarRelatorio(){
     S.push(["Cotações informadas", limpo($("#p-cot"))]); S.push(["Custo real da compra em " + ANO, limpo($("#p-compra"))]); S.push(["Nota fiscal da compra", limpo($("#p-nota-compra"))]);
   } else {
     S.push(["Como é hoje", limpo($("#p-hoje"))]);
-    S.push(["Preço necessário em " + ANO, kAno + (kAno ? semDest(limpo($("#p-ano"))) : limpo($("#p-ano"))) + ($("#p-simples") && $("#p-simples").innerHTML.trim() && !$("#p-simples").hidden ? limpo($("#p-simples")) : "")]);
+    if (ANO !== 2026) S.push(["Preço necessário em " + ANO, kAno + (kAno ? semDest(limpo($("#p-ano"))) : limpo($("#p-ano"))) + ($("#p-simples") && $("#p-simples").innerHTML.trim() && !$("#p-simples").hidden ? limpo($("#p-simples")) : "")]);
     S.push(["Visão do comprador em " + ANO, limpo($("#p-comp"))]);
     S.push(["Mantendo o mesmo desembolso do cliente em " + ANO, kMd ? kMd + semDest(limpo($("#p-md"))) : limpo($("#p-md"))]);
+    if (REP_HTML) S.push(["Repassando toda a CBS e o IBS ao cliente em " + ANO, limpo($("#p-rep"))]);
     S.push(["Nota fiscal da venda em " + ANO, limpo($("#p-nota"))]);
     S.push(["Todos os anos, de 2026 a 2033", `<p class="dica">Valores em reais, por unidade.</p>` + limpo($("#p-todos"), true).replace(/(<td[^>]*>)R[$](?:\s|&nbsp;| )?/g, "$1").replace(/(<td[^>]*>)-R[$](?:\s|&nbsp;| )?/g, "$1-")]);
     S.push(["Compra e fornecedores em " + ANO, limpo($("#p-forn"))]);
@@ -2505,10 +2754,28 @@ function montarRelatorio(){
 window.addEventListener("beforeprint", montarRelatorio);
 const ETAPAS = ["Produto e empresa", "Entrevista fiscal", "Preço e simulação"];
 let ETAPA = 1;
-let FPASSO = 0, FPASSO_COD = null;
+let FPASSO = 0, FPASSO_COD = null, FVISTO = 0, FNPASSOS = 1, ENT_OK = false;
+function icmsPendente(){
+  if (!FICHA || TIPO !== "produto" || MODO === "compra" || !FICHA.sc || !FICHA.scQ || FICHA.scRes || FICHA.doEstudo) return false;
+  if ($("#regime").value === "simples") return false;
+  return visiveisSC(FICHA).length > 0;
+}
+function entPendente(){ return !FICHA || (FICHA.selo === "Escolher" && !FICHA.escolhido) || icmsPendente(); }
+function entConcluida(){ return ENT_OK || (!entPendente() && FVISTO >= FNPASSOS - 1); }
+function marcarEntrevista(){
+  const prem = $("#prem"), bloq = !!(prem && prem.classList.contains("passos") && !entConcluida());
+  document.body.classList.toggle("ent-pend", bloq);
+  const t3 = document.querySelector('#etapas [data-etapa="3"]'); if (t3) t3.classList.toggle("bloq", bloq);
+  let av = $("#ent-aviso");
+  if (!av){ const ab = $("#abas"); if (ab){ av = document.createElement("div"); av.id = "ent-aviso"; ab.before(av); } }
+  if (av) av.innerHTML = !FICHA ? "<b>Preço e simulação bloqueados.</b> Escolha o produto ou serviço na etapa 1 e responda a entrevista fiscal."
+    : entPendente() ? "<b>Preço e simulação bloqueados.</b> Há pergunta sem resposta na entrevista fiscal. <button type=\"button\" class=\"btn forte\" data-etapa=\"2\">Responder a entrevista</button>"
+    : "<b>Preço e simulação bloqueados.</b> Confira todos os passos da entrevista fiscal e clique em Concluir. <button type=\"button\" class=\"btn forte\" data-etapa=\"2\">Ir para a entrevista</button>";
+}
 function passosFicha(){
   const fi = $("#ficha"); if (!fi || !FICHA) return;
-  if (FPASSO_COD !== FICHA.cod){ FPASSO = 0; FPASSO_COD = FICHA.cod; }
+  if (FPASSO_COD !== FICHA.cod){ FPASSO = 0; FPASSO_COD = FICHA.cod; FVISTO = 0; ENT_OK = false; }
+  FNPASSOS = 1;
   // base legal recolhida
   fi.querySelectorAll("dl.f-dl").forEach(dl=>{
     const dts = [...dl.querySelectorAll("dt")].filter(dt=>/^Base legal/i.test(dt.textContent.trim()));
@@ -2524,16 +2791,26 @@ function passosFicha(){
     if (k.tagName === "FIELDSET" && k.classList.contains("opc")){ atual = document.createElement("div"); atual.className = "fpasso"; k.before(atual); passos.push(atual); }
     if (atual) atual.appendChild(k);
   });
+  { const iI = passos.findIndex(p=>p.querySelector(".scq"));
+    if (iI > 0){ const pI = passos.splice(iI,1)[0]; passos[0].before(pI); passos.unshift(pI); }
+    if (iI >= 0){ const qs = [...passos[0].querySelectorAll(".scq")], qv = qs.find(q=>/^Para quem/i.test(q.textContent.trim()));
+      if (qv && qs[0] !== qv) qs[0].before(qv); } }
+  FNPASSOS = Math.max(1, passos.length);
   if (passos.length < 2) return;
   const nome = p=>{ const l = p.querySelector("legend"); const t = l ? l.textContent.trim() : "";
-    return /^Classifica/i.test(t) ? "Classificação de IBS e CBS" : /^PIS/i.test(t) ? "PIS e COFINS hoje" : /^ICMS/i.test(t) ? "ICMS em Santa Catarina" : t; };
+    return /^Classifica/i.test(t) ? "Classificação de IBS e CBS" : /^PIS/i.test(t) ? "PIS e COFINS hoje" : /^ICMS/i.test(t) ? (p.querySelector(".scq") ? "Para quem vende e ICMS de SC" : "ICMS em Santa Catarina") : t; };
   if (FPASSO >= passos.length) FPASSO = passos.length - 1;
-  passos.forEach((p,i)=>p.classList.toggle("on", i === FPASSO));
+  passos.forEach((p,i)=>p.classList.toggle("on", i === FPASSO)); if (FPASSO > FVISTO) FVISTO = FPASSO;
   const n = passos.length, pr = document.createElement("div"); pr.className = "fprog";
   pr.innerHTML = `<div class="fprog-t">Passo ${FPASSO+1} de ${n}: <b>${nome(passos[FPASSO])}</b></div>`
     + `<div class="fprog-b"><span style="width:${Math.round((FPASSO+1)/n*100)}%"></span></div>`
     + `<div class="fprog-p">` + passos.map((p,i)=>`<button type="button" class="fp-ir${i===FPASSO?" on":""}" data-fp="${i}">${i+1}. ${nome(p)}</button>`).join("") + `</div>`;
   passos[0].before(pr);
+  const nt = document.createElement("div"); nt.className = "fprog-top";
+  nt.innerHTML = (FPASSO > 0 ? `<button type="button" class="btn" data-fp="${FPASSO-1}">Anterior</button>` : "")
+    + (FPASSO < n-1 ? `<button type="button" class="btn forte" data-fp="${FPASSO+1}">Próximo: ${nome(passos[FPASSO+1])}</button>`
+                    : `<button type="button" class="btn forte" data-etapa="3">Concluir entrevista: ir para o preço</button>`);
+  pr.querySelector(".fprog-t").appendChild(nt);
   const nv = document.createElement("div"); nv.className = "fprog-nav";
   nv.innerHTML = (FPASSO > 0 ? `<button type="button" class="btn" data-fp="${FPASSO-1}">Anterior: ${nome(passos[FPASSO-1])}</button>` : "<span></span>")
     + (FPASSO < n-1 ? `<button type="button" class="btn forte" data-fp="${FPASSO+1}">Próximo: ${nome(passos[FPASSO+1])}</button>`
@@ -2542,7 +2819,7 @@ function passosFicha(){
 }
 document.addEventListener("click", e=>{
   const b = e.target.closest("button[data-fp]"); if (!b) return;
-  FPASSO = +b.dataset.fp; desenharFicha(); const f = $("#ficha"); if (f) f.scrollIntoView({block:"start"});
+  FPASSO = +b.dataset.fp; desenharFicha(); irEtapa(2, true);
 });
 function montarEtapas(){
   const prem = $("#prem"), grid = $("#prem-grid"), cols = [...grid.children], pf = $("#prem-ficha");
@@ -2557,24 +2834,44 @@ function montarEtapas(){
   nav.innerHTML = ETAPAS.map((t,i)=>`<button type="button" role="tab" data-etapa="${i+1}"><span class="n">${i+1}</span><span class="t">${t}</span></button>`).join("")
     + (/interno/.test(location.hash) ? `<button type="button" class="btn" id="et-tudo">Ver tudo numa tela</button>` : "");
   $("#prem-cab").after(nav);
-  const pn = document.createElement("div"); pn.id = "et-nav"; $("#prem-pe").before(pn);
+  const pn = document.createElement("div"); pn.id = "et-nav"; nav.appendChild(pn);
   prem.classList.add("passos");
   document.addEventListener("click", e=>{
     const b = e.target.closest("button[data-etapa]"); if (b){ irEtapa(+b.dataset.etapa, true); return; }
-    if (e.target.id === "et-tudo"){ const t = prem.classList.toggle("passos"); e.target.textContent = t ? "Ver tudo numa tela" : "Voltar às etapas"; ajustarAbas(); }
+    if (e.target.id === "et-tudo"){ const t = prem.classList.toggle("passos"); e.target.textContent = t ? "Ver tudo numa tela" : "Voltar às etapas"; marcarEntrevista(); ajustarAbas(); }
   });
   irEtapa(1);
 }
+let ICMS_CASA = null;
+function lugarIcms(){
+  const c = $("#icms-venda") && $("#icms-venda").closest(".campo"); if (!c) return;
+  if (!ICMS_CASA){ ICMS_CASA = document.createElement("span"); ICMS_CASA.hidden = true; c.before(ICMS_CASA); }
+  const pv = $("#pv"), dest = pv && pv.closest("[data-et='3']");
+  if (TIPO === "produto" && dest){ const alvo = pv.closest(".campo"); if (alvo && c.nextElementSibling !== alvo) alvo.before(c); }
+  else if (ICMS_CASA.nextElementSibling !== c) ICMS_CASA.after(c);
+}
 function irEtapa(n, rolar){
+  lugarIcms();
+  const premB = $("#prem");
+  if (n === 3 && premB && premB.classList.contains("passos")){
+    if (!FICHA){ avisar("Escolha o produto ou serviço antes de ir para o preço.","err"); n = 1; }
+    else if (entPendente()){ avisar(icmsPendente() && !(FICHA.selo === "Escolher" && !FICHA.escolhido) ? "Responda as perguntas de ICMS de SC (para quem vende) antes de ir para o preço." : "Responda a pergunta da entrevista fiscal antes de ir para o preço.","err");
+      n = 2; FPASSO = icmsPendente() ? 0 : (FICHA.sc && FICHA.scQ && visiveisSC(FICHA).length ? 1 : 0); desenharFicha(); }
+    else if (ETAPA === 2 && FVISTO < FNPASSOS - 1){ avisar("Confira os passos que faltam da entrevista fiscal.","err"); FPASSO = FVISTO + 1; desenharFicha(); n = 2; }
+    else ENT_OK = ENT_OK || FVISTO >= FNPASSOS - 1 || ETAPA === 2;
+    if (n === 3 && !ENT_OK){ n = 2; FPASSO = Math.min(FVISTO + 1, FNPASSOS - 1); desenharFicha(); avisar("Confira os passos que faltam da entrevista fiscal.","err"); }
+  }
   ETAPA = n; const prem = $("#prem"); prem.dataset.passo = n;
   $$("#etapas [data-etapa]").forEach(b=>b.setAttribute("aria-selected", +b.dataset.etapa === n));
-  $("#et-vazio").hidden = !!FICHA;
+  $("#et-vazio").hidden = !!(FICHA || (TIPO === "servico" && LCP));
   if (n === 3) resumoFiscal();
   const pn = $("#et-nav");
   pn.innerHTML = (n > 1 ? `<button type="button" class="btn" data-etapa="${n-1}">Voltar: ${ETAPAS[n-2]}</button>` : "<span></span>")
     + (n < 3 ? `<button type="button" class="btn forte" data-etapa="${n+1}">Avançar: ${ETAPAS[n]}</button>` : "");
-  if (rolar) prem.scrollIntoView({block:"start"});
-  ajustarAbas();
+  if (rolar){ const hd = document.querySelector("header"), bt = $("#barra-topo");
+    const off = (hd ? hd.getBoundingClientRect().height : 0) + (bt ? bt.getBoundingClientRect().height : 0) + 6;
+    window.scrollTo(0, Math.max(0, prem.getBoundingClientRect().top + scrollY - off)); }
+  marcarEntrevista(); ajustarAbas();
 }
 function resumoFiscal(){
   const r = $("#et-resumo"); if (!r) return;
@@ -2613,7 +2910,9 @@ function navPos(o){
   const pmd = $("#p-md"); if (!pmd) return;
   pmd.innerHTML = MD_HTML ? `<h3>Mesmo desembolso <em>${ANO}</em></h3>` + MD_HTML.replace('style="margin-top:20px;padding-top:16px;border-top:1px dashed var(--linha)"', "")
     : `<h3>Mesmo desembolso <em>${ANO}</em></h3><p class="dica">Em 2026 a CBS e o IBS não alteram o preço: o cliente paga o mesmo e a margem não muda. Escolha um ano de 2027 em diante na barra do topo.</p>`;
+  { const pr = $("#p-rep"); if (pr) pr.innerHTML = `<h3>Repasse integral <em>${ANO}</em></h3>` + (REP_HTML || `<p class="dica">Em 2026 a CBS e o IBS não alteram o preço: não há tributo novo a repassar. Escolha um ano de 2027 em diante na barra do topo.</p>`); }
   const t = document.querySelector('#abas button[data-aba="ano"] .t'); if (t) t.textContent = "Preço necessário em " + ANO;
+  { const bA = document.querySelector('#abas button[data-aba="ano"]'); if (bA) bA.hidden = ANO === 2026; if (ANO === 2026 && ABA === "ano") irAba("hoje"); }
   const sel = id => { const e = $(id); return e && e.selectedOptions && e.selectedOptions[0] ? e.selectedOptions[0].textContent.trim() : ""; };
   const cod = $("#ncm").value.trim(), desc = (typeof FICHA !== "undefined" && FICHA && FICHA.desc) ? String(FICHA.desc) : "";
   const p = [`<b>${o.servico ? "Serviço" : "Produto"}</b>` + (cod ? " · " + esc(cod) + (desc ? ", " + esc(desc.slice(0, 48)) : "") + (codPendente() ? " <b style=\"color:#9A3B1E\">(código não escolhido)</b>" : "") : " · código não informado"),
@@ -2710,7 +3009,7 @@ document.addEventListener("click", e=>{
 });
 function calcular(){
   atualizarIss();
-  MD_HTML = "";
+  MD_HTML = ""; REP_HTML = "";
   mostrarPcAno();
   const o = opcoes();
   const H = hoje(o);
@@ -2754,7 +3053,7 @@ function calcular(){
       + (A.impSel>0.005 ? li("Imposto Seletivo "+PCT(o.is), -A.impSel, "trib") : "")
       + (A.lucro>0.005 ? li("IRPJ e CSLL", -A.lucro, "trib") : "")
       + li("Margem de contribuição", A.mc, "sum")
-      + (MD_HTML = blocoMesmoDesembolso(o, A, H), "")
+      + (MD_HTML = blocoMesmoDesembolso(o, A, H), REP_HTML = blocoRepasse(o, A, H), "")
       + `<p class="dica" style="margin-top:9px">Se o seu comprador for contribuinte do regime regular,
          ele se credita de CBS e IBS: o custo real para ele é de
          <b>${BRL.format(A.liquidoComprador)}</b>, e não ${BRL.format(A.nf)}.</p>`
@@ -2784,7 +3083,7 @@ function calcular(){
       + li("DAS reduzido", -A.hib.das, "trib")
       + li("CBS e IBS a recolher", -(A.hib.cbs + A.hib.ibs - A.cred.cbsIbs), "trib")
       + li("Margem de contribuição", H.mc, "sum")
-      + (MD_HTML = blocoMesmoDesembolso(o, A, H), "")
+      + (MD_HTML = blocoMesmoDesembolso(o, A, H), REP_HTML = blocoRepasse(o, A, H), "")
       + `<p class="dica" style="margin-top:9px">A margem é a mesma nas duas.
          A decisão está no painel de comparação abaixo.</p>`;
   }
@@ -3001,7 +3300,8 @@ function iniciar(){
         avisar("Arquivo recusado: não é um estudo de produto da Amcont.","err"); return; }
       definirTipo(o.tipo === "servico" ? "servico" : "produto", false);
       if (o.codigo){ selecionarCodigo(String(o.codigo), true, o.lcItem || undefined);
-        if (FICHA && o.opcao != null && FICHA.opcoes[o.opcao]) FICHA.sel = o.opcao; }
+        if (FICHA && o.opcao != null && FICHA.opcoes[o.opcao]){ FICHA.sel = o.opcao; FICHA.escolhido = true; }
+        ENT_OK = true; if (FICHA) FICHA.doEstudo = true; }
       else { FICHA = null; }
       Object.keys(o.entradas).forEach(k=>{
         const el=document.getElementById(k); if(!el) return;
@@ -3102,6 +3402,7 @@ function aplicarInsumos(mudou){
   [...bl.children].forEach(x=>{ if (x.id !== "c-tem-ins" && !x.classList.contains("bloco-tit")) x.classList.toggle("ins-off", sem); });
   if (sem){ if (parseFloat(pc.value) > 0) pc.dataset.ant = pc.value; pc.value = 0; pc.dataset.zerado = "1"; }
   else if (pc.dataset.zerado){ pc.value = pc.dataset.ant || (sv ? "" : 600); delete pc.dataset.zerado; if (mudou && sv) pc.focus(); }
+  if (typeof aplicarReaj === "function") aplicarReaj();
   if (mudou){ pc.dispatchEvent(new Event("input", {bubbles:true})); if (typeof calcular === "function") calcular(); }
 }
 function definirTipo(t, limpar){
@@ -3147,9 +3448,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.40";
+window.AMCONT_VERSAO="2026.8.42";
 (function(){
-  var VT="Versão 2026.8.40, de 10/12/2026 09:08. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.42, de 10/12/2026 13:45. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
