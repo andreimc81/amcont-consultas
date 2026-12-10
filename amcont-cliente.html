@@ -753,7 +753,7 @@ details.eq>summary em{font-style:normal;font-weight:400;font-size:12.5px;color:v
     <ol>
       <li>Receita anual acima de R$ 5 milhões no Lucro Presumido: a presunção recebe o acréscimo da LC 224/2025 sobre a parcela excedente: 10% em 2026 e 20% a partir de 2027 (LC 239/2026). Há decisões judiciais suspendendo a regra.</li>
       <li>O crédito de CBS e IBS das entradas é calculado sem o ICMS destacado na base, e o crédito de ICMS acompanha a redução do imposto de 2029 a 2032.</li>
-      <li>A CBS é provisória: 11,3% calculados pelo TCU (11,2% em 2027 e 2028), aguardando resolução do Senado. O IBS de referência ainda é estimativa.</li>
+      <li>A CBS de 2027 tem referência de 10,5%, aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação): 10,4% em 2027 e 2028, com 0,1 ponto do IBS de teste. De 2029 em diante, 10,5% provisórios até nova resolução anual. O IBS de referência ainda é estimativa.</li>
       <li>A lei não definiu se CBS e IBS entram na base de cálculo do ICMS e do ISS. Por isso a ferramenta mostra uma faixa, e não um número único.</li>
       <li>O crédito depende do regime de cada fornecedor e da natureza de cada bem. Aqui ele é estimado por grupos de gasto.</li>
       <li>A projeção até 2033 mantém o custo constante e não captura o ganho de crédito ao longo da cadeia. Trate como teto de impacto.</li>
@@ -771,10 +771,10 @@ details.eq>summary em{font-style:normal;font-weight:400;font-size:12.5px;color:v
 <script type="application/json" id="amcont-parametros">
 {
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.39",
+ "versaoDados": "2026.8.40",
  "atualizadoEm": "2026-11-10",
- "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; Acórdão TCU 2933/2026; Lei 9.249/1995; Lei 14.592/2023",
- "avisoLegal": "CBS provisória: 11,3% calculados pelo TCU (11,2% em 2027 e 2028), aguardando resolução do Senado. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
+ "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
+ "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
  "premissaPadrao": "lc",
  "transicao": [
   {
@@ -785,43 +785,43 @@ details.eq>summary em{font-style:normal;font-weight:400;font-size:12.5px;color:v
   },
   {
    "ano": 2027,
-   "cbs": 0.112,
+   "cbs": 0.104,
    "ibs": 0.001,
    "fatorIcmsIss": 1.0
   },
   {
    "ano": 2028,
-   "cbs": 0.112,
+   "cbs": 0.104,
    "ibs": 0.001,
    "fatorIcmsIss": 1.0
   },
   {
    "ano": 2029,
-   "cbs": 0.113,
+   "cbs": 0.105,
    "ibs": 0.0187,
    "fatorIcmsIss": 0.9
   },
   {
    "ano": 2030,
-   "cbs": 0.113,
+   "cbs": 0.105,
    "ibs": 0.0374,
    "fatorIcmsIss": 0.8
   },
   {
    "ano": 2031,
-   "cbs": 0.113,
+   "cbs": 0.105,
    "ibs": 0.0561,
    "fatorIcmsIss": 0.7
   },
   {
    "ano": 2032,
-   "cbs": 0.113,
+   "cbs": 0.105,
    "ibs": 0.0748,
    "fatorIcmsIss": 0.6
   },
   {
    "ano": 2033,
-   "cbs": 0.113,
+   "cbs": 0.105,
    "ibs": 0.187,
    "fatorIcmsIss": 0.0
   }
@@ -2255,9 +2255,9 @@ sincronizar();
 
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.39";
+window.AMCONT_VERSAO="2026.8.40";
 (function(){
-  var VT="Versão 2026.8.39, de 09/12/2026 18:06. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.40, de 10/12/2026 09:08. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
