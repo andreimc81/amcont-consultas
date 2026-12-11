@@ -536,6 +536,9 @@ html.validador main.wrap>*:not(#tela-consulta):not(#aviso),html.validador #faixa
 html.validador #b-cq-salvar,html.validador #b-cq-abrir,html.validador [data-sim]{display:none!important}
 html.validador #tela-consulta .painel{margin-top:22px}
 .val-aviso{background:#fff;border-left:4px solid #4A8FA0;padding:10px 12px;font-size:13px;line-height:1.5;margin:0 0 10px;border-radius:6px}
+/* R69-01 */
+.li.ganho .n,.li.ganho .v{color:var(--saldo)}
+#relatorio .li.ganho .n,#relatorio .li.ganho .v{color:#1F6B4A}
 .logo-gate{display:block;height:58px;margin-bottom:18px;filter:brightness(0) invert(1)}
 .logo-hd{height:32px;align-self:center;filter:brightness(0) invert(1)}
 @media print{header{background:#fff!important;color:#10242A!important;border-bottom:2px solid #2A5F6B}.logo-hd{filter:none}header .sub,header .lei{color:#2A5F6B!important}}
@@ -845,7 +848,7 @@ html.validador #tela-consulta .painel{margin-top:22px}
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.47",
+ "versaoDados": "2026.8.48",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -1519,7 +1522,9 @@ function blocoMesmoDesembolso(o, A, H){
     const perda = alvo - x.mc, pc = alvo > 0.005 ? perda/alvo : 0;
     return {perda, pc, txt: perda > 0.005
       ? `Sem repassar o aumento da carga tributária, a margem de contribuição cai de <b>${BRL.format(alvo)}</b> para <b>${BRL.format(x.mc)}</b>: redução de <b class="neg">${BRL.format(perda)}</b> por unidade (<b class="neg">${PCT(pc)}</b> da margem).`
-      : `Nesta combinação a carga tributária não aumenta: o cliente paga o mesmo e a margem se mantém em <b>${BRL.format(x.mc)}</b>, sem perda.`};
+      : perda < -0.005
+      ? `Nesta combinação a carga tributária diminui: com o mesmo valor pago pelo cliente, a margem de contribuição sobe de <b>${BRL.format(alvo)}</b> para <b>${BRL.format(x.mc)}</b>, um ganho de <b class="pos">+${BRL.format(-perda)}</b> por unidade (<b class="pos">+${PCT(-pc)}</b> da margem).`
+      : `Nesta combinação a carga tributária não muda: o cliente paga o mesmo e a margem se mantém em <b>${BRL.format(x.mc)}</b>.`};
   };
   const cab = `<div class="destaque" style="margin-top:20px;padding-top:16px;border-top:1px dashed var(--linha)">`;
   if (M.tipo === "geral"){
@@ -1532,7 +1537,9 @@ function blocoMesmoDesembolso(o, A, H){
       + li("Total da nota, igual ao de hoje", M.nf, "sum")
       + li("Margem de contribuição preservada", alvo, "g")
       + li("Margem de contribuição neste cenário", M.mc, "sum")
-      + li(r.perda > 0.005 ? "Redução da margem por unidade" : "Variação da margem por unidade", -r.perda, "trib")
+      + (r.perda < -0.005
+          ? `<div class="li ganho"><span class="n">Ganho de margem por unidade</span><span class="p"></span><span class="v">+${BRL.format(-r.perda)}</span></div>`
+          : li(r.perda > 0.005 ? "Redução da margem por unidade" : "Variação da margem por unidade", -r.perda, r.perda > 0.005 ? "trib" : ""))
       + `<p class="dica" style="margin-top:9px">Compare com o painel acima: para manter a margem, o valor a cadastrar é de <b>${BRL.format(A.nf - A.cbs - A.ibs)}</b>
          e o cliente paga <b>${BRL.format(A.nf)}</b>. Repassar ou absorver a diferença de <b>${BRL.format(A.nf - o.pv)}</b> na nota é uma decisão comercial.</p>`;
   }
@@ -1544,7 +1551,8 @@ function blocoMesmoDesembolso(o, A, H){
     + `<tr><td>CBS e IBS, somados por fora</td><td>${BRL.format(0)}</td><td>${BRL.format(M.hib.cbs + M.hib.ibs)}</td></tr>`
     + `<tr><td>Margem de contribuição neste cenário</td><td>${BRL.format(M.trad.mc)}</td><td>${BRL.format(M.hib.mc)}</td></tr>`
     + `<tr><td>Margem preservada</td><td>${BRL.format(alvo)}</td><td>${BRL.format(alvo)}</td></tr>`
-    + `<tr><td>Redução da margem</td><td class="${rt.perda>0.005?"neg":""}">${BRL.format(rt.perda)}</td><td class="${rh.perda>0.005?"neg":""}">${BRL.format(rh.perda)}</td></tr>`
+    + (()=>{ const c = p => p > 0.005 ? "neg" : p < -0.005 ? "pos" : "", v = p => p < -0.005 ? "+"+BRL.format(-p) : p > 0.005 ? "-"+BRL.format(p) : BRL.format(0);
+        return `<tr><td>Variação da margem</td><td class="${c(rt.perda)}">${v(rt.perda)}</td><td class="${c(rh.perda)}">${v(rh.perda)}</td></tr>`; })()
     + `</tbody></table>`
     + `<p class="dica" style="margin-top:9px">${rh.txt.replace("a margem de contribuição cai","no regime regular a margem de contribuição cai")}</p>`;
 }
@@ -3514,9 +3522,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.47";
+window.AMCONT_VERSAO="2026.8.48";
 (function(){
-  var VT="Versão 2026.8.47, de 10/12/2026 22:47. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.48, de 11/12/2026 08:43. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
