@@ -845,7 +845,7 @@ html.validador #tela-consulta .painel{margin-top:22px}
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.46",
+ "versaoDados": "2026.8.47",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -2481,16 +2481,17 @@ let MD_HTML = "", REP_HTML = "", ABA = "hoje";
 const ABAS = [["hoje","Como é hoje"],["ano","Preço necessário"],["md","Mesmo desembolso"],["rep","Repasse integral"],["nota","Nota fiscal"],["todos","Todos os anos"],["forn","Compra e fornecedores"],["comp","Visão do comprador"]];
 let ABA_ANT = "hoje";
 function irAba(a){
-  if (a === "ano" && ANO === 2026) a = ABA === "md" ? "hoje" : "md";
+  const ABV = ABAS.filter(x=>!(ANO === 2026 && (x[0] === "ano" || x[0] === "md")));
+  if ((a === "ano" || a === "md") && ANO === 2026) a = "hoje";
   if (a === "aliq"){ if (ABA !== "aliq") ABA_ANT = ABA; } 
   ABA = a;
   { const ba = $("#b-aliq"); if (ba) ba.classList.toggle("forte", a === "aliq"); }
   document.querySelectorAll("#abas button").forEach(b=>b.classList.toggle("on", b.dataset.aba === a));
   document.querySelectorAll(".aba-c").forEach(c=>c.classList.toggle("on", c.id === "aba-"+a));
-  const i = ABAS.findIndex(x=>x[0] === a), nav = $("#aba-nav"); if (!nav) return;
+  const i = ABV.findIndex(x=>x[0] === a), nav = $("#aba-nav"); if (!nav) return;
   if (i < 0){ const v = ABAS.find(x=>x[0] === ABA_ANT) || ABAS[0]; nav.innerHTML = `<button type="button" class="btn forte" data-aba="${v[0]}">Voltar: ${v[1]}</button>`; return; }
-  nav.innerHTML = (i > 0 ? `<button type="button" class="btn" data-aba="${ABAS[i-1][0]}">Voltar: ${ABAS[i-1][1]}</button>` : "<span></span>")
-    + (i < ABAS.length-1 ? `<button type="button" class="btn forte" data-aba="${ABAS[i+1][0]}">Avançar: ${ABAS[i+1][1]}</button>` : "");
+  nav.innerHTML = (i > 0 ? `<button type="button" class="btn" data-aba="${ABV[i-1][0]}">Voltar: ${ABV[i-1][1]}</button>` : "<span></span>")
+    + (i < ABV.length-1 ? `<button type="button" class="btn forte" data-aba="${ABV[i+1][0]}">Avançar: ${ABV[i+1][1]}</button>` : "");
 }
 /* R57-01: duas colunas na etapa 3 e cartões do que o cliente paga */
 (function(){
@@ -2589,7 +2590,7 @@ document.addEventListener("click", function(ev){
   var b = ev.target.closest && ev.target.closest("#cards [data-cano]");
   if (b){ CARD_ANO = +b.dataset.cano; CARD_ANO_REF = ANO; cardsTopo58(); return; }
   var r = ev.target.closest && ev.target.closest("#cards [data-caba]");
-  if (r) irAba(r.dataset.caba === "ano" && (CARD_ANO||ANO) === 2026 ? "hoje" : r.dataset.caba);
+  if (r) irAba((r.dataset.caba === "ano" || r.dataset.caba === "md") && (CARD_ANO||ANO) === 2026 ? "hoje" : r.dataset.caba);
 });
 /* R67-01: Validador fiscal */
 var VALIDADOR = document.documentElement.classList.contains("validador");
@@ -2975,7 +2976,7 @@ function navPos(o){
     : `<h3>Mesmo desembolso <em>${ANO}</em></h3><p class="dica">Em 2026 a CBS e o IBS não alteram o preço: o cliente paga o mesmo e a margem não muda. Escolha um ano de 2027 em diante na barra do topo.</p>`;
   { const pr = $("#p-rep"); if (pr) pr.innerHTML = `<h3>Repasse integral <em>${ANO}</em></h3>` + (REP_HTML || `<p class="dica">Em 2026 a CBS e o IBS não alteram o preço: não há tributo novo a repassar. Escolha um ano de 2027 em diante na barra do topo.</p>`); }
   const t = document.querySelector('#abas button[data-aba="ano"] .t'); if (t) t.textContent = "Preço necessário em " + ANO;
-  { const bA = document.querySelector('#abas button[data-aba="ano"]'); if (bA) bA.hidden = ANO === 2026; if (ANO === 2026 && ABA === "ano") irAba("hoje"); }
+  { const bA = document.querySelector('#abas button[data-aba="ano"]'); if (bA) bA.hidden = ANO === 2026; const bM = document.querySelector('#abas button[data-aba="md"]'); if (bM) bM.hidden = ANO === 2026; if (ANO === 2026 && (ABA === "ano" || ABA === "md")) irAba("hoje"); else irAba(ABA); }
   const sel = id => { const e = $(id); return e && e.selectedOptions && e.selectedOptions[0] ? e.selectedOptions[0].textContent.trim() : ""; };
   const cod = $("#ncm").value.trim(), desc = (typeof FICHA !== "undefined" && FICHA && FICHA.desc) ? String(FICHA.desc) : "";
   const p = [`<b>${o.servico ? "Serviço" : "Produto"}</b>` + (cod ? " · " + esc(cod) + (desc ? ", " + esc(desc.slice(0, 48)) : "") + (codPendente() ? " <b style=\"color:#9A3B1E\">(código não escolhido)</b>" : "") : " · código não informado"),
@@ -3513,9 +3514,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.46";
+window.AMCONT_VERSAO="2026.8.47";
 (function(){
-  var VT="Versão 2026.8.46, de 10/12/2026 20:02. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.47, de 10/12/2026 22:47. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-left:4px solid "+(dias>LIMITE?"#A63D1B;background:#FBEDE7":"#4A8FA0;background:#EEF5F6")+";font:13px/1.45 Arial,sans-serif;color:#10242A";
