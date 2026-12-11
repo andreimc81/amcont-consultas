@@ -582,6 +582,12 @@ body[data-passo="1"] #conclusao,body[data-passo="2"] #conclusao,body[data-passo=
 #relatorio .f-al{border-left:0!important;border:1pt solid #A63D1B!important}
 @media (max-width:700px){#contato-amcont{padding:18px}#contato-amcont .acoes a{flex:1;text-align:center}}
 @media print{#contato-amcont,#conclusao a,#b-nova,.mais-op{display:none!important}}
+/* R77-01: etapa 3 só com o preço; etapa 4 só com as simulações */
+@media screen{
+#prem.passos[data-passo="4"] [data-et]:not(#et-resumo){display:none!important}
+body[data-passo="3"] #cards,body[data-passo="3"] #abas,body[data-passo="3"] .aba-c,body[data-passo="3"] #aba-nav,body[data-passo="3"] #conclusao,body[data-passo="3"] #contato-amcont{display:none!important}
+body:has(#prem.passos:not([data-passo="4"])) #duo-d>#faixa-ano{display:none!important}
+}
 .logo-gate{display:block;height:58px;margin-bottom:18px;filter:brightness(0) invert(1)}
 .logo-hd{height:32px;align-self:center;filter:brightness(0) invert(1)}
 @media print{header{background:#fff!important;color:#10242A!important;border-bottom:2px solid #2A5F6B}.logo-hd{filter:none}header .sub,header .lei{color:#2A5F6B!important}}
@@ -896,7 +902,7 @@ body[data-passo="1"] #conclusao,body[data-passo="2"] #conclusao,body[data-passo=
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.51",
+ "versaoDados": "2026.8.53",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -2240,7 +2246,12 @@ function classificarNbs(cod, item){
     f.sel = f.opcoes.length - 1;
   } else if (!beneficio){
     f.cor = "verde"; f.selo = "Integral"; f.sel = f.opcoes.findIndex(o=>o.ccl==="000001");
-    f.msg = (idx && idx.itens.length)
+    const corr75 = (idx ? [...new Set(idx.itens.flatMap(it=>it.ccl))] : []);
+    if (cod === "123030000" && item === "04.17" && !corr75.length) corr75.push("200029");
+    const fora75 = corr75.length > 0 && !corr75.includes("000001");
+    f.msg = fora75
+      ? "Este serviço não tem redução de alíquota nos anexos da lei, e a simulação parte da tributação integral (CST 000, cClassTrib 000001). Atenção: a correlação oficial da NFS-e para este item com este NBS não traz a classificação integral; admite só "+(corr75.length > 1 ? "os cClassTrib " : "o cClassTrib ")+corr75.join(", ").replace(/, ([^,]*)$/, " ou $1")+". Confira o enquadramento com a Amcont antes de emitir a nota."
+      : (idx && idx.itens.length)
       ? "Sem benefício de CBS e IBS para este serviço nos anexos e na correlação oficial: tributação integral (CST 000, cClassTrib 000001)."
       : "NBS sem benefício nos anexos da lei e sem correlação com item da LC 116 nesta base: tributação integral (CST 000, cClassTrib 000001), salvo regra por prestador, tomador ou regime.";
   } else if (f.opcoes.length === 1 && !f.opcoes[0].semRed){
@@ -2582,10 +2593,11 @@ var CONTATO71='<div><h4>Ficou com dúvida sobre o seu preço?</h4><p>A Amcont co
     var e=document.createElement("div"); e.id="duo-e"; var d=document.createElement("div"); d.id="duo-d";
     duo.appendChild(e); duo.appendChild(d); prem.parentNode.insertBefore(duo,prem); e.appendChild(prem);
     var c=document.createElement("div"); c.id="cards"; c.className="so-venda";
+    d.appendChild(prem);
     var fa=document.getElementById("faixa-ano"); if(fa) d.appendChild(fa);
     var cc=document.createElement("div"); cc.id="conclusao"; cc.setAttribute("role","status");
     ["ent-aviso","aviso-cod","abas"].forEach(function(id){var x=document.getElementById(id); if(x) d.appendChild(x);});
-    d.appendChild(c); d.appendChild(cc); d.appendChild(prem);
+    d.appendChild(c); d.appendChild(cc);
     document.querySelectorAll(".aba-c").forEach(function(x){d.appendChild(x);});
     var n=document.getElementById("aba-nav"); if(n) d.appendChild(n);
     var ct=document.createElement("div"); ct.id="contato-amcont"; ct.innerHTML=CONTATO71; d.appendChild(ct);
@@ -2594,7 +2606,7 @@ var CONTATO71='<div><h4>Ficou com dúvida sobre o seu preço?</h4><p>A Amcont co
   function topo(){var h=document.querySelector("header"); document.documentElement.style.setProperty("--duo-top",((h?h.offsetHeight:90)+8)+"px");}
   window.duoAtualizar=function(){
     montar(); var p=document.getElementById("prem");
-    var on=!!(p&&p.classList.contains("passos")&&p.dataset.passo==="3"&&!document.body.classList.contains("ent-pend"));
+    var on=!!(p&&p.classList.contains("passos")&&p.dataset.passo==="4"&&!document.body.classList.contains("ent-pend"));
     document.body.classList.toggle("duo-on",on); document.body.dataset.passo=(p&&p.classList.contains("passos"))?(p.dataset.passo||""):""; topo(); try{cardsTopo();}catch(err){}
   };
   function pct(v){return (v>=0?"+":"")+PCT(v);}
@@ -2901,7 +2913,7 @@ function montarRelatorio(){
   r.innerHTML = h;
 }
 window.addEventListener("beforeprint", montarRelatorio);
-const ETAPAS = ["Produto e empresa", "Entrevista fiscal", "Preço e simulação"];
+const ETAPAS = ["Produto e empresa", "Entrevista fiscal", "Preço", "Simulações"];
 let ETAPA = 1;
 let FPASSO = 0, FPASSO_COD = null, FVISTO = 0, FNPASSOS = 1, ENT_OK = false;
 function icmsPendente(){
@@ -2914,7 +2926,7 @@ function entConcluida(){ return ENT_OK || (!entPendente() && FVISTO >= FNPASSOS 
 function marcarEntrevista(){
   const prem = $("#prem"), bloq = !!(prem && prem.classList.contains("passos") && !entConcluida());
   document.body.classList.toggle("ent-pend", bloq);
-  const t3 = document.querySelector('#etapas [data-etapa="3"]'); if (t3) t3.classList.toggle("bloq", bloq);
+  document.querySelectorAll('#etapas>[data-etapa="3"],#etapas>[data-etapa="4"]').forEach(t=>t.classList.toggle("bloq", bloq));
   let av = $("#ent-aviso");
   if (!av){ const ab = $("#abas"); if (ab){ av = document.createElement("div"); av.id = "ent-aviso"; ab.before(av); } }
   if (av) av.innerHTML = !FICHA ? "<b>Preço e simulação bloqueados.</b> Escolha o produto ou serviço na etapa 1 e responda a entrevista fiscal."
@@ -3002,21 +3014,21 @@ function lugarIcms(){
 function irEtapa(n, rolar){
   lugarIcms();
   const premB = $("#prem");
-  if (n === 3 && premB && premB.classList.contains("passos")){
+  if (n >= 3 && premB && premB.classList.contains("passos")){
     if (!FICHA){ avisar("Escolha o produto ou serviço antes de ir para o preço.","err"); n = 1; }
     else if (entPendente()){ avisar(icmsPendente() && !(FICHA.selo === "Escolher" && !FICHA.escolhido) ? "Responda as perguntas de ICMS de SC (para quem vende) antes de ir para o preço." : "Responda a pergunta da entrevista fiscal antes de ir para o preço.","err");
       n = 2; FPASSO = icmsPendente() ? 0 : (FICHA.sc && FICHA.scQ && visiveisSC(FICHA).length ? 1 : 0); desenharFicha(); }
     else if (ETAPA === 2 && FVISTO < FNPASSOS - 1){ avisar("Confira os passos que faltam da entrevista fiscal.","err"); FPASSO = FVISTO + 1; desenharFicha(); n = 2; }
     else ENT_OK = ENT_OK || FVISTO >= FNPASSOS - 1 || ETAPA === 2;
-    if (n === 3 && !ENT_OK){ n = 2; FPASSO = Math.min(FVISTO + 1, FNPASSOS - 1); desenharFicha(); avisar("Confira os passos que faltam da entrevista fiscal.","err"); }
+    if (n >= 3 && !ENT_OK){ n = 2; FPASSO = Math.min(FVISTO + 1, FNPASSOS - 1); desenharFicha(); avisar("Confira os passos que faltam da entrevista fiscal.","err"); }
   }
   ETAPA = n; const prem = $("#prem"); prem.dataset.passo = n;
   $$("#etapas [data-etapa]").forEach(b=>b.setAttribute("aria-selected", +b.dataset.etapa === n));
   $("#et-vazio").hidden = !!(FICHA || (TIPO === "servico" && LCP));
-  if (n === 3) resumoFiscal();
+  if (n >= 3) resumoFiscal();
   const pn = $("#et-nav");
   pn.innerHTML = (n > 1 ? `<button type="button" class="btn" data-etapa="${n-1}">Voltar: ${ETAPAS[n-2]}</button>` : "<span></span>")
-    + (n < 3 ? `<button type="button" class="btn forte" data-etapa="${n+1}">Avançar: ${ETAPAS[n]}</button>` : "");
+    + (n < 4 ? `<button type="button" class="btn forte" data-etapa="${n+1}">${n === 3 ? "Ver as simulações" : "Avançar: "+ETAPAS[n]}</button>` : "");
   if (rolar){ const hd = document.querySelector("header"), bt = $("#barra-topo");
     const off = (hd ? hd.getBoundingClientRect().height : 0) + (bt ? bt.getBoundingClientRect().height : 0) + 6;
     window.scrollTo(0, Math.max(0, prem.getBoundingClientRect().top + scrollY - off)); }
@@ -3599,9 +3611,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.51";
+window.AMCONT_VERSAO="2026.8.53";
 (function(){
-  var VT="Versão 2026.8.51, de 11/12/2026 18:46. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.53, de 11/12/2026 19:52. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
@@ -3674,7 +3686,7 @@ window.AMCONT_VERSAO="2026.8.51";
   var _ct=window.cardsTopo;
   window.cardsTopo=cardsTopo=function(){ var r=_ct.apply(this,arguments); aplicar(); return r; };
   document.addEventListener("click",function(e){
-    var a=e.target.closest&&e.target.closest("#b-alterar"); if(a){ e.preventDefault(); var p=document.getElementById("prem"); if(p) p.scrollIntoView({behavior:"smooth",block:"start"}); }
+    var a=e.target.closest&&e.target.closest("#b-alterar"); if(a){ e.preventDefault(); if(typeof irEtapa==="function"&&document.querySelector("#prem.passos")) irEtapa(3,true); else { var p=document.getElementById("prem"); if(p) p.scrollIntoView({behavior:"smooth",block:"start"}); } }
   });
   var bm=document.getElementById("b-mais"), mm=document.getElementById("menu-mais");
   function recolhe(){ ["b-aliq","prem-tg","b-senha"].forEach(function(id){var b=document.getElementById(id); if(b&&mm&&b.parentNode!==mm) mm.appendChild(b);}); }
