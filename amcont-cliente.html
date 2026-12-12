@@ -452,6 +452,7 @@ body{font-variant-numeric:tabular-nums}
             <option value="servicos">Serviços em geral</option>
             <option value="hospitalar">Serviços com equiparação hospitalar</option>
             <option value="combustivel">Revenda de combustíveis</option>
+            <option value="aluguel">Renda de aluguel de imóveis</option>
           </select>
           <p class="dica" id="dica-setor"></p>
         </div>
@@ -782,7 +783,7 @@ body{font-variant-numeric:tabular-nums}
 <script type="application/json" id="amcont-parametros">
 {
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.57",
+ "versaoDados": "2026.8.58",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -2251,18 +2252,21 @@ sincronizar();
     const reg = $("#regime").selectedOptions[0].textContent.trim(), at = $("#setor").selectedOptions[0].textContent.trim();
     const dataHoje = new Date().toLocaleDateString("pt-BR", {day:"numeric", month:"long", year:"numeric"});
     const S = [];
+    const alu = !!(window.ativAluguel && window.ativAluguel());   // R82-01: na atividade de aluguel o relatório traz só a renda de aluguel
+    if (!alu){
     S.push(["Como ler esta simulação", comoLer(tipo, r, o)]);
     S.push(["Premissas", premissas(tipo)]);
     S.push(["Resultado em " + ANO, resultado(tipo, r, o)]);
     S.push(["Faixa de risco da premissa jurídica", faixa()]);
     S.push(["Todos os anos, de 2026 a 2033", todosAnos(tipo)]);
-    const eqh = window.eqHtmlRelatorio ? window.eqHtmlRelatorio() : "";
+    }
+    const eqh = !alu && window.eqHtmlRelatorio ? window.eqHtmlRelatorio() : "";
     if (eqh) S.push(["Ponto de equilíbrio do produto", eqh]);
     const alh = window.alHtmlRelatorio ? window.alHtmlRelatorio() : "";
     if (alh) S.push(["Renda de aluguel de imóveis", alh]);
     const rod = document.querySelector("#rodape-notas ol");
     if (rod) S.push(["Antes de usar estes números", `<ol>${rod.innerHTML}</ol>`]);
-    let h = `<p class="r-tit">Simulação de preço na Reforma Tributária</p>`
+    let h = `<p class="r-tit">${alu ? "Simulação da renda de aluguel na Reforma Tributária" : "Simulação de preço na Reforma Tributária"}</p>`
       + `<p class="r-sub">${esc2(reg)}, ${esc2(at)}, ano simulado ${ANO}</p>`
       + `<p class="r-data">${dataHoje}</p>`;
     S.forEach((x, i) => { h += `<div class="r-sec"><h2>${i + 1}. ${x[0]}</h2>${x[1]}</div>`; });
@@ -2272,6 +2276,35 @@ sincronizar();
   }
   window.montarRelatorioEmpresa = montarRelatorioEmpresa;
   window.addEventListener("beforeprint", montarRelatorioEmpresa);
+})();
+
+</script>
+<script>
+/* R82-01: atividade "Renda de aluguel de imóveis" no simulador da empresa.
+   Não traz regra fiscal nova: abre o bloco de aluguel da R38-01 (src/aluguel_emp.js) como tela principal
+   e esconde o que é de preço de produto. O cálculo é o mesmo do bloco. */
+(function(){
+  const DEF = {imp:"ISS", ipi:false, pi:32, pc:32, red:0.7, nome:"Renda de aluguel de imóveis",
+    dica:"Empresa que aluga imóveis próprios. A locação não paga ICMS nem ISS e tem regras próprias de CBS e IBS. Preencha o bloco Renda de aluguel de imóveis, logo abaixo."};
+  const st = document.createElement("style");
+  st.textContent = 'body[data-ativ="aluguel"] .bloco:has(#seg-modo),body[data-ativ="aluguel"] #c-imposto,body[data-ativ="aluguel"] #c-iss-mun,body[data-ativ="aluguel"] #bloco-custo,body[data-ativ="aluguel"] #bloco-reajuste,body[data-ativ="aluguel"] #bloco-simples,body[data-ativ="aluguel"] .nota-col,body[data-ativ="aluguel"] .linhadotempo,body[data-ativ="aluguel"] #eq-det,body[data-ativ="aluguel"] #al-det>summary em{display:none!important}body[data-ativ="aluguel"] #al-det{margin-top:0}';
+  document.head.appendChild(st);
+  const m0 = window.montarAtividades;
+  window.montarAtividades = function(){ if (typeof m0 === "function") m0.apply(this, arguments); ATIV.aluguel = DEF; };
+  ATIV.aluguel = DEF;
+  window.ativAluguel = () => { const s = document.getElementById("setor"); return !!s && s.value === "aluguel"; };
+  function sinc(){
+    const on = window.ativAluguel(), era = document.body.getAttribute("data-ativ") === "aluguel";
+    if (on === era) return;
+    if (on) document.body.setAttribute("data-ativ", "aluguel"); else document.body.removeAttribute("data-ativ");
+    const d = document.getElementById("al-det");
+    if (d && on && !d.open) d.open = true;
+  }
+  const c0 = window.calcular;
+  if (typeof c0 === "function") window.calcular = function(){ const r = c0.apply(this, arguments); sinc(); return r; };
+  const s = document.getElementById("setor");
+  if (s) s.addEventListener("change", () => setTimeout(sinc, 0));
+  sinc();
 })();
 
 </script>
@@ -2306,9 +2339,9 @@ em{font-size:12px!important}
 }
 </style>
 <script>
-window.AMCONT_VERSAO="2026.8.57";
+window.AMCONT_VERSAO="2026.8.58";
 (function(){
-  var VT="Versão 2026.8.57, de 12/12/2026 00:11. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.58, de 12/12/2026 16:38. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
