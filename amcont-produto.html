@@ -588,6 +588,34 @@ body[data-passo="1"] #conclusao,body[data-passo="2"] #conclusao,body[data-passo=
 body[data-passo="3"] #cards,body[data-passo="3"] #abas,body[data-passo="3"] .aba-c,body[data-passo="3"] #aba-nav,body[data-passo="3"] #conclusao,body[data-passo="3"] #contato-amcont{display:none!important}
 body:has(#prem.passos:not([data-passo="4"])) #duo-d>#faixa-ano{display:none!important}
 }
+
+/* R80-01: celular */
+@media(max-width:700px){
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{font-size:16px!important;min-height:44px}
+.btn,button.btn{min-height:44px}
+#validade button{min-width:44px;min-height:44px;margin:-8px -8px -8px 0}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;flex:0 0 20px}
+#selo-versao.no-topo,dt,table td{font-size:12px!important}
+summary{min-height:44px;display:flex;align-items:center}
+summary::-webkit-details-marker{display:none}
+h3,.bloco-tit,.selo,legend,p.dica,.dica,.fa-rot,.cr-r,.cr-d,.cr-bar span,.rot,#selo-versao,table th,table.todos td,h3 em,span.tag,.ft,.lb,small,.lei,#nt-rotulo,span.t{font-size:12px!important}
+
+:root{--hb:0px!important}
+#barra-topo{position:static!important;display:grid!important;grid-template-columns:1fr 1fr;gap:8px;overflow:visible!important}
+#barra-topo>*{width:100%;min-width:0;margin:0!important}
+#barra-topo .btn{width:100%;white-space:normal;line-height:1.2}
+.faixa-ano .fa-in{flex-wrap:wrap}
+#anos{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible!important;width:100%}
+#anos button{min-height:44px;width:100%}
+#etapas button,#et-nav button,#abas button,#aba-nav button,.fprog-top button,.fp-ir{min-height:44px}
+.aj{width:32px;height:32px;line-height:30px;font-size:15px;position:relative}
+.aj::after{content:"";position:absolute;inset:-6px}
+table.todos,table.cq{font-size:12.5px}
+.rolar::before,div:has(>table.cq)::before{content:"Arraste a tabela para o lado para ver todas as colunas.";display:block;position:sticky;left:0;font:12px Arial,sans-serif;color:var(--petroleo-txt,#36717F);margin:0 0 6px}
+.painel .li.sum{flex-wrap:wrap;row-gap:2px}
+#b-alterar{display:inline-block;padding:13px 0}
+#b-consultar{min-height:44px}
+}
 .logo-gate{display:block;height:58px;margin-bottom:18px;filter:brightness(0) invert(1)}
 .logo-hd{height:32px;align-self:center;filter:brightness(0) invert(1)}
 @media print{header{background:#fff!important;color:#10242A!important;border-bottom:2px solid #2A5F6B}.logo-hd{filter:none}header .sub,header .lei{color:#2A5F6B!important}}
@@ -902,7 +930,7 @@ body:has(#prem.passos:not([data-passo="4"])) #duo-d>#faixa-ano{display:none!impo
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.54",
+ "versaoDados": "2026.8.57",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -1335,25 +1363,35 @@ function difalTaxa(inter, carga, dupla){
   const d = dupla ? (1 - inter)*carga/(1 - carga) - inter : carga - inter;
   return Math.max(0, d);
 }
+// R79-01: mudança de alíquota interna geral já aprovada em lei estadual, por ano simulado
+const UF_NOVA = {MS:[2027, 19, "Lei 6.666/2026", "11/03/2027"]};
+function ufDest(uf){ const d = UFS[uf], n = UF_NOVA[uf]; return n && ANO >= n[0] ? [n[1], d[1], d[2]] : d; }
+const UF_FCP_EXC = {
+  AL:"O adicional de 1% de Alagoas não incide sobre cesta básica, medicamentos de uso humano, material escolar e alimentos in natura (Lei 6.558/2004, art. 2º-A)",
+  RJ:"O adicional de 2 pontos do Rio de Janeiro não incide sobre cesta básica, material escolar e medicamentos excepcionais (LC 210/2023, art. 2º)",
+  SE:"O adicional de 1% de Sergipe não incide sobre cesta básica, medicamentos de uso humano e material escolar (Lei 4.731/2002, art. 2º-A)"};
 function vendaICMS(){
   const uf = $("#uf-dest").value || "SC", fora = TIPO === "produto" && uf !== "SC";
   if (!fora) return {icmsVenda:num("icms-venda")/100, icmsInter:0, difal:0, ufDest:"SC", fora:false};
   const carne12A = FICHA && FICHA.scCod && SC_CARNE_INTER.some(p=>FICHA.scCod.startsWith(p));
-  const inter = $("#importado").checked ? 0.04 : (UF7.includes(uf) || carne12A ? 0.07 : 0.12), d = UFS[uf], carga = (d[0] + d[1])/100;
+  const inter = $("#importado").checked ? 0.04 : (UF7.includes(uf) || carne12A ? 0.07 : 0.12), d = ufDest(uf), carga = (d[0] + d[1])/100;
   const difal = $("#dest-tipo").value === "final" ? difalTaxa(inter, carga, $("#difal-dupla").checked) : 0;
   return {icmsVenda:inter + difal, icmsInter:inter, difal, ufDest:uf, fora:true, cargaDest:carga};
 }
 function textoDestino(){
   const v = vendaICMS(), el = $("#dica-dest");
   if (!v.fora){ el.textContent = TIPO === "servico" ? "Serviço: o ISS segue a regra do município; o destino não muda o cálculo aqui." : "Venda interna: vale a alíquota de ICMS de SC informada em Sua empresa."; return; }
-  const d = UFS[v.ufDest], tipo = $("#dest-tipo").value;
+  const d = ufDest(v.ufDest), tipo = $("#dest-tipo").value, n79 = UF_NOVA[v.ufDest];
   const c12A = FICHA && FICHA.scCod && SC_CARNE_INTER.some(p=>FICHA.scCod.startsWith(p)) && !$("#importado").checked && !UF7.includes(v.ufDest);
   el.textContent = "Alíquota interestadual de " + PCT(v.icmsInter) + ($("#importado").checked ? " (Resolução do Senado 13/2012)" : (c12A ? " (12% com base reduzida em 41,66%: RICMS/SC, Anexo 2, art. 12-A, carnes)" : " (Resolução do Senado 22/1989)")) + ". "
     + (tipo === "final" ? "Consumidor final não contribuinte: você recolhe o DIFAL para " + d[2] + ", interna de " + PCT(d[0]/100) + (d[1] ? " mais " + PCT(d[1]/100) + " de FCP" : "") + " menos a interestadual, " + PCT(v.difal) + " sobre o valor da nota (EC 87/2015 e LC 190/2022)."
       : tipo === "contrib_uso" ? "O DIFAL do uso e consumo é recolhido pelo comprador, não entra no seu preço."
       : "Para revenda, não há DIFAL na sua nota. Pode haver substituição tributária por protocolo ou convênio, que não é simulada.")
     + ($("#regime").value === "simples" ? " No Simples, a venda usa o DAS: o DIFAL da venda a consumidor final de outro estado não é somado aqui, porque a cobrança do optante é controvertida (STF, ADI 5464). Confira com a Amcont." : "")
-    + " Alíquota interna da UF pela modal de 2026, de fonte secundária; produtos podem ter alíquota ou FCP próprios no destino.";
+    + (tipo === "final" && n79 ? (ANO >= n79[0] ? " " + d[2] + ": " + PCT(n79[1]/100) + " a partir de " + n79[3] + " (" + n79[2] + "); até a véspera vale " + PCT(UFS[v.ufDest][0]/100) + "."
+        : " Em " + n79[3] + " a alíquota de " + d[2] + " passa a " + PCT(n79[1]/100) + " (" + n79[2] + ").") : "")
+    + (tipo === "final" && UF_FCP_EXC[v.ufDest] ? " " + UF_FCP_EXC[v.ufDest] + "; nesses produtos o DIFAL real é menor que o simulado." : "")
+    + " Alíquota interna geral do estado de destino, conferida na lei estadual em 12/12/2026; produtos podem ter alíquota ou adicional de fundo de pobreza próprios no destino (bebidas, fumo, cosméticos e outros).";
 }
 /* ---------- cClassTrib composto: codigo principal e alternativas (auditoria F02) ---------- */
 function normCcl(f){
@@ -2287,6 +2325,8 @@ function classificarNbs(cod, item){
       f.avisos.push("O item 25.03 é plano ou convênio funerário, que segue o regime específico dos planos de assistência à saúde (LC 214/2025, art. 236), com alíquota reduzida em 60% (art. 237). A simulação parte desse regime. A redução do Anexo III (item 30) fica como opção para quem presta o serviço funerário em si, e não o plano."); }
     f.avisos.push("Documento fiscal: na NFS-e, o "+p78[1]+" sai com o cClassTrib "+p78[0]+", que só informa a operação. O imposto é apurado na Declaração de Regimes Específicos (DeRE), com o cClassTrib "+o78.ccl+", que a tabela oficial não aceita na NFS-e. Confira a obrigação com a Amcont.");
   }
+  if (item === "16.02" && /^1050[12]/.test(cod))
+    f.avisos.push("Este cálculo vale para o frete dentro do município, que paga ISS. O frete entre municípios ou entre estados paga ICMS (LC 87/1996, art. 2º, II) e não é simulado aqui: use o Simulador da empresa, atividade Transporte de cargas.");
   if (cod === "123030000" && item === "04.17")
     f.avisos.push("O Anexo III da LC 214/2025 (item 27) dá a redução de 60% aos serviços da posição NBS 1.2302 (cuidado e assistência a idosos e pessoas com deficiência em unidades de acolhimento). Este código é da posição 1.2303 e não consta do anexo: tributação integral. Se o serviço prestado for o da posição 1.2302, escolha o NBS correspondente. A calculadora da Receita Federal aplica 60% também a este código.");
   if (item === "03.03" && f.opcoes.some(o=>o.ccl === "200027"))
@@ -3620,9 +3660,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.54";
+window.AMCONT_VERSAO="2026.8.57";
 (function(){
-  var VT="Versão 2026.8.54, de 11/12/2026 21:39. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.57, de 12/12/2026 00:11. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
