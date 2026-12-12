@@ -902,7 +902,7 @@ body:has(#prem.passos:not([data-passo="4"])) #duo-d>#faixa-ano{display:none!impo
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.53",
+ "versaoDados": "2026.8.54",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -2194,6 +2194,9 @@ function classificarNcm(cod){
   return f;
 }
 const REG_ESPECIFICO = /^(20004[6-9]|20005[01]|01)/;
+// R78-01: cClassTrib aceitos na NFS-e e na DeRE, pela tabela oficial publicada em 30/10/2026 (IT 2025.002 v1.71)
+const CCL_NFSE = new Set(["000001", "000006", "010001", "010002", "011003", "200001", "200004", "200005", "200006", "200007", "200008", "200016", "200017", "200019", "200020", "200021", "200025", "200026", "200027", "200028", "200029", "200030", "200031", "200037", "200038", "200039", "200040", "200041", "200042", "200043", "200044", "200045", "200046", "200048", "200051", "200052", "200054", "200055", "200056", "221001", "400001", "410001", "410003", "410004", "410005", "410006", "410007", "410008", "410009", "410010", "410012", "410014", "410015", "410026", "410027", "410033", "410035", "410999", "515001", "550016", "550022", "800001", "800002", "811001", "811002", "811003", "820001", "820002", "820003", "820004", "820006", "820007", "820009"]), CCL_DERE = new Set(["010001", "010002", "011001", "011002", "011004", "011005", "200017", "200018", "200019", "410003", "410010", "410018", "410026"]);
+const PLANO_DERE = {"011001":["820002","plano de assistência funerária"], "011002":["820001","plano de assistência à saúde"], "011005":["820003","plano de assistência à saúde de animais domésticos"]};
 function classificarNbs(cod, item){
   const e = DB.nbs[cod], idx0 = NBSIDX.get(cod);
   const doItem = (item && idx0) ? idx0.itens.filter(x=>x.i === item) : [];
@@ -2277,6 +2280,12 @@ function classificarNbs(cod, item){
       "04.15":"Se a psicanálise for feita por psicólogo, o serviço cabe no item 04.16 (NBS 1.2301.98.00, serviços de psicologia, Anexo III, item 17), com a redução de 60%; se feita por médico psiquiatra, no item 04.01 (NBS 1.2301.22.00, item 8)."};
     if (residuo && PROF70[item]) f.avisos.push(PROF70[item] + " A correlação oficial deste item com o NBS 1.2301.99.00 não admite o código da profissão: para usar a redução, a nota sai com o item e o NBS da profissão. Confirme com a Amcont o enquadramento do prestador.");
     f.msg = "Há mais de um tratamento possível para este serviço. A redução depende de quem presta, de quem contrata e da natureza da operação. Marque a opção que corresponde ao caso.";
+  }
+  const i78 = f.opcoes.findIndex(o=>PLANO_DERE[o.ccl]);
+  if (i78 >= 0){ const o78 = f.opcoes[i78], p78 = PLANO_DERE[o78.ccl];
+    if (item === "25.03" && doItem.length){ f.sel = i78;
+      f.avisos.push("O item 25.03 é plano ou convênio funerário, que segue o regime específico dos planos de assistência à saúde (LC 214/2025, art. 236), com alíquota reduzida em 60% (art. 237). A simulação parte desse regime. A redução do Anexo III (item 30) fica como opção para quem presta o serviço funerário em si, e não o plano."); }
+    f.avisos.push("Documento fiscal: na NFS-e, o "+p78[1]+" sai com o cClassTrib "+p78[0]+", que só informa a operação. O imposto é apurado na Declaração de Regimes Específicos (DeRE), com o cClassTrib "+o78.ccl+", que a tabela oficial não aceita na NFS-e. Confira a obrigação com a Amcont.");
   }
   if (cod === "123030000" && item === "04.17")
     f.avisos.push("O Anexo III da LC 214/2025 (item 27) dá a redução de 60% aos serviços da posição NBS 1.2302 (cuidado e assistência a idosos e pessoas com deficiência em unidades de acolhimento). Este código é da posição 1.2303 e não consta do anexo: tributação integral. Se o serviço prestado for o da posição 1.2302, escolha o NBS correspondente. A calculadora da Receita Federal aplica 60% também a este código.");
@@ -3611,9 +3620,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.53";
+window.AMCONT_VERSAO="2026.8.54";
 (function(){
-  var VT="Versão 2026.8.53, de 11/12/2026 19:52. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.54, de 11/12/2026 21:39. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
