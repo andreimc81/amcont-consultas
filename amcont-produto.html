@@ -930,7 +930,7 @@ table.todos,table.cq{font-size:12.5px}
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.58",
+ "versaoDados": "2026.8.59",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -1944,18 +1944,22 @@ function idxPal(t){ return " " + semAcento(String(t||"")).split(/[^a-z0-9]+/).fi
 function palavrasBusca(q){ return semAcento(q).split(/[^a-z0-9]+/).filter(w=>w.length > 1 && !PAL_FORA.has(w) && !/^\d+$/.test(w)).map(w=>PAL_SIN[w] || raizPal(w)); }
 function casaPal(idx, ps){ return ps.length > 0 && ps.every(p=>idx.includes(" "+p)); }
 function paiNcm(i){ return NCM.pais && NCM.pi ? (NCM.pais[NCM.pi[i]] || "") : ""; }
+/* R83-01: código digitado em qualquer parte, com ou sem ponto */
+function soCodigo(q){ return /^[\d.,\s\/-]+$/.test(q) ? q.replace(/\D/g,"") : ""; }
+function casaParte(idx, ps){ return ps.length > 0 && ps.every(p=>p.length > 2 && idx.includes(p)); }
 let NCM_IDX = null;
 function buscarNcm(q){
   q = q.trim();
   if (q.length < 3) return [];
   const so = q.replace(/\D/g,""), ps = palavrasBusca(q), fr = semAcento(q);
   if (!NCM_IDX){ const ip = (NCM.pais || []).map(idxPal); NCM_IDX = NCM.itens.map((x, i)=>(NCM.pi ? ip[NCM.pi[i]] || "" : "") + idxPal(x[1])); }
-  const a = [], b = [];
+  const a = [], b = [], c = [], cq = soCodigo(q);
   NCM.itens.forEach(([cod, desc], i)=>{
     if (so.length >= 3 && cod.startsWith(so)){ a.push([cod, desc, paiNcm(i)]); return; }
     if (casaPal(NCM_IDX[i], ps)) (semAcento(paiNcm(i)+" "+desc).includes(fr) ? a : b).push([cod, desc, paiNcm(i)]);
+    else if (cq.length >= 3 ? cod.includes(cq) : casaParte(NCM_IDX[i], ps)) c.push([cod, desc, paiNcm(i)]);
   });
-  return a.concat(b).slice(0,40);
+  return (cq ? a.concat(c) : a.length || b.length ? a.concat(b) : c).slice(0,40);
 }
 function fmtNcm(c){ return c.slice(0,4)+"."+c.slice(4,6)+"."+c.slice(6); }
 function fmtNbs(c){ return c[0]+"."+c.slice(1,5)+"."+c.slice(5,7)+"."+c.slice(7); }
@@ -1996,13 +2000,16 @@ function itemLc(q){
 }
 function buscarItens(q){
   const t = semAcento(q.trim()); if (t.length < 2) return [];
-  const ex = itemLc(q); if (ex) return [LCMAP.get(ex.item)];
-  const m = /^(\d{1,2})[.,]?(\d?)$/.exec(t);
-  if (m){ const g = m[1].padStart(2,"0");
-    return DB.lc.filter(x=>x.i.startsWith(g+"."+m[2]) || (m[1].length === 2 && m[2] === "" && x.i.startsWith(m[1]))).slice(0,12); }
-  if (/^[\d.\s]+$/.test(t) || t.length < 3) return [];
-  const ps = palavrasBusca(q);
-  return DB.lc.filter(x=>casaPal(idxPal(x.d), ps)).slice(0,12);
+  const so = soCodigo(t);
+  if (so){
+    const ex = itemLc(q), m = /^(\d{1,2})[.,]?(\d?)$/.exec(t), pre = m ? m[1].padStart(2,"0")+"."+m[2] : null;
+    const ordem = x=>{ const c = x.i.replace(/\D/g,"");
+      return ex && x.i === ex.item ? 0 : (pre && x.i.startsWith(pre)) || c.startsWith(so) ? 1 : so.length > 1 && c.includes(so) ? 2 : 9; };
+    return DB.lc.map(x=>[ordem(x), x]).filter(x=>x[0] < 9).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,30);
+  }
+  if (t.length < 3) return [];
+  const ps = palavrasBusca(q), r = DB.lc.filter(x=>casaPal(idxPal(x.d), ps));
+  return (r.length ? r : DB.lc.filter(x=>casaParte(idxPal(x.d), ps))).slice(0,30);
 }
 function resumoNbs(cod, item){
   const f = classificarNbs(cod, item), o = f.opcoes[f.sel];
@@ -2058,6 +2065,12 @@ function buscarNbs(q){
     if ((so.length >= 3 && cod.startsWith(so)) || (so.length < 3 && casaPal(idxPal(v.desc), ps)))
       add(cod, v.itens.length ? v.itens[0].i : "");
   }
+  const cq = soCodigo(t);
+  if (cq.length >= 3){
+    for (const it of DB.lc) if (it.i.replace(/\D/g,"").startsWith(cq)) for (const [cod] of it.n) add(cod, it.i);
+    for (const [cod, v] of NBSIDX) if (cod.includes(cq)) add(cod, v.itens.length ? v.itens[0].i : "");
+  } else if (!cq && !out.length)
+    for (const [cod, v] of NBSIDX) if (casaParte(idxPal(v.desc), ps)) add(cod, v.itens.length ? v.itens[0].i : "");
   return out;
 }
 
@@ -3461,8 +3474,8 @@ function iniciar(){
   });
   $("#ficha").addEventListener("input", e=>{
     if (e.target.id !== "lcp-f") return;
-    const q = semAcento(e.target.value.trim());
-    $$("#ficha .lcp label").forEach(l=>{ l.style.display = !q || l.dataset.t.includes(q) ? "" : "none"; });
+    const q = semAcento(e.target.value.trim()), cq = soCodigo(q);
+    $$("#ficha .lcp label").forEach(l=>{ l.style.display = !q || l.dataset.t.includes(q) || (cq && l.dataset.nbs.includes(cq)) ? "" : "none"; });
   });
   $("#b-cq-salvar").addEventListener("click", ()=>$("#b-salvar").click());
   $("#b-cq-abrir").addEventListener("click", ()=>$("#arquivo").click());
@@ -3660,9 +3673,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.58";
+window.AMCONT_VERSAO="2026.8.59";
 (function(){
-  var VT="Versão 2026.8.58, de 12/12/2026 16:38. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.59, de 13/12/2026 09:34. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
