@@ -70,7 +70,7 @@ select{font-family:"Arial";font-size:14px}
 .faixa-ano .anos button{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);padding:7px 2px;font:500 13px "Arial"}
 .faixa-ano .anos button:hover{border-color:#fff}
 .faixa-ano .anos button[aria-pressed=true]{background:#fff;color:var(--petroleo);border-color:#fff;font-weight:700}
-.faixa-ano .dica{margin:6px 0 0;color:#CFE0E4;font-size:12.5px}
+.faixa-ano .dica{display:none}
 #aviso-aliq{margin-top:8px;padding:7px 10px;background:#FBEDE7;border-left:3px solid var(--carimbo);font-size:12.5px;color:var(--tinta);line-height:1.4}
 #aviso-aliq a{color:var(--petroleo)}
 #aviso-aliq[hidden]{display:none}
@@ -152,7 +152,7 @@ body.ent-pend:has(#prem.passos) #ent-aviso{display:flex;gap:14px;align-items:cen
 #prem.fechado #prem-res{display:block}
 #prem.fechado #prem-cab h3{flex:0 0 auto}
 #prem.fechado #prem-cab{margin-bottom:8px}
-#abas{display:flex;gap:2px;border-bottom:2px solid var(--petroleo);margin-bottom:14px;position:sticky;top:calc(var(--hh,120px) + var(--hb,0px));background:var(--via);z-index:30;padding-top:6px;overflow:hidden}
+#abas{display:flex;gap:2px;border-bottom:2px solid var(--petroleo);margin-bottom:14px;position:sticky;top:calc(var(--hh,120px) + var(--hb,0px) + var(--hf,0px));background:var(--via);z-index:30;padding-top:6px;overflow:hidden}
 #abas button{flex:1 1 auto;min-width:0;border:0;background:transparent;padding:10px 6px;font:500 13.5px "Arial";color:var(--petroleo-2);cursor:pointer;border-radius:4px 4px 0 0;white-space:nowrap;text-align:center}
 body.modo-compra #b-aliq,body.em-consulta #b-aliq{display:none}
 @media(max-width:1180px){#abas button{white-space:normal;line-height:1.2;font-size:12.5px}#abas button .n{display:none}}
@@ -516,7 +516,8 @@ body[data-passo="1"] #cards,body[data-passo="2"] #cards,body[data-passo="1"] #ab
  #abas button{text-align:left;padding:8px;border:1px solid var(--linha);border-radius:4px;white-space:normal;line-height:1.25}
 }
 /* R65-01 */
-body[data-passo="2"] #et-nav [data-etapa="3"]{display:none}
+#etapas #et-nav [data-etapa].forte,#et-nav .btn.forte{background:#2E7D32!important;color:#fff!important;border-color:#2E7D32!important}
+#etapas #et-nav [data-etapa].forte:hover,#et-nav .btn.forte:hover{background:#256628!important}
 #ficha .fprog-nav{display:none}
 @media(min-width:1001px){
  #prem.passos[data-passo="3"] #prem-grid .bloco:has(#c-dupla){grid-auto-flow:row dense}
@@ -545,7 +546,7 @@ header{padding:20px 0 18px!important}
 header .logo-hd{height:44px!important}
 header .hd-t{font-size:20px}
 #duo-e:empty{display:none}
-#duo-d>#faixa-ano{background:#fff;border:1px solid #D6E8EB;border-radius:8px;margin:0 0 12px;padding:10px 0}
+#duo-d>#faixa-ano{position:sticky;top:calc(var(--hh,120px) + var(--hb,0px));z-index:31;background:#fff;border:1px solid #D6E8EB;border-radius:8px;margin:0 0 12px;padding:10px 0}
 #duo-d>#faixa-ano .wrap{max-width:none;padding:0 14px}
 #duo-d>#faixa-ano .fa-rot{color:#36717F}
 #duo-d>#faixa-ano .anos button{background:#fff;color:#2A5F6B;border:1px solid #4A8FA0}
@@ -930,7 +931,7 @@ table.todos,table.cq{font-size:12.5px}
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.62",
+ "versaoDados": "2026.8.64",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -3149,7 +3150,9 @@ function resumoFiscal(){
   r.innerHTML = `<div><b>${FICHA.fmt}</b> ${FICHA.desc ? "· " + FICHA.desc : ""}<br>IBS e CBS: <b>${red}</b> · CST ${o.cst || ""} · cClassTrib ${o.ccl || ""}`
     + (ic ? `<br>${ic.textContent.trim().split("·")[0]}` : "") + `</div><button type="button" class="btn" data-etapa="2">Alterar respostas</button>`;
 }
-function ajustarAbas(){ const h = document.querySelector("header"), b = $("#barra-topo"); if (h) document.documentElement.style.setProperty("--hh", h.offsetHeight + "px");
+function ajustarAbas(){ const h = document.querySelector("header"), b = $("#barra-topo");
+  { const fa = $("#faixa-ano"), fx = fa && fa.parentElement && fa.parentElement.id === "duo-d" && fa.offsetHeight > 0;
+    document.documentElement.style.setProperty("--hf", fx ? (fa.offsetHeight + 12) + "px" : "0px"); } if (h) document.documentElement.style.setProperty("--hh", h.offsetHeight + "px");
   if (b) document.documentElement.style.setProperty("--hb", b.offsetHeight + "px"); }
 function navPos(o){
   { let av = $("#aviso-cod"); const ab = $("#abas");
@@ -3718,9 +3721,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.62";
+window.AMCONT_VERSAO="2026.8.64";
 (function(){
-  var VT="Versão 2026.8.62, de 14/12/2026 12:15. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.64, de 14/12/2026 14:04. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
