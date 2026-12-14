@@ -930,7 +930,7 @@ table.todos,table.cq{font-size:12.5px}
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.61",
+ "versaoDados": "2026.8.62",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -2557,7 +2557,7 @@ function selecionarCodigo(cod, manter, item){
   LCP = null;
   FICHA = TIPO === "produto" ? classificarNcm(cod) : classificarNbs(cod, item);
   FICHA.sc = (TIPO === "produto" && FICHA.cor !== "cinza") ? icmsSC(cod) : null;
-  FICHA.scCod = cod; FICHA.scResp = {}; FICHA.scRes = null;
+  FICHA.scCod = cod; FICHA.scResp = {}; FICHA.scRes = null; FICHA.lcItem = item || null;
   FICHA.scQ = FICHA.sc ? perguntasSC(cod) : null;
   if (FICHA.scQ && !FICHA.scQ.length){ FICHA.scRes = resolverSC(cod, {}); }
   // alíquota de SC definida só pelo NCM (12% da lista ou 25%): já entra no campo, para não vender com 17% por engano
@@ -2579,7 +2579,15 @@ function descCodigo(){
   d.hidden = false;
   d.innerHTML = `<span class="ed-cod">${esc(FICHA.fmt || FICHA.cod || "")}</span> ${esc(FICHA.desc || "Descrição não encontrada na tabela")}`;
 }
-function desenharFicha(){ desenharFicha0(); passosFicha(); marcarEntrevista(); descCodigo(); }
+function botaoTrocarNbs(){
+  const el = $("#ficha"), it = (TIPO === "servico" && FICHA && FICHA.lcItem) ? LCMAP.get(FICHA.lcItem) : null;
+  if (!el || !it || it.n.length < 2) return;
+  const b = document.createElement("button"); b.type = "button"; b.id = "trocar-nbs"; b.style.cssText = "display:block;margin:8px 0 4px;padding:8px 14px;min-height:40px;background:#fff;color:#2A5F6B;border:1px solid #2A5F6B;border-radius:4px;font:inherit;cursor:pointer";
+  b.textContent = "Trocar o NBS (item " + it.i + ", " + it.n.length + " códigos)";
+  b.addEventListener("click", ()=>selecionarItem(it.i));
+  const t = el.querySelector(".f-desc") || el.querySelector(".f-top"); if (t) t.after(b); else el.prepend(b);
+}
+function desenharFicha(){ desenharFicha0(); botaoTrocarNbs(); passosFicha(); marcarEntrevista(); descCodigo(); }
 function desenharFicha0(){
   const el = $("#ficha"), f = FICHA;
   if (!f && LCP && TIPO === "servico"){ desenharPainelLc(el); return; }
@@ -3710,9 +3718,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.61";
+window.AMCONT_VERSAO="2026.8.62";
 (function(){
-  var VT="Versão 2026.8.61, de 14/12/2026 09:27. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.62, de 14/12/2026 12:15. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
