@@ -930,7 +930,7 @@ table.todos,table.cq{font-size:12.5px}
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.59",
+ "versaoDados": "2026.8.60",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -1067,6 +1067,16 @@ table.todos,table.cq{font-size:12.5px}
    "presCsll": 0.12,
    "redSaida": 0.6,
    "dica": "Equiparação hospitalar reduz a presunção de 32% para 8% e 12%. Exige sociedade empresária e atendimento às normas da Anvisa."
+  },
+  {
+   "id": "aluguel",
+   "nome": "Renda de aluguel de imóveis",
+   "imposto": "ISS",
+   "ipi": false,
+   "presIrpj": 0.32,
+   "presCsll": 0.32,
+   "redSaida": 0.0,
+   "dica": "Aluguel de imóveis tem presunção de 32% para IRPJ e CSLL. Escolha o item 99.03 da LC 116: a locação não paga ISS e tem redução de 70% na CBS e no IBS (LC 214/2025, art. 261). O redutor social por imóvel não é simulado aqui."
   },
   {
    "id": "combustivel",
@@ -3601,7 +3611,7 @@ function telaConsulta(abrir){
   $("#tela-consulta").hidden = !abrir; document.querySelector(".grade").hidden = abrir; document.body.classList.toggle("em-consulta", !!abrir);
   $("#b-consulta").textContent = abrir ? "Voltar à simulação de preço" : "Consultar tributação por código";
 }
-const SETORES_TIPO = {produto:["comercio","industria","combustivel"], servico:["servicos","hospitalar","carga","passageiros"]};
+const SETORES_TIPO = {produto:["comercio","industria","combustivel"], servico:["servicos","hospitalar","carga","passageiros","aluguel"]};
 function preencherSetores(){
   const lista = SETORES_TIPO[TIPO] || SETORES_TIPO.produto, atual = $("#setor").value;
   $("#setor").innerHTML = P.atividades.filter(a=>lista.includes(a.id)).map(a=>`<option value="${a.id}">${a.nome}</option>`).join("");
@@ -3673,9 +3683,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.59";
+window.AMCONT_VERSAO="2026.8.60";
 (function(){
-  var VT="Versão 2026.8.59, de 13/12/2026 09:34. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.60, de 14/12/2026 08:49. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
