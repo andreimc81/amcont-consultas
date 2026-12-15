@@ -626,6 +626,18 @@ table.todos,table.cq{font-size:12.5px}
 #linha-opc>.op-item[hidden]{display:none}
 #prem.passos[data-passo="3"] #prem-grid #linha-opc{grid-column:1/-1;order:9;margin-top:4px}
 #prem.passos[data-passo="3"] #prem-grid .bloco:has(#c-dupla)>.campo:last-child{grid-row:auto}
+/* R91-01 */
+@media(min-width:1001px){
+ #prem.passos[data-passo="1"] #prem-grid{grid-auto-flow:row dense;row-gap:0}
+ #prem.passos[data-passo="1"] #prem-grid>[data-et="1"],
+ #prem.passos[data-passo="1"] #prem-grid>[data-et="1"]>.bloco{display:contents}
+ #prem.passos[data-passo="1"] #prem-grid>[data-et="1"]:nth-child(1)>.bloco>*,
+ #prem.passos[data-passo="1"] #prem-grid #b-base>*{grid-column:1}
+ #prem.passos[data-passo="1"] #prem-grid>[data-et="1"]:nth-child(2)>.bloco:first-child>*{grid-column:2}
+ #prem.passos[data-passo="1"] #prem-grid .bloco-tit{margin-bottom:14px}
+ #prem.passos[data-passo="1"] #prem-grid #et-desc{grid-column:1/-1;justify-self:start;width:calc(50% - 11px);box-sizing:border-box}
+}
+#duo-d>#faixa-ano{margin-bottom:0}
 .logo-gate{display:block;height:58px;margin-bottom:18px;filter:brightness(0) invert(1)}
 .logo-hd{height:32px;align-self:center;filter:brightness(0) invert(1)}
 @media print{header{background:#fff!important;color:#10242A!important;border-bottom:2px solid #2A5F6B}.logo-hd{filter:none}header .sub,header .lei{color:#2A5F6B!important}}
@@ -857,12 +869,12 @@ table.todos,table.cq{font-size:12.5px}
         </div>
         <div class="campo" id="linha-opc">
         <div class="op-item" id="c-dupla">
-          <label><input type="checkbox" id="difal-dupla" checked style="width:auto;margin-right:7px">
+          <label><input type="checkbox" id="difal-dupla" style="width:auto;margin-right:7px">
             DIFAL com base dupla</label>
           <p class="dica">Base dupla: o DIFAL é calculado sobre uma base que embute a alíquota interna do estado de destino, o que o torna maior. Muitos estados adotam; confirme a regra da UF.</p>
         </div>
         <div class="op-item" id="c-lucro">
-          <label><input type="checkbox" id="inc-lucro" checked style="width:auto;margin-right:7px">
+          <label><input type="checkbox" id="inc-lucro" style="width:auto;margin-right:7px">
             Incluir IRPJ e CSLL do Lucro Presumido</label>
           <p class="dica">IRPJ e CSLL são impostos sobre o lucro, não sobre o consumo: não aparecem destacados na nota fiscal. No Lucro Presumido incidem sobre a receita, por isso entram no cálculo do preço que cobre os custos. Desmarque para ver o preço sem eles.</p>
         </div>
@@ -946,7 +958,7 @@ table.todos,table.cq{font-size:12.5px}
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.66",
+ "versaoDados": "2026.8.68",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -3167,7 +3179,7 @@ function resumoFiscal(){
 }
 function ajustarAbas(){ const h = document.querySelector("header"), b = $("#barra-topo");
   { const fa = $("#faixa-ano"), fx = fa && fa.parentElement && fa.parentElement.id === "duo-d" && fa.offsetHeight > 0;
-    document.documentElement.style.setProperty("--hf", fx ? (fa.offsetHeight + 12) + "px" : "0px"); } if (h) document.documentElement.style.setProperty("--hh", h.offsetHeight + "px");
+    document.documentElement.style.setProperty("--hf", fx ? fa.offsetHeight + "px" : "0px"); } if (h) document.documentElement.style.setProperty("--hh", h.offsetHeight + "px");
   if (b) document.documentElement.style.setProperty("--hb", b.offsetHeight + "px"); }
 function navPos(o){
   { let av = $("#aviso-cod"); const ab = $("#abas");
@@ -3736,9 +3748,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.66";
+window.AMCONT_VERSAO="2026.8.68";
 (function(){
-  var VT="Versão 2026.8.66, de 15/12/2026 13:20. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.68, de 15/12/2026 14:19. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
