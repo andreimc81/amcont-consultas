@@ -617,6 +617,15 @@ table.todos,table.cq{font-size:12.5px}
 #b-alterar{display:inline-block;padding:13px 0}
 #b-consultar{min-height:44px}
 }
+/* R89-01 */
+#linha-opc{display:flex;gap:10px 18px;align-items:flex-start}
+#linha-opc>.op-item{flex:1 1 0;min-width:0;position:relative}
+@media(max-width:700px){#linha-opc{flex-direction:column}#linha-opc>.op-item{flex:none;width:100%}}
+#linha-opc>.op-item.reg-oculto{display:none}
+#prem-grid #linha-opc>#c-dupla{margin-top:0}
+#linha-opc>.op-item[hidden]{display:none}
+#prem.passos[data-passo="3"] #prem-grid #linha-opc{grid-column:1/-1;order:9;margin-top:4px}
+#prem.passos[data-passo="3"] #prem-grid .bloco:has(#c-dupla)>.campo:last-child{grid-row:auto}
 .logo-gate{display:block;height:58px;margin-bottom:18px;filter:brightness(0) invert(1)}
 .logo-hd{height:32px;align-self:center;filter:brightness(0) invert(1)}
 @media print{header{background:#fff!important;color:#10242A!important;border-bottom:2px solid #2A5F6B}.logo-hd{filter:none}header .sub,header .lei{color:#2A5F6B!important}}
@@ -846,10 +855,22 @@ table.todos,table.cq{font-size:12.5px}
           </div>
           <p class="dica" id="dica-dest"></p>
         </div>
-        <div class="campo" id="c-dupla">
+        <div class="campo" id="linha-opc">
+        <div class="op-item" id="c-dupla">
           <label><input type="checkbox" id="difal-dupla" checked style="width:auto;margin-right:7px">
             DIFAL com base dupla</label>
           <p class="dica">Base dupla: o DIFAL é calculado sobre uma base que embute a alíquota interna do estado de destino, o que o torna maior. Muitos estados adotam; confirme a regra da UF.</p>
+        </div>
+        <div class="op-item" id="c-lucro">
+          <label><input type="checkbox" id="inc-lucro" checked style="width:auto;margin-right:7px">
+            Incluir IRPJ e CSLL do Lucro Presumido</label>
+          <p class="dica">IRPJ e CSLL são impostos sobre o lucro, não sobre o consumo: não aparecem destacados na nota fiscal. No Lucro Presumido incidem sobre a receita, por isso entram no cálculo do preço que cobre os custos. Desmarque para ver o preço sem eles.</p>
+        </div>
+        <div class="op-item" id="c-lc224">
+          <label><input type="checkbox" id="lc224" style="width:auto;margin-right:7px">
+            Receita anual acima de R$ 5 milhões</label>
+          <p class="dica">Afeta só IRPJ e CSLL, que não aparecem destacados na nota. A LC 224/2025 acresce 10% aos percentuais de presunção sobre a receita que excede R$ 5 milhões no ano (8% passa a 8,8%). A LC 239/2026 eleva o acréscimo para 20% a partir de 2027 (8% passa a 9,6%). A simulação aplica o acréscimo sobre toda a receita quando a caixa está marcada. Há decisões judiciais suspendendo a regra.</p>
+        </div>
         </div>
         <div class="campo">
           <label for="pc-hoje">PIS e COFINS hoje nesta venda</label>
@@ -862,12 +883,6 @@ table.todos,table.cq{font-size:12.5px}
             <option value="isento">Isento, suspenso ou sem incidência</option>
           </select>
           <p class="dica" id="dica-pc" style="margin-bottom:11px"></p>
-          <label><input type="checkbox" id="inc-lucro" checked style="width:auto;margin-right:7px">
-            Incluir IRPJ e CSLL do Lucro Presumido</label>
-          <p class="dica">No Lucro Presumido eles incidem sobre a receita, então entram no fluxo de caixa da venda.</p>
-          <label style="margin-top:9px"><input type="checkbox" id="lc224" style="width:auto;margin-right:7px">
-            Receita anual acima de R$ 5 milhões</label>
-          <p class="dica">A LC 224/2025 acresce 10% aos percentuais de presunção sobre a receita que excede R$ 5 milhões no ano (8% passa a 8,8%). A LC 239/2026 eleva o acréscimo para 20% a partir de 2027 (8% passa a 9,6%). A simulação aplica o acréscimo sobre toda a receita quando a caixa está marcada. Há decisões judiciais suspendendo a regra.</p>
         </div>
       </div>
     </section>
@@ -931,7 +946,7 @@ table.todos,table.cq{font-size:12.5px}
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.64",
+ "versaoDados": "2026.8.65",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -3163,7 +3178,7 @@ function navPos(o){
   if (sv && hd && !sv.classList.contains("no-topo")){ sv.classList.add("no-topo"); sv.textContent = sv.textContent.replace(/, de .*$/, ""); hd.appendChild(sv); }
   { const reg = $("#regime").value, compra = MODO === "compra", oc = (el, c)=>{ if (el) el.classList.toggle("reg-oculto", !!c); };
     oc($("#c-setor"), reg !== "presumido");
-    [$("#inc-lucro"), $("#lc224")].forEach(x=>{ const l = x.closest("label"); oc(l, reg !== "presumido"); oc(l.nextElementSibling, reg !== "presumido"); });
+    [$("#inc-lucro"), $("#lc224")].forEach(x=>{ const l = x.closest("label"); oc(l, reg !== "presumido"); oc(l.nextElementSibling, reg !== "presumido"); oc(x.closest(".op-item"), reg !== "presumido"); });
     oc($("#c-snop"), reg !== "simples");
     { const snv = reg === "simples" && !compra;
       { const lb = document.querySelector('label[for="base-sem"]'); if (lb) (lb.querySelector(".lt") || lb).textContent = snv ? "CBS e IBS na base do ICMS da compra?" : "CBS e IBS na base do ICMS e do ISS?"; }
@@ -3721,9 +3736,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.64";
+window.AMCONT_VERSAO="2026.8.65";
 (function(){
-  var VT="Versão 2026.8.64, de 14/12/2026 14:04. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.65, de 15/12/2026 08:50. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
