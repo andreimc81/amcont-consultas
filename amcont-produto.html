@@ -958,7 +958,7 @@ table.todos,table.cq{font-size:12.5px}
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.69",
+ "versaoDados": "2026.8.70",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -3504,6 +3504,19 @@ function avisar(m,t){ const a=$("#aviso"); a.textContent=m; a.className=t;
 { const _cN = classificarNcm, _cB = classificarNbs;
   classificarNcm = function(c){ return normCcl(_cN(c)); };
   classificarNbs = function(c, it){ return normCcl(_cB(c, it)); }; }
+const VEDA_200034 = new Set("07095100 07095200 07095300 07095400 07095500 07095600 07095900 07108000 08021100 08021200 08022100 08023100 08023200 08024100 08025100 08026100 08027000 08028000 08029100 08029900 08031000 08039000 08041010 08041020 08042010 08042020 08043000 08044000 08045010 08045020 08045030 08051000 08052100 08052200 08052900 08054000 08055000 08059000 08061000 08062000 08111000 08112000 08119000 11029000".split(" "));
+const AVISO_200034 = "Atenção: a tabela oficial de cClassTrib (Portal da Conformidade Fácil, SVRS) veda o código 200034 para este NCM, porque há produto do mesmo código no Anexo I ou no Anexo XV. A LC 214/2025 ressalva só o produto listado, mas a nota com 200034 pode ser rejeitada. Use só com orientação do contador.";
+{ const _cN2 = classificarNcm;
+  classificarNcm = function(c){
+    const f = _cN2(c);
+    if (!VEDA_200034.has(c) || !f.opcoes.some(o=>o.ccl === "200034")) return f;
+    f.opcoes = f.opcoes.map(o=> o.ccl === "200034" ? Object.assign({}, o, {cond:(o.cond ? o.cond + " | " : "") + AVISO_200034}) : o);
+    if (f.opcoes[f.sel] && f.opcoes[f.sel].ccl === "200034"){
+      const i = f.opcoes.findIndex(o=>o.ccl === "000001");
+      if (i >= 0){ f.opcoes[i] = Object.assign({}, f.opcoes[i], {rot:"Tributação integral: partida, porque a tabela oficial veda o 200034 para este NCM", base:"Sem benefício aplicado: tributação integral até a tabela oficial admitir o 200034 para este NCM"}); f.sel = i; f.selo = "Conferir"; }
+    }
+    f.avisos = (f.avisos || []).concat([AVISO_200034]);
+    return f; }; }
 function iniciar(){
   $("#uf-dest").innerHTML = `<option value="SC">Dentro de Santa Catarina</option>`
     + Object.keys(UFS).sort().map(u=>`<option value="${u}">${UFS[u][2]} (${u}), interestadual de ${UF7.includes(u)?"7%":"12%"}</option>`).join("");
@@ -3753,9 +3766,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.69";
+window.AMCONT_VERSAO="2026.8.70";
 (function(){
-  var VT="Versão 2026.8.69, de 15/12/2026 21:15. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.70, de 16/12/2026 12:29. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
