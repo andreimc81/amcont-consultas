@@ -958,7 +958,7 @@ table.todos,table.cq{font-size:12.5px}
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.68",
+ "versaoDados": "2026.8.69",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -2162,6 +2162,11 @@ function perguntaAlimento(cod){
   if (/^0406(1010|1090|2000|9010|9020|9030)$/.test(cod)) return {perg:"Que queijo é? A alíquota zero vale só para os tipos que a lei nomeia; o mesmo código reúne outros queijos.",
     nao:"Outro queijo. Ex.: gorgonzola, brie, camembert, cheddar, gouda, emental, cream cheese, queijo colonial",
     sim:[["Mozarela, minas, prato, coalho, ricota, requeijão, provolone, parmesão, queijo fresco (não maturado) ou queijo do reino", 1, z, "LC 214/2025, Anexo I, item 21", "Vale o tipo do queijo escrito no rótulo."]]};
+  if (cod === "11029000") return {perg:"Que farinha é? Só a farinha de aveia tem alíquota zero (Cesta Básica); as demais farinhas deste código (arroz, centeio, cevada) têm redução de 60%.",
+    nao:"Uso não alimentar, fora dos casos listados. Ex.: farinha para uso industrial não alimentar, ração para cães e gatos",
+    sim:[["Farinha de aveia", 1, z, "LC 214/2025, Anexo I, item 18", "Só a farinha de aveia."],
+         ["Outra farinha para alimentação humana. Ex.: farinha de arroz, de centeio, de cevada", 0.6, s, "LC 214/2025, art. 135 e Anexo VII, item 4", "A farinha de aveia fica no Anexo I, com alíquota zero."],
+         ["Para ração ou alimentação de animais de criação (gado, aves, suínos, peixes). Não vale para cães, gatos e outros animais domésticos", 0.6, "200038", "LC 214/2025, art. 138 e Anexo IX, item 19", "Se quem compra é empresa do regime regular ou produtor rural ligado a crédito presumido, o imposto pode ficar diferido (art. 138, § 2º)."]]};
   if (/^2009/.test(cod)) return {perg:"O suco tem açúcar, adoçante ou conservante? Só o suco natural, sem nenhum deles, tem redução de 60%.",
     nao:"Suco com açúcar, adoçante ou conservante. Ex.: suco adoçado, suco concentrado com conservante, suco light com adoçante",
     sim:[["Suco natural, sem açúcar, sem adoçante e sem conservante. Ex.: suco integral de uva, suco de laranja só espremido e pasteurizado", 0.6, s, "LC 214/2025, Anexo VII, item 10", "Confira a lista de ingredientes: não pode ter açúcar, adoçante nem conservante."]]};
@@ -3748,9 +3753,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.68";
+window.AMCONT_VERSAO="2026.8.69";
 (function(){
-  var VT="Versão 2026.8.68, de 15/12/2026 14:19. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.69, de 15/12/2026 21:15. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
