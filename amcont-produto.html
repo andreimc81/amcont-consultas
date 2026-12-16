@@ -958,7 +958,7 @@ table.todos,table.cq{font-size:12.5px}
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.70",
+ "versaoDados": "2026.8.71",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -3097,7 +3097,7 @@ function passosFicha(){
     if (iI >= 0){ const qs = [...passos[0].querySelectorAll(".scq")], qv = qs.find(q=>/^Para quem/i.test(q.textContent.trim()));
       if (qv && qs[0] !== qv) qs[0].before(qv); } }
   FNPASSOS = Math.max(1, passos.length);
-  if (passos.length < 2) return;
+  if (passos.length < 2){ FPASSO = 0; if (passos[0]) passos[0].classList.add("on"); return; }
   const nome = p=>{ const l = p.querySelector("legend"); const t = l ? l.textContent.trim() : "";
     return /^Classifica/i.test(t) ? "Classificação de IBS e CBS" : /^PIS/i.test(t) ? "PIS e COFINS hoje" : /^ICMS/i.test(t) ? (p.querySelector(".scq") ? "Para quem vende e ICMS de SC" : "ICMS em Santa Catarina") : t; };
   if (FPASSO >= passos.length) FPASSO = passos.length - 1;
@@ -3577,6 +3577,10 @@ function iniciar(){
     const d = b.dataset.sim; definirTipo(d.length === 8 ? "produto" : "servico", true); telaConsulta(false); selecionarCodigo(d, false, b.dataset.lc || undefined);
     window.scrollTo({top:0});
   });
+  $("#ficha").addEventListener("click", e=>{
+    const r = e.target.closest && e.target.closest('input[name="opc"]');
+    if (r && r.checked && FICHA && !FICHA.escolhido && +r.value === FICHA.sel) aplicarOpcao(+r.value);
+  });
   $("#ficha").addEventListener("change", e=>{
     if (e.target.name === "opc") aplicarOpcao(+e.target.value);
     if (e.target.name === "lcp") selecionarCodigo(e.target.value, false, LCP);
@@ -3766,9 +3770,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.70";
+window.AMCONT_VERSAO="2026.8.71";
 (function(){
-  var VT="Versão 2026.8.70, de 16/12/2026 12:29. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.71, de 16/12/2026 13:05. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
