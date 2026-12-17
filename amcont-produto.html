@@ -638,6 +638,7 @@ table.todos,table.cq{font-size:12.5px}
  #prem.passos[data-passo="1"] #prem-grid #et-desc{grid-column:1/-1;justify-self:start;width:calc(50% - 11px);box-sizing:border-box}
 }
 #duo-d>#faixa-ano{margin-bottom:0}
+body[data-sem-cards] #cards, body[data-sem-cards] #conclusao{display:none!important}
 .logo-gate{display:block;height:58px;margin-bottom:18px;filter:brightness(0) invert(1)}
 .logo-hd{height:32px;align-self:center;filter:brightness(0) invert(1)}
 @media print{header{background:#fff!important;color:#10242A!important;border-bottom:2px solid #2A5F6B}.logo-hd{filter:none}header .sub,header .lei{color:#2A5F6B!important}}
@@ -768,13 +769,13 @@ table.todos,table.cq{font-size:12.5px}
             <input id="aliqsn" type="number" step="0.001" value="9.403">
           </div>
         </div>
-        <div class="campo so-compra" id="c-snop">
+        <div class="campo" id="c-snop">
           <label for="sn-opcao">No Simples, como você recolhe a CBS e o IBS</label>
           <select id="sn-opcao">
-            <option value="das">Dentro do DAS (Simples tradicional)</option>
-            <option value="regular">Pelo regime regular, fora do DAS</option>
+            <option value="das">Simples puro: tudo dentro do DAS</option>
+            <option value="regular">Híbrido: CBS e IBS fora do DAS (a partir de 2027)</option>
           </select>
-          <p class="dica">Dentro do DAS, você não toma crédito de CBS e IBS nas compras (LC 214/2025, art. 47, § 9º, I). Pelo regime regular, toma. O ICMS continua no DAS nos dois casos e não gera crédito.</p>
+          <p class="dica">Dentro do DAS, você não toma crédito de CBS e IBS nas compras (LC 214/2025, art. 47, § 9º, I). Pelo regime regular, toma, e o seu cliente também toma crédito pleno. A opção só existe a partir de 2027 (LC 214/2025, art. 517 e art. 544, III); em 2026 o cálculo é o do Simples puro. O ICMS continua no DAS nos dois casos e não gera crédito.</p>
         </div>
         <div class="campo so-compra">
           <label for="destino">Destinação da compra</label>
@@ -958,7 +959,7 @@ table.todos,table.cq{font-size:12.5px}
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.72",
+ "versaoDados": "2026.8.73",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -1345,7 +1346,7 @@ function noAno(o, mcAlvo, pcAno, forn, aliqForn, anexoForn){
     const nfT = (mcAlvo + pcAno) / (1 - aliqT);
     // hibrido: DAS perde as parcelas ja substituidas, CBS e IBS por fora com credito
     const an = P.simplesAnexos[o.anexo];
-    const Th = o.aliqSN * (1 - an.pis - an.cofins - (an.icms+an.iss)*(1-t.fatorIcmsIss));
+    const Th = o.ano < 2027 ? aliqT : o.aliqSN * (1 - an.pis - an.cofins - (an.icms+an.iss)*(1-t.fatorIcmsIss));
     const Kb = 1 - o.aliqSN * (an.cpp + an.ipi + (an.icms+an.iss)*t.fatorIcmsIss);
     const pHib = (mcAlvo + pcAno - cr.cbsIbs) / (1 - Th);
     const bcH = pHib*Kb, cbsH = bcH*c, ibsH = bcH*b;
@@ -1369,6 +1370,11 @@ function noAno(o, mcAlvo, pcAno, forn, aliqForn, anexoForn){
           liquidoComprador: nf - cbs - ibs, mc: nf - pcAno - trib};
 }
 
+function snX(o, X){
+  if (o.snReg && o.ano >= 2027) return X.hib;
+  const t = X.trad;
+  return {nf:t.nf, preco:t.nf, cad:t.nf, das:t.das || 0, cbs:0, ibs:0, mc:t.mc, liquidoComprador:t.liquidoComprador || t.nf, puro:true};
+}
 function opcoes(){
   const reg = $("#regime").value, at = ativ($("#setor").value) || P.atividades[0];
   const incl = $("#inc-lucro").checked && reg === "presumido";
@@ -1627,7 +1633,7 @@ function blocoRepasse(o, A, H){
   const R = repasseIntegral(o, A); if (!R) return "";
   const un = o.servico ? "serviço" : "produto";
   const alvo = R.tipo === "geral" ? A.mc : H.mc;
-  const x = R.tipo === "geral" ? R : R.hib, dif = x.mc - alvo, aum = x.nf - o.pv;
+  const x = R.tipo === "geral" ? R : snX(o, R), dif = x.mc - alvo, aum = x.nf - o.pv;
   const txt = `O cliente passa a pagar <b>${BRL.format(x.nf)}</b> em vez de <b>${BRL.format(o.pv)}</b>: aumento de <b>${BRL.format(aum)}</b> (<b>${PCT(o.pv > 0 ? aum/o.pv : 0)}</b>). `
     + (Math.abs(dif) < 0.005 ? `A margem de contribuição fica igual à de hoje, em <b>${BRL.format(x.mc)}</b>.`
       : dif > 0 ? `A margem de contribuição sobe de <b>${BRL.format(alvo)}</b> para <b>${BRL.format(x.mc)}</b>: ganho de <b>${BRL.format(dif)}</b> por unidade.`
@@ -1788,11 +1794,12 @@ function linhaAno(o, H, ano){
   const A = noAno(o2, H.mc, o.pcAno, o.forn, o.aliqForn, o.anexoForn);
   const M = mesmoDesembolso(o2, A);
   const g = A.tipo === "geral";
-  const nf = g ? A.nf : A.hib.nf, cad = g ? (ano >= 2027 ? A.nf - A.cbs - A.ibs : A.nf) : A.hib.preco;
-  const mc2 = M ? (g ? M.mc : M.hib.mc) : H.mc, alvo = g ? A.mc : H.mc;
-  const R = repasseIntegral(o2, A), xR = R ? (g ? R : R.hib) : null;
+  const xA = g ? null : snX(o2, A), xM = (M && !g) ? snX(o2, M) : null;
+  const nf = g ? A.nf : xA.nf, cad = g ? (ano >= 2027 ? A.nf - A.cbs - A.ibs : A.nf) : xA.preco;
+  const mc2 = M ? (g ? M.mc : xM.mc) : H.mc, alvo = g ? A.mc : H.mc;
+  const R = repasseIntegral(o2, A), xR = R ? (g ? R : snX(o2, R)) : null;
   const rep = xR ? {nf: xR.nf, var: xR.nf/o.pv - 1, mc: xR.mc, dif: xR.mc - alvo} : null;
-  return {ano, A, M, g, nf, cad, rep, var: nf/o.pv - 1, cad2: M ? (g ? M.cad : M.hib.cad) : null, mc2, perda: alvo - mc2, pperda: alvo > 0.005 ? (alvo - mc2)/alvo : 0,
+  return {ano, A, M, g, nf, cad, rep, var: nf/o.pv - 1, cad2: M ? (g ? M.cad : xM.cad) : null, mc2, perda: alvo - mc2, pperda: alvo > 0.005 ? (alvo - mc2)/alvo : 0,
           nfT: g ? null : A.trad.nf, mc2T: (M && !g) ? M.trad.mc : null, perdaT: (M && !g) ? H.mc - M.trad.mc : null};
 }
 function atualizarTodos(o, H){
@@ -2713,6 +2720,7 @@ function irAba(a){
   if ((a === "ano" || a === "md") && ANO === 2026) a = "hoje";
   if (a === "aliq"){ if (ABA !== "aliq") ABA_ANT = ABA; } 
   ABA = a;
+  document.body.toggleAttribute("data-sem-cards", ["nota","todos","forn","comp"].includes(a));
   { const ba = $("#b-aliq"); if (ba) ba.classList.toggle("forte", a === "aliq"); }
   document.querySelectorAll("#abas button").forEach(b=>b.classList.toggle("on", b.dataset.aba === a));
   document.querySelectorAll(".aba-c").forEach(c=>c.classList.toggle("on", c.id === "aba-"+a));
@@ -2759,15 +2767,15 @@ var CONTATO71='<div><h4>Ficou com dúvida sobre o seu preço?</h4><p>A Amcont co
     var simples=A.tipo!=="geral";
     if(cen==="preco"){
       if(!simples) x={cad:ANO>=2027?A.nf-A.cbs-A.ibs:null,nf:A.nf,mc:A.mc};
-      else x={cad:ANO>=2027?A.hib.preco:null,nf:A.hib.nf,mc:H.mc};
+      else { var xs=snX(o,A); x={cad:ANO>=2027?xs.preco:null,nf:xs.nf,mc:H.mc,puro:xs.puro}; }
     } else {
       var M=cen==="md"?mesmoDesembolso(o,A):repasseIntegral(o,A);
-      if(M) x=simples?M.hib:M;
+      if(M) x=simples?snX(o,M):M;
     }
     if(!x){el.innerHTML='<p class="cr-cen">'+nome+': sem efeito em '+ANO+'. CBS e IBS ainda não mudam o preço.</p>';return;}
     var un=o.servico?"serviço":"produto", dif=x.nf-o.pv, dm=x.mc-H.mc; if(Math.abs(dm)<0.005) dm=0; if(Math.abs(dif)<0.005) dif=0;
-    el.innerHTML='<p class="cr-cen">Cenário: <b>'+nome+'</b>, '+ANO+(simples?', optando pelo regime regular de CBS e IBS':'')+'. Troque pelas abas abaixo.</p>'
-     +'<div class="card-r"><div class="cr-r">Valor do '+un+' a cadastrar</div><div class="cr-v">'+(x.cad!=null?BRL.format(x.cad):"–")+'</div><div class="cr-d">'+(x.cad!=null?'mais CBS e IBS por fora':'sem CBS e IBS por fora em 2026')+'</div></div>'
+    el.innerHTML='<p class="cr-cen">Cenário: <b>'+nome+'</b>, '+ANO+(simples?(o.snReg&&ANO>=2027?', optando pelo regime regular de CBS e IBS (híbrido)':', Simples puro (CBS e IBS dentro do DAS)'):'')+'. Troque pelas abas abaixo.</p>'
+     +'<div class="card-r"><div class="cr-r">Valor do '+un+' a cadastrar</div><div class="cr-v">'+(x.cad!=null?BRL.format(x.cad):"–")+'</div><div class="cr-d">'+(x.puro&&x.cad!=null?'CBS e IBS dentro do DAS, sem valor por fora':(x.cad!=null?'mais CBS e IBS por fora':'sem CBS e IBS por fora em 2026'))+'</div></div>'
      +'<div class="card-r forte"><div class="cr-r">O cliente paga (total da nota)</div><div class="cr-v">'+BRL.format(x.nf)+'</div><div class="cr-d">hoje paga '+BRL.format(o.pv)+'</div></div>'
      +'<div class="card-r"><div class="cr-r">Aumento para o cliente</div><div class="cr-v '+(dif>0.005?'sobe':(dif<-0.005?'desce':''))+'">'+pct(dif/o.pv)+'</div><div class="cr-d">'+(dif>=0?'+':'')+BRL.format(dif)+' por unidade</div></div>'
      +'<div class="card-r"><div class="cr-r">Sua margem de contribuição</div><div class="cr-v">'+BRL.format(x.mc)+'</div><div class="cr-d">hoje '+BRL.format(H.mc)+' (<span class="'+(dm>0.005?'desce':(dm<-0.005?'sobe':''))+'">'+(dm>=0?'+':'')+BRL.format(dm)+'</span>)</div></div>';
@@ -2785,9 +2793,10 @@ function cenariosAno(ano){
   var a0 = ANO; ANO = ano;
   try {
     var o = opcoes(), H = hoje(o), A = noAno(o, H.mc, o.pcAno, o.forn, o.aliqForn, o.anexoForn), simples = A.tipo !== "geral";
-    var pr = simples ? {cad: ano>=2027 ? A.hib.preco : null, nf:A.hib.nf, mc:H.mc} : {cad: ano>=2027 ? A.nf-A.cbs-A.ibs : null, nf:A.nf, mc:A.mc};
+    var xs = simples ? snX(o, A) : null;
+    var pr = simples ? {cad: ano>=2027 ? xs.preco : null, nf:xs.nf, mc:H.mc, puro:xs.puro} : {cad: ano>=2027 ? A.nf-A.cbs-A.ibs : null, nf:A.nf, mc:A.mc};
     var M = mesmoDesembolso(o, A), R = repasseIntegral(o, A);
-    return {o:o, H:H, simples:simples, ano:ano, c:{ano:pr, md: M ? (simples ? M.hib : M) : null, rep: R ? (simples ? R.hib : R) : null}};
+    return {o:o, H:H, simples:simples, ano:ano, c:{ano:pr, md: M ? (simples ? snX(o, M) : M) : null, rep: R ? (simples ? snX(o, R) : R) : null}};
   } finally { ANO = a0; }
 }
 function cardsTopo58(){
@@ -2805,7 +2814,7 @@ function cardsTopo58(){
     var un = o.servico ? "serviço" : "produto", dif = x.nf - o.pv, dm = x.mc - H.mc;
     if (Math.abs(dm) < 0.005) dm = 0; if (Math.abs(dif) < 0.005) dif = 0;
     var mx = Math.max(x.nf, o.pv) || 1;
-    h += '<div class="card-r"><div class="cr-r">Valor do '+un+' a cadastrar</div><div class="cr-v">'+(x.cad!=null?BRL.format(x.cad):"–")+'</div><div class="cr-d">'+(x.cad!=null?'mais CBS e IBS por fora':'sem CBS e IBS por fora em 2026')+'</div></div>'
+    h += '<div class="card-r"><div class="cr-r">Valor do '+un+' a cadastrar</div><div class="cr-v">'+(x.cad!=null?BRL.format(x.cad):"–")+'</div><div class="cr-d">'+(x.puro&&x.cad!=null?'CBS e IBS dentro do DAS, sem valor por fora':(x.cad!=null?'mais CBS e IBS por fora':'sem CBS e IBS por fora em 2026'))+'</div></div>'
       + '<div class="card-r forte"><div class="cr-r">O cliente paga (total da nota)</div><div class="cr-v">'+BRL.format(x.nf)+'</div>'
       + '<div class="cr-bar"><span>hoje</span><i style="width:'+(o.pv/mx*100).toFixed(1)+'%"></i><span>'+ano+'</span><i class="a" style="width:'+(x.nf/mx*100).toFixed(1)+'%"></i></div></div>'
       + '<div class="card-r"><div class="cr-r">Aumento para o cliente</div><div class="cr-v '+cl(dif)+'">'+(dif>=0?"+":"")+PCT(dif/o.pv)+'</div><div class="cr-d">'+f(dif)+' por unidade; hoje '+BRL.format(o.pv)+'</div></div>'
@@ -3421,7 +3430,7 @@ function calcular(){
   const linhas = origens.map(([id,nome])=>{
     const cr = creditoCompra(o.pcAno, id, ANO, o.icmsCompra, o.aliqForn, "I", o.trat);
     const R = noAno(o, H.mc, o.pcAno, id, o.aliqForn, "I");
-    const nf = R.tipo==="geral" ? R.nf : R.hib.nf;
+    const nf = R.tipo==="geral" ? R.nf : snX(o, R).nf;
     const aprov = o.regime==="simples" ? cr.cbsIbs : cr.total;
     return {nome, cred:aprov, custo:o.pcAno - aprov, nf, dif:nf/o.pv-1, atual:id===o.forn};
   });
@@ -3779,9 +3788,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.72";
+window.AMCONT_VERSAO="2026.8.73";
 (function(){
-  var VT="Versão 2026.8.72, de 16/12/2026 21:01. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.73, de 16/12/2026 21:40. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
