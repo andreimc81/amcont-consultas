@@ -971,7 +971,7 @@ body[data-sem-cards] #cards, body[data-sem-cards] #conclusao{display:none!import
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.77",
+ "versaoDados": "2026.8.78",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -3342,7 +3342,7 @@ function issPopular(){
 let ISS_APLIC = null;
 const issPct = v => v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}) + "%";
 function issItem(){ return TIPO !== "servico" ? null : (LCP || (FICHA && FICHA.lc) || null); }
-function issChave(){ return ($("#iss-mun").value || "") + "|" + (issItem() || ""); }
+function issChave(){ return ($("#iss-mun").value || "") + "|" + (issItem() || (TIPO === "servico" && FICHA ? "nbs:" + FICHA.cod : "")); }
 function issConsulta(){
   const m = ISS.mun[$("#iss-mun").value]; if (!m) return null;
   const item = issItem(); if (!item) return {nome:m[0], item:null};
@@ -3386,6 +3386,18 @@ function atualizarIss(){
     return;
   }
   if (!c){ el.textContent = "Opcional. Com o município e o item da LC 116 escolhidos, a alíquota de ISS vem da " + fonte + ". Escolha o estado e o município. O extrato do Portal não traz o Distrito Federal nem municípios com sistema próprio de nota fiscal, entre eles várias capitais (São Paulo, Rio de Janeiro e Belo Horizonte, por exemplo): nesses casos, informe a alíquota da lei municipal."; return; }
+  if (!c.item && FICHA && FICHA.lcItens && FICHA.lcItens.length > 1){
+    const m = ISS.mun[$("#iss-mun").value];
+    const al = FICHA.lcItens.map(it=>{ const i = ISS_IX.get(it); return [it, i === undefined ? null : (Object.prototype.hasOwnProperty.call(m[2], i) ? m[2][i] : m[1])]; });
+    const ok = al.filter(([,a])=>typeof a === "number"), its = FICHA.lcItens.join(" e ");
+    if (ok.length === al.length && ok.every(([,a])=>Math.abs(a - ok[0][1]) < 1e-9)){
+      if (mudou) $("#icms-venda").value = ok[0][1];
+      el.textContent = c.nome + ": o NBS escolhido corresponde aos itens " + its + ", todos com ISS de " + issPct(ok[0][1]) + " na " + fonte + "." + fim;
+      return; }
+    el.textContent = c.nome + ": o NBS escolhido corresponde aos itens " + its + ", com alíquotas diferentes na " + fonte + ". O campo abaixo não foi alterado: escolha o item." + fim;
+    aviso(esc(c.nome) + ": a alíquota de ISS depende do item da LC 116. Escolha: "
+      + al.map(([it,a])=> typeof a === "number" ? `<button type="button" class="btn" style="padding:2px 7px;font-size:12px;margin:2px 0" data-issv="${a}">${esc(it)}: ${issPct(a)}</button>` : esc(it) + (a === null ? " sem alíquota na tabela" : " depende do código de tributação nacional")).join(" "));
+    return; }
   if (!c.item){ el.textContent = "Escolha o serviço pelo item da LC 116 para trazer a alíquota de ISS de " + c.nome + (FICHA && FICHA.lcItens ? ". O NBS escolhido corresponde a mais de um item: restrinja ao item na ficha ao lado." : ".") + fim; return; }
   if (c.v === null || c.v === undefined){
     el.textContent = c.nome + " não tem alíquota para o item " + c.item + " na " + fonte + ". O campo abaixo não foi alterado: informe a alíquota da lei municipal.";
@@ -3874,9 +3886,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.77";
+window.AMCONT_VERSAO="2026.8.78";
 (function(){
-  var VT="Versão 2026.8.77, de 17/12/2026 16:17. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.78, de 17/12/2026 16:50. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
