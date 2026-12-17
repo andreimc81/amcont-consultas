@@ -639,6 +639,13 @@ table.todos,table.cq{font-size:12.5px}
 }
 #duo-d>#faixa-ano{margin-bottom:0}
 body[data-sem-cards] #cards, body[data-sem-cards] #conclusao{display:none!important}
+.gn{margin:4px 0 14px}.gn-tit{font-weight:700;color:#2A5F6B;margin:0 0 8px}
+.gn-t{width:100%;border-collapse:collapse;font-size:14px}.gn-t th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#36717F;border-bottom:1px solid #2A5F6B;padding:6px 8px}
+.gn-t td{padding:8px;border-bottom:1px solid #D6E8EB;vertical-align:top}.gn-t td:last-child{text-align:right;white-space:nowrap;font-weight:600}
+.gn-q{display:block;font-weight:400;font-size:12.5px;color:#555;margin-top:2px}
+.gn-av{margin:10px 0 0;padding-left:18px;font-size:13px;color:#333}.gn-av li{margin:3px 0}
+.gn-calc{margin-top:8px}.gn-calc summary{cursor:pointer;color:#2A5F6B;font-weight:600;padding:6px 0}
+@media (max-width:600px){.gn-t td:last-child{white-space:normal}}
 .logo-gate{display:block;height:58px;margin-bottom:18px;filter:brightness(0) invert(1)}
 .logo-hd{height:32px;align-self:center;filter:brightness(0) invert(1)}
 @media print{header{background:#fff!important;color:#10242A!important;border-bottom:2px solid #2A5F6B}.logo-hd{filter:none}header .sub,header .lei{color:#2A5F6B!important}}
@@ -964,7 +971,7 @@ body[data-sem-cards] #cards, body[data-sem-cards] #conclusao{display:none!import
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.76",
+ "versaoDados": "2026.8.77",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -1933,6 +1940,40 @@ function desenharGraf(L){
     r.addEventListener("pointermove", ()=>mostrar(i)); r.addEventListener("focus", ()=>mostrar(i)); r.addEventListener("pointerleave", ocultar); r.addEventListener("blur", ocultar);
     r.addEventListener("click", ()=>{ const b = $('#anos button[data-a="'+L[i].ano+'"]'); if (b) b.click(); }); });
 }
+function guiaNota(o, A){
+  const serv = o.servico, imp = serv ? "ISS" : "ICMS", un = serv ? "serviço" : "produto";
+  const x = FICHA && FICHA.opcoes[FICHA.sel], casa = x && Math.abs(x.red - o.trat) < 1e-9;
+  const cst = casa ? x.cst : (o.trat > 0 ? "200" : "000"), ccl = casa ? x.ccl + (x.cclConfirmar ? " (confirmar)" : "") : (o.trat > 0 ? "confira na ficha" : "000001");
+  const simp = A.tipo !== "geral", puro = simp && !(o.snReg && o.ano >= 2027), novo = o.ano >= 2027;
+  const V = simp ? (puro ? null : A.hib) : A;
+  const cad = V ? V.nf - V.cbs - V.ibs : A.trad.nf;
+  const L = [];
+  const r = (c, q, v)=>L.push(`<tr><td><b>${c}</b><span class="gn-q">${q}</span></td><td>${v}</td></tr>`);
+  if (serv){
+    const it = FICHA && (FICHA.lcItem || FICHA.lc), lc = it && LCMAP.get(it);
+    if (it) r("Código do serviço (item da LC 116)", "O item da lista de serviços em que o seu serviço se enquadra.", esc(it));
+    if (FICHA) r("NBS", "Código da Nomenclatura Brasileira de Serviços escolhido na ficha.", esc(FICHA.fmt));
+    if (lc && lc.op && lc.op.length) r("Indicador da operação (cIndOp)", "Diz onde o serviço é considerado prestado. Escolha pelo seu caso.",
+      lc.op.map(p=>`${esc(p[0])}: ${esc(p[1])}`).join("<br>"));
+    if (simp && FICHA && FICHA.catvsn) r("Código da atividade do Simples (cAtvSN)", "Só para ME e EPP do Simples; não informar para MEI.", esc((FICHA.catvsn.codigos||[]).join(" ou ") || "ver a ficha"));
+  } else if (FICHA) r("NCM", "Código do produto na nomenclatura do Mercosul.", esc(FICHA.fmt));
+  r("Valor do " + un, simp && puro ? "O preço total; no Simples puro a CBS e o IBS estão dentro do DAS." : "O preço sem a CBS e o IBS: é o valor que fica cadastrado no seu sistema.", BRL.format(cad));
+  if (!simp) r(imp, o.fora ? "Alíquota interestadual e, se houver, o DIFAL." : "Alíquota e valor, como já faz hoje.", (o.fora ? "" : PCT(A.i) + " · ") + BRL.format(A.icms));
+  else r(imp, "Recolhido dentro do DAS, como hoje.", "no DAS");
+  if (!(simp && puro)){
+    r("CST do IBS e da CBS", "Situação tributária. O mesmo código vale para os dois.", esc(cst));
+    r("cClassTrib", "Classificação tributária: é ela que dá a redução, quando existe.", esc(ccl));
+    r("CBS e IBS", novo ? "Em geral o emissor calcula sozinho; confira com estes valores." : "Em 2026 são de teste: aparecem na nota, mas não mudam o preço.",
+      novo && V ? `CBS ${PCT(A.c)} · ${BRL.format(V.cbs)}<br>IBS ${PCT(A.b)} · ${BRL.format(V.ibs)}` : "valores de teste do emissor");
+  } else r("CBS e IBS", "Ficam dentro do DAS; a nota não destaca para crédito pleno.", "no DAS");
+  r("Total da nota", "Conferência: o que o cliente paga.", BRL.format(V ? V.nf : A.trad.nf));
+  const av = [];
+  if (!(simp && puro) && novo) av.push("A CBS e o IBS não se somam ao preço do sistema: o emissor os destaca na nota, por fora do valor do " + un + ".");
+  if (!(simp && puro)) av.push("Base do " + imp + " nesta simulação: " + (baseSem() ? "valor sem CBS e IBS (opção das premissas)" : "total da nota") + ". A LC 214 tira o " + imp + " da base da CBS e do IBS até 2032; se a CBS e o IBS entram na base do " + imp + ", a lei não diz e não foi confirmado: siga a orientação do " + (serv ? "município" : "Estado") + ".");
+  av.push("Os nomes dos campos variam de um emissor para outro; os códigos são os da nota técnica do documento fiscal.");
+  return `<div class="gn"><div class="gn-tit">Como preencher a nota</div><table class="gn-t"><thead><tr><th>Campo no emissor</th><th>Valor desta simulação</th></tr></thead><tbody>${L.join("")}</tbody></table>`
+    + `<ul class="gn-av">${av.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`;
+}
 function desenharNotaVenda(o, A){
   const el = $("#p-nota"), imp = o.servico ? "ISS" : "ICMS", doc = o.servico ? "NFS-e" : "NF-e";
   let R = [], nota = "";
@@ -1968,8 +2009,9 @@ function desenharNotaVenda(o, A){
          ["Total da nota", A.hib.nf, "tot"], ["Crédito de CBS e IBS para o comprador do regime regular", A.hib.cbs + A.hib.ibs, "cr"]);
     nota = "No Simples tradicional a nota não destaca CBS e IBS para crédito pleno: o comprador do regime regular credita só o que corresponde ao DAS (LC 214/2025, art. 47, § 9º, II). O "+imp+" segue no DAS nas duas opções.";
   }
-  el.innerHTML = `<h3>Nota fiscal desta venda, ${doc} <em>${o.ano}</em></h3>` + linhasNf(R)
-    + `<p class="dica" style="margin-top:10px">${esc(nota)} Leiaute ilustrativo, com os valores de uma unidade; os campos e a ordem seguem a nota técnica vigente do documento fiscal.</p>`;
+  el.innerHTML = `<h3>Nota fiscal desta venda, ${doc} <em>${o.ano}</em></h3>` + guiaNota(o, A)
+    + `<details class="gn-calc"><summary>Ver o cálculo</summary>` + linhasNf(R)
+    + `<p class="dica" style="margin-top:10px">${esc(nota)} Valores de uma unidade.</p></details>`;
 }
 function definirModo(m){
   MODO = m === "compra" ? "compra" : "venda";
@@ -3832,9 +3874,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.76";
+window.AMCONT_VERSAO="2026.8.77";
 (function(){
-  var VT="Versão 2026.8.76, de 17/12/2026 14:39. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.77, de 17/12/2026 16:17. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
