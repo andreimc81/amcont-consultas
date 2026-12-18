@@ -646,6 +646,18 @@ body[data-sem-cards] #cards, body[data-sem-cards] #conclusao{display:none!import
 .gn-av{margin:10px 0 0;padding-left:18px;font-size:13px;color:#333}.gn-av li{margin:3px 0}
 .gn-calc{margin-top:8px}.gn-calc summary{cursor:pointer;color:#2A5F6B;font-weight:600;padding:6px 0}
 @media (max-width:600px){.gn-t td:last-child{white-space:normal}}
+/* R106-01: topo compacto no celular */
+@media(max-width:700px){
+ header{position:static!important}
+ #duo-d>#faixa-ano{top:0!important;padding:4px 6px!important;margin:0!important;border-radius:0!important}
+ #duo-d>#faixa-ano .fa-in{flex-wrap:nowrap!important;gap:8px}
+ #duo-d>#faixa-ano .fa-rot{font-size:12px!important;letter-spacing:.04em;white-space:normal;width:58px;flex:0 0 58px;line-height:1.15}
+ #duo-d>#faixa-ano #anos{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px;scrollbar-width:none}
+ #duo-d>#faixa-ano #anos button{flex:0 0 64px!important;width:64px!important}
+ #abas{top:var(--fam,54px)!important;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;padding-top:4px!important;margin-bottom:10px!important}
+ #abas button{flex:0 0 auto!important;width:auto!important;white-space:nowrap!important;padding:0 14px!important;grid-column:auto!important}
+ #anos::-webkit-scrollbar,#abas::-webkit-scrollbar{display:none}
+}
 .logo-gate{display:block;height:58px;margin-bottom:18px;filter:brightness(0) invert(1)}
 .logo-hd{height:32px;align-self:center;filter:brightness(0) invert(1)}
 @media print{header{background:#fff!important;color:#10242A!important;border-bottom:2px solid #2A5F6B}.logo-hd{filter:none}header .sub,header .lei{color:#2A5F6B!important}}
@@ -971,7 +983,7 @@ body[data-sem-cards] #cards, body[data-sem-cards] #conclusao{display:none!import
 
 <script type="application/json" id="amcont-parametros">{
  "app": "amcont-precificacao",
- "versaoDados": "2026.8.79",
+ "versaoDados": "2026.8.80",
  "atualizadoEm": "2026-11-10",
  "fonte": "EC 132/2023; LC 214/2025; LC 227/2026; LC 235/2026; MP 1.399/2026; Acórdão TCU 2933/2026; PRS 76/2026 (Senado); Lei 9.249/1995; Lei 14.592/2023",
  "avisoLegal": "CBS: alíquota de referência de 10,5% para 2027 aprovada pelo Senado em 09/12/2026 (PRS 76/2026, aguardando promulgação); 10,4% em 2027 e 2028 (menos 0,1 ponto do IBS de teste). De 2029 em diante, 10,5% provisórios até nova resolução anual. IBS de referência ainda é estimativa. Confira contra a norma vigente antes de usar com cliente.",
@@ -3887,9 +3899,9 @@ function sincronizar(){
 }
 </script>
 <script>
-window.AMCONT_VERSAO="2026.8.79";
+window.AMCONT_VERSAO="2026.8.80";
 (function(){
-  var VT="Versão 2026.8.79, de 17/12/2026 18:32. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
+  var VT="Versão 2026.8.80, de 18/12/2026 09:13. ", BASE="2026-11-10", LIMITE=45, dias=Math.floor((Date.now()-new Date(BASE+"T00:00:00").getTime())/864e5);
   var main=document.querySelector("main"); if(!main) return;
   var el=document.createElement("div"); el.id="validade";
   el.style.cssText="margin:14px auto 0;padding:10px 14px;border-radius:8px;border:1px solid "+(dias>LIMITE?"#E7B7A6;background:#FBEDE7;font:13px/1.45 Arial,sans-serif;color:#10242A":"#D6E8EB;background:#F4F8F9;font:12px/1.45 Arial,sans-serif;color:#4D6970");
@@ -4001,6 +4013,26 @@ window.AMCONT_VERSAO="2026.8.79";
   window.addEventListener("afterprint", function(){ if (antigo!==null){ document.title=antigo; antigo=null; } });
 })();
 
+</script>
+<script>
+/* R106-01: no celular, as abas ficam logo abaixo da faixa de anos e a aba e o ano escolhidos aparecem na linha */
+(function(){
+  const cel = ()=>matchMedia("(max-width:700px)").matches;
+  function ajustar(){
+    if (!cel()) return;
+    const fa = document.getElementById("faixa-ano");
+    if (fa && fa.offsetHeight) document.documentElement.style.setProperty("--fam", fa.offsetHeight + "px");
+    [["#abas","[aria-selected=true],.on,.ativa,[aria-pressed=true]"],["#anos","[aria-pressed=true]"]].forEach(([c,q])=>{
+      const box = document.querySelector(c), b = box && box.querySelector(q); if (!b || !box.offsetParent) return;
+      const l = b.offsetLeft - box.offsetLeft, w = b.offsetWidth;
+      if (l < box.scrollLeft || l + w > box.scrollLeft + box.clientWidth) box.scrollLeft = Math.max(0, l - (box.clientWidth - w) / 2);
+    });
+  }
+  document.addEventListener("click", ()=>setTimeout(ajustar, 0));
+  addEventListener("resize", ajustar);
+  new MutationObserver(()=>setTimeout(ajustar, 0)).observe(document.documentElement, {subtree:true, attributes:true, attributeFilter:["aria-selected","aria-pressed","class"]});
+  setTimeout(ajustar, 300);
+})();
 </script>
 <script>(function(){var g=document.getElementById("gate");if(!g)return;g.remove();document.getElementById("app").hidden=false;iniciar();validador67();})();</script>
 </body>
